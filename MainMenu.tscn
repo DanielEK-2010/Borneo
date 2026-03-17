@@ -1,0 +1,202 @@
+[gd_scene format=3 uid="uid://2jf8q6io7clo"]
+
+[ext_resource type="Texture2D" uid="uid://bh4cnn2qejy04" path="res://Background start menu.png" id="1_06t4h"]
+[ext_resource type="Script" uid="uid://1l76rx5h0j4d" path="res://MainMenu.gd" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://vfdilxbb5wn7" path="res://LacheyardScript_PERSONAL_USE_ONLY.otf" id="2_7vrkn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7vrkn"]
+texture = ExtResource("1_06t4h")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rhts7"]
+bg_color = Color(0.60784316, 0.42352942, 0.22352941, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06t4h"]
+bg_color = Color(18.892157, 18.892157, 18.892157, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
+bg_color = Color(0.3366326, 0.22773312, 0.1095656, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 5
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="Animation" id="Animation_fu7sn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Hitam:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jix8l"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Hitam:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_glbon"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Hitam:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_glbon"]
+_data = {
+&"RESET": SubResource("Animation_fu7sn"),
+&"fade_in": SubResource("Animation_jix8l"),
+&"fade_out": SubResource("Animation_glbon")
+}
+
+[node name="main_menu" type="Control" unique_id=483675724]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fu7sn")
+
+[node name="Hitam" type="ColorRect" parent="." unique_id=828314514]
+modulate = Color(0, 0, 0, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(29.018454, 16.370716)
+
+[node name="Panel" type="Panel" parent="." unique_id=1648179642]
+layout_mode = 1
+offset_left = -3.0
+offset_right = 1153.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_7vrkn")
+
+[node name="A Little Whisper From" type="Label" parent="." unique_id=1618728657]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -456.0
+offset_top = 44.0
+offset_right = 377.0
+offset_bottom = 154.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 80
+text = "A Little Whisper From"
+
+[node name="Borneo" type="Label" parent="." unique_id=951516538]
+layout_mode = 0
+offset_left = 607.0
+offset_top = 134.0
+offset_right = 1030.0
+offset_bottom = 299.0
+theme_override_fonts/font = ExtResource("2_7vrkn")
+theme_override_font_sizes/font_size = 120
+text = "Borneo"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1209981552]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.84375
+offset_top = -39.0
+offset_right = 190.84375
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 9
+
+[node name="Start" type="Button" parent="VBoxContainer" unique_id=492202816]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Start"
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=1375459792]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Continue"
+
+[node name="Options" type="Button" parent="VBoxContainer" unique_id=750341755]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Options"
+
+[node name="Information" type="Button" parent="VBoxContainer" unique_id=252158441]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(16.638432, 16.638432, 16.638432, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_rhts7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_06t4h")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7vrkn")
+text = "Information"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1319529163]
+root_node = NodePath("../VBoxContainer/Start")
+libraries/ = SubResource("AnimationLibrary_glbon")
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]

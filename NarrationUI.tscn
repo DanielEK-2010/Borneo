@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bqp11suteaqta"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g37yu"]
+bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0.5882353)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(15.30028, 15.30028, 15.30028, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[node name="NarrationUI" type="CanvasLayer" unique_id=23176691]
+visible = false
+
+[node name="Panel" type="Panel" parent="." unique_id=706561819]
+offset_left = 27.0
+offset_top = 377.0
+offset_right = 1127.0
+offset_bottom = 615.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_g37yu")
+
+[node name="DialogueText" type="RichTextLabel" parent="Panel" unique_id=451546875]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 28.0
+offset_right = 1072.0
+offset_bottom = 207.0
+bbcode_enabled = true
+text = "Testing"
+
+[node name="Timer" type="Timer" parent="." unique_id=1905927799]
