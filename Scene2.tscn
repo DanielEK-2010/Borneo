@@ -449,7 +449,7 @@ texture_filter = 1
 position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_ggrbq")
 animation = &"Walk_Up"
-frame_progress = 0.4022215
+frame_progress = 0.26246303
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1325357219]
 position = Vector2(-81, 29)
@@ -481,6 +481,12 @@ shape = SubResource("CircleShape2D_cwba2")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1476011278]
 position = Vector2(-6, -8)
+zoom = Vector2(3, 3)
+limit_left = -256
+limit_top = -256
+limit_right = 256
+limit_bottom = 85
+editor_draw_limits = true
 script = ExtResource("8_x0kdm")
 ampong_path = NodePath("../Ampong")
 

@@ -481,6 +481,11 @@ shape = SubResource("CircleShape2D_pkg7o")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=106888514]
 position = Vector2(-575, -320)
+zoom = Vector2(3, 3)
+limit_left = -256
+limit_top = -257
+limit_right = 256
+limit_bottom = 155
 position_smoothing_enabled = true
 
 [node name="ExitToKapuas" type="Area2D" parent="." unique_id=1614480154]
