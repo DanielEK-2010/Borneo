@@ -421,7 +421,6 @@ size = Vector2(0.144, 0.006)
 size = Vector2(38, 13)
 
 [node name="Scene1" type="Node2D" unique_id=145111147]
-y_sort_enabled = true
 script = ExtResource("1_0wmgr")
 
 [node name="Cutscene_manager" type="Node" parent="." unique_id=27004982]
