@@ -82,7 +82,7 @@ func _an_runs():
 	dialogue_ui.dialogue_finished.connect(_go_to_next_scene, CONNECT_ONE_SHOT)
 
 func _go_to_next_scene():
-	get_tree().change_scene_to_file("res://scenes/Scene3.tscn")
+	get_tree().change_scene_to_file("res://Scene3.tscn")
 
 func _wait_for_camera_hold() -> void:
 	while camera.state != camera.CamState.CUTSCENE_HOLD:

@@ -35,3 +35,7 @@ func play_animation(direction):
 	else:
 		sprite.flip_h = false
 		sprite.play(anim_name)
+
+
+func _on_exit_to_scene_4_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
