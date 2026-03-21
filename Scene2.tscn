@@ -449,7 +449,7 @@ texture_filter = 1
 position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_ggrbq")
 animation = &"Walk_Up"
-frame_progress = 0.26246303
+frame_progress = 0.93315214
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1325357219]
 position = Vector2(-81, 29)
@@ -515,7 +515,7 @@ polygon = PackedVector2Array(-267, -59, -261, 280, 336, 289, 267, -60)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2039240467]
 position = Vector2(0, 6)
-polygon = PackedVector2Array(-256, -45, -257, -80, 255, -80, 256, -62, 370, -61, 319, -196, 323, -283, -17, -276, -261, -283, -286, -257, -272, -46)
+polygon = PackedVector2Array(-256, -45, -257, -80, 255, -80, 256, -52, 370, -61, 319, -196, 323, -283, -17, -276, -261, -283, -286, -257, -272, -46)
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]
