@@ -234,7 +234,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ivemq"]
-radius = 7.071068
+radius = 6.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
 atlas = ExtResource("6_gness")
@@ -436,27 +436,23 @@ shape = SubResource("CircleShape2D_ivemq")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=1474513226]
 top_level = true
-y_sort_enabled = true
-position = Vector2(275, -83)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_ff78r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1985176170]
-position = Vector2(-81, 9)
+texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_17g2x")
 animation = &"Idle_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1478967015]
-position = Vector2(-81, 13)
+position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_f0a4h")
 
 [node name="InteractArea" type="Area2D" parent="An" unique_id=2110975250]
-position = Vector2(-81, 16)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An/InteractArea" unique_id=954255663]
-position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_w18vb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990731006]
