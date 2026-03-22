@@ -7,9 +7,9 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 
-@export var spawn_position : Vector2 = Vector2(0, -400)
-@export var walk_target : Vector2 = Vector2(0, 3)
-@export var an_position : Vector2 = Vector2(80, 3)
+@export var spawn_position : Vector2 = Vector2(0, -200)
+@export var walk_target : Vector2 = Vector2(-80, -60)
+@export var an_position : Vector2 = Vector2(80, 60)
 
 @onready var ampong = get_node(ampong_path)
 @onready var an = get_node(an_path)
@@ -32,11 +32,10 @@ func _ready():
 	ampong.position = spawn_position
 	an.position = an_position
 
-	an.get_node("AnimatedSprite2D").flip_h = true
+	# An hadap kanan lihat sungai
+	an.get_node("AnimatedSprite2D").flip_h = false
 	an.get_node("AnimatedSprite2D").play("Idle_Right")
 
-	await get_tree().process_frame
-	cam.reparent(ampong)
 	cam.position = Vector2.ZERO
 
 	await get_tree().create_timer(0.3).timeout
@@ -56,16 +55,17 @@ func start_opening():
 	_ampong_walk_to_target()
 
 # ===============================
-# AMPONG JALAN OTOMATIS KE TITIK (0,3)
+# AMPONG JALAN OTOMATIS
 # ===============================
 func _ampong_walk_to_target():
 	ampong.get_node("AnimatedSprite2D").play("Walk_Down")
 
 	var tween = create_tween()
-	tween.tween_property(ampong, "position", walk_target, 3.0)\
+	tween.tween_property(ampong, "position", walk_target, 5.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
+	# Ampong hadap kanan lihat An dari diagonal
 	ampong.get_node("AnimatedSprite2D").flip_h = false
 	ampong.get_node("AnimatedSprite2D").play("Idle_Right")
 
@@ -113,16 +113,16 @@ func _on_an_dialogue_finished():
 	_an_runs()
 
 # ===============================
-# AN PERGI
+# AN PERGI — lari ke bawah
 # ===============================
 func _an_runs():
 	an.get_node("AnimatedSprite2D").flip_h = false
-	an.get_node("AnimatedSprite2D").play("Walk_Right")
+	an.get_node("AnimatedSprite2D").play("Walk_Down")
 
 	var tween = create_tween()
-	tween.tween_property(an, "position", an.position + Vector2(300, 0), 2.5)\
+	tween.tween_property(an, "position", an.position + Vector2(0, 300), 4.0)\
 		 .set_trans(Tween.TRANS_SINE)
-	tween.parallel().tween_property(an, "modulate:a", 0.0, 2.0)
+	tween.parallel().tween_property(an, "modulate:a", 0.0, 3.5)
 	await tween.finished
 	an.queue_free()
 

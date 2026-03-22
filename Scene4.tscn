@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_d6qs6"]
 [ext_resource type="Script" uid="uid://bxad6hmo3h6yq" path="res://An_4.gd" id="5_ff78r"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_gness"]
-[ext_resource type="Script" uid="uid://dek83w48aj7a" path="res://Camera2d_2.gd" id="7_v0lyp"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="8_u66nl"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="9_q0k4w"]
 
@@ -420,6 +419,8 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+walk_target = Vector2(0, -60)
+an_position = Vector2(80, 40)
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1901012365]
 top_level = true
@@ -462,8 +463,6 @@ limit_top = -175
 limit_right = 253
 limit_bottom = 166
 editor_draw_limits = true
-script = ExtResource("7_v0lyp")
-ampong_path = NodePath("../Ampong")
 
 [node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("8_u66nl")]
 
