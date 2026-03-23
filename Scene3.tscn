@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://fagwggoblnq1" path="res://Transition_3.gd" id="8_lqb4a"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="9_0kn71"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="10_8asbq"]
+[ext_resource type="Texture2D" uid="uid://cd1oc8npvwyxc" path="res://Map 3 + 4.png" id="11_8hiql"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_isnyj"]
 atlas = ExtResource("3_v6l5f")
@@ -494,5 +495,10 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 
 [node name="QuestUI" parent="." unique_id=1151423946 instance=ExtResource("10_8asbq")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2107723611]
+texture_filter = 1
+position = Vector2(95, 78)
+texture = ExtResource("11_8hiql")
 
 [connection signal="body_entered" from="ExitToScene4" to="ExitToScene4" method="_on_body_entered"]
