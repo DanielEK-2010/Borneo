@@ -422,7 +422,6 @@ amin_path = NodePath("../Aminn")
 an_path = NodePath("../An")
 camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
-narration_ui_path = NodePath("../NarrationUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
 
