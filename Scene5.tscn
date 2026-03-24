@@ -412,6 +412,12 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_03v0p"]
 radius = 7.07
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_5dr5i"]
+radius = 9.055386
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mwr5c"]
+size = Vector2(73, 14)
+
 [node name="Scene5" type="Node2D" unique_id=264426718]
 script = ExtResource("1_1qc6r")
 
@@ -521,3 +527,22 @@ size_flags_vertical = 6
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1859528332]
 texture_filter = 1
 texture = ExtResource("14_5dr5i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=17658483]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=467380764]
+polygon = PackedVector2Array(-256, -130, -256, 145, 256, 146, 256, -131, -256, -131, -276, -282, 345, -297, 337, 308, -364, 290, -329, -249)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1138410045]
+position = Vector2(117, 58)
+shape = SubResource("CircleShape2D_5dr5i")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=650996405]
+polygon = PackedVector2Array(99, 38, 105, 41, 111, 43, 123, 44, 137, 45, 148, 46, 162, 45, 165, 45, 175, 44, 181, 41, 184, 37, 185, 35, 186, 27, 186, 17, 185, 12, 183, 8, 179, 5, 170, -4, 169, -10, 162, -16, 157, -19, 152, -22, 145, -26, 145, -31, 144, -33, 128, -33, 119, -20, 113, -6, 111, -5, 109, -2, 107, 5, 101, 12, 93, 24, 93, 29, 94, 34)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=477630399]
+polygon = PackedVector2Array(-187, -94, -110, -94, -110, -98, -106, -98, -105, -94, -89, -94, -88, -74, -95, -73, -95, -69, -98, -67, -100, -67, -103, -70, -106, -73, -138, -73, -170, -73, -176, -74, -180, -75, -185, -77, -188, -81, -188, -92)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1454796428]
+position = Vector2(-184.5, -59)
+shape = SubResource("RectangleShape2D_mwr5c")

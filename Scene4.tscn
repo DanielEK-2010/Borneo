@@ -493,5 +493,16 @@ texture_filter = 1
 position = Vector2(96, 52)
 texture = ExtResource("9_ff78r")
 
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1513477910]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1352636470]
+polygon = PackedVector2Array(-256, -256, -256, 145, 108, 145, 108, -256, -256, -256, -217, -408, 613, -435, 550, 467, -481, 386, -414, -403, -311, -417)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1465741844]
+polygon = PackedVector2Array(-204, -174, -204, -159, -212, -156, -214, -149, -214, -147, -203, -143, -189, -139, -164, -139, -158, -148, -158, -150, -166, -156, -168, -161, -170, -174, -172, -176, -202, -176)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=420998463]
+polygon = PackedVector2Array(-44, 73, -44, 69, -42, 65, -41, 63, -36, 56, -30, 53, -29, 49, -27, 46, -23, 43, -20, 42, -18, 42, -12, 44, -8, 47, -3, 52, 0, 53, 2, 55, 4, 59, 6, 64, 6, 68, 5, 70, 0, 72, -5, 73, -23, 74, -27, 75, -30, 75, -37, 74)
+
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]
