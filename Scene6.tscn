@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://e5vo44ui730q"]
 
+[ext_resource type="Texture2D" uid="uid://c4eyl2d84lpy0" path="res://Map 6 - 8 (2).png" id="1_3g6vj"]
+
 [node name="Scene6" type="Node2D" unique_id=2068975585]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1281065796]
+texture_filter = 1
+position = Vector2(-10, 2)
+texture = ExtResource("1_3g6vj")
