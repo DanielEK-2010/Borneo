@@ -5,7 +5,6 @@ extends Node
 @export var an_path : NodePath
 @export var camera_path : NodePath
 @export var dialogue_ui_path : NodePath
-@export var narration_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 
@@ -19,7 +18,6 @@ extends Node
 @onready var an = get_node(an_path)
 @onready var cam = get_node(camera_path)
 @onready var dialogue_ui = get_node(dialogue_ui_path)
-@onready var narration_ui = get_node(narration_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
 
@@ -35,7 +33,6 @@ func _ready():
 	an.position = an_spawn
 	an.visible = false
 
-	# Ampong & Amin hadap bawah (mancing)
 	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 	amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
@@ -45,23 +42,15 @@ func _ready():
 	start_opening()
 
 # ===============================
-# OPENING — fade in + narasi
+# OPENING — fade in langsung tanpa narasi
 # ===============================
 func start_opening():
-	# Fade in dari hitam
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	hitam.visible = false
 
-	await get_tree().create_timer(0.3).timeout
-
-	# Narasi "Keesokan harinya..."
-	narration_ui.start_narration(["Keesokan harinya..."])
-	narration_ui.narration_finished.connect(_on_narration_finished, CONNECT_ONE_SHOT)
-
-func _on_narration_finished():
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_nunggu()
 

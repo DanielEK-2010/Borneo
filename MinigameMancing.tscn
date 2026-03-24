@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dy6c5u5qh65k3"]
+
+[ext_resource type="Script" uid="uid://cg10lgiqvad1d" path="res://MinigameMancing.gd" id="1_gn5fr"]
+
+[node name="MinigameMancing" type="Node2D" unique_id=985651879]
+script = ExtResource("1_gn5fr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=603677007]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=214608928]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer" unique_id=1151694777]
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1276306867]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1688960262]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=584754457]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer" unique_id=151558872]
+
+[node name="Timer" type="Timer" parent="." unique_id=89837833]

@@ -32,7 +32,6 @@ func _ready():
 	ampong.position = spawn_position
 	an.position = an_position
 
-	# An hadap kanan lihat sungai
 	an.get_node("AnimatedSprite2D").flip_h = false
 	an.get_node("AnimatedSprite2D").play("Idle_Right")
 
@@ -65,7 +64,6 @@ func _ampong_walk_to_target():
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
-	# Ampong hadap kanan lihat An dari diagonal
 	ampong.get_node("AnimatedSprite2D").flip_h = false
 	ampong.get_node("AnimatedSprite2D").play("Idle_Right")
 
@@ -134,12 +132,48 @@ func _an_runs():
 	])
 	dialogue_ui.dialogue_finished.connect(_on_ending_finished, CONNECT_ONE_SHOT)
 
+# ===============================
+# FADE OUT + TEKS KEESOKAN HARINYA
+# ===============================
 func _on_ending_finished():
 	phase = Phase.DONE
 	hitam.modulate.a = 0.0
 	hitam.visible = true
+
+	# Fade ke hitam
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
+
+	# Layar hitam diam sebentar
+	await get_tree().create_timer(1.0).timeout
+
+	# Tampilkan teks di tengah layar
+	_show_next_day_text()
+
+func _show_next_day_text():
+	var label = Label.new()
+	label.text = "Keesokan harinya..."
+	label.add_theme_font_size_override("font_size", 32)
+	label.set_anchors_preset(Control.PRESET_CENTER)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.modulate = Color(1, 1, 1, 0)
+	add_child(label)
+
+	# Fade in teks
+	var tween = create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 1.5)
+	await tween.finished
+
+	await get_tree().create_timer(2.0).timeout
+
+	# Fade out teks
+	var tween2 = create_tween()
+	tween2.tween_property(label, "modulate:a", 0.0, 1.0)
+	await tween2.finished
+
+	label.queue_free()
+	await get_tree().create_timer(0.5).timeout
 	get_tree().change_scene_to_file("res://Scene5.tscn")
