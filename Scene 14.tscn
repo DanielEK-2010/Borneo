@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxhxibj58grqs"]
+
+[ext_resource type="Texture2D" uid="uid://cnbcidbjkeltu" path="res://Untitled 03-24-2026 10-02-03.png" id="1_w22u3"]
+
+[node name="Node2D" type="Node2D" unique_id=770890173]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001079260]
+texture_filter = 1
+texture = ExtResource("1_w22u3")
