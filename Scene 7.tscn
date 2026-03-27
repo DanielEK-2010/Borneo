@@ -8,3 +8,11 @@
 texture_filter = 1
 position = Vector2(-2, -186)
 texture = ExtResource("1_3mbts")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=247491561]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=18063097]
+polygon = PackedVector2Array(-257, 144, -71, 144, -71, 150, -9, 150, -9, 144, 151, 144, 151, 150, 213, 150, 213, 144, 257, 144, 256, 256, -256, 256, -256, 48, -396, 54, -410, 351, 369, 346, 346, -38, -218, -17)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=832914840]
+polygon = PackedVector2Array(85, 216, 127, 216, 131, 211, 140, 211, 143, 216, 173, 216, 173, 241, 172, 252, 86, 252, 85, 241)

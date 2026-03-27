@@ -2,8 +2,41 @@
 
 [ext_resource type="Texture2D" uid="uid://drle1gm5rjpt5" path="res://Untitled 03-24-2026 08-00-51 (5).png" id="1_mu263"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mu263"]
+size = Vector2(105, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ineq"]
+size = Vector2(105, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vtww"]
+size = Vector2(2, 80)
+
 [node name="Node2D" type="Node2D" unique_id=747870984]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=947727810]
 texture_filter = 1
 texture = ExtResource("1_mu263")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=91417677]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=2052946067]
+polygon = PackedVector2Array(-106, -39, 113, -39, 113, -83, 120, -83, 120, -130, -114, -130, -114, -83, -106, -83)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=420707496]
+polygon = PackedVector2Array(-128, -35, -129, 128, 128, 128, 128, -128, -128, -128, -128, -34, -176, -6, -187, -169, 161, -154, 158, 162, -176, 164, -173, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1236271121]
+position = Vector2(-76.5, 2.5)
+shape = SubResource("RectangleShape2D_mu263")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1889144738]
+position = Vector2(82, 2)
+shape = SubResource("RectangleShape2D_4ineq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=381800414]
+position = Vector2(29, 28)
+shape = SubResource("RectangleShape2D_1vtww")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=992937189]
+position = Vector2(-23, 27)
+shape = SubResource("RectangleShape2D_1vtww")

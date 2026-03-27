@@ -7,3 +7,8 @@
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001079260]
 texture_filter = 1
 texture = ExtResource("1_w22u3")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=2096278022]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=52209925]
+polygon = PackedVector2Array(-128, -78, -79, -78, -70, -69, -65, -69, -56, -78, -8, -78, -8, -70, 72, -69, 73, -79, 126, -78, 128, 129, -132, 129, -128, -79, -156, -69, -154, 146, 153, 150, 149, -148, -140, -150)
