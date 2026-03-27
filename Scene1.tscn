@@ -486,6 +486,7 @@ limit_top = -257
 limit_right = 256
 limit_bottom = 155
 position_smoothing_enabled = true
+editor_draw_limits = true
 
 [node name="ExitToKapuas" type="Area2D" parent="." unique_id=1614480154]
 position = Vector2(-343.00003, 238.99998)

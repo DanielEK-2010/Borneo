@@ -2,13 +2,38 @@
 
 [ext_resource type="Texture2D" uid="uid://cnbcidbjkeltu" path="res://Untitled 03-24-2026 10-02-03.png" id="1_w22u3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
+size = Vector2(51, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vg0vj"]
+size = Vector2(21.5, 55)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_visel"]
+radius = 8.062258
+
 [node name="Node2D" type="Node2D" unique_id=770890173]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001079260]
 texture_filter = 1
+position = Vector2(-13, 114)
 texture = ExtResource("1_w22u3")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=2096278022]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=52209925]
-polygon = PackedVector2Array(-128, -78, -79, -78, -70, -69, -65, -69, -56, -78, -8, -78, -8, -70, 72, -69, 73, -79, 126, -78, 128, 129, -132, 129, -128, -79, -156, -69, -154, 146, 153, 150, 149, -148, -140, -150)
+polygon = PackedVector2Array(-128, -78, -79, -78, -70, -69, -65, -69, -56, -78, -8, -78, -8, -70, 72, -69, 73, -78, 128, -78, 128, 128, -129, 128, -128, -79, -156, -69, -154, 146, 153, 150, 149, -148, -140, -150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2030730600]
+position = Vector2(-59.5, 45)
+shape = SubResource("RectangleShape2D_w22u3")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=31004903]
+position = Vector2(-100.75, 79.5)
+shape = SubResource("RectangleShape2D_vg0vj")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1780759988]
+position = Vector2(90, -33)
+shape = SubResource("CircleShape2D_visel")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1893090274]
+polygon = PackedVector2Array(36, 59, 37, 57, 41, 52, 46, 48, 52, 45, 55, 44, 62, 43, 74, 43, 81, 44, 85, 45, 90, 48, 95, 52, 99, 57, 100, 59, 100, 87, 90, 92, 80, 95, 70, 96, 57, 96, 48, 94, 42, 91, 36, 87, 36, 70)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cv0ay342kb1xe"]
+
+[ext_resource type="Script" uid="uid://dve4wigoncvl" path="res://area_2d_2.gd" id="1_g88od"]
+[ext_resource type="Texture2D" uid="uid://bc5soq1pyhn0a" path="res://Aminn Picture 2.png" id="1_gfgqj"]
+[ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="2_gfgqj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gfgqj"]
+radius = 159.24286
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8go5u"]
+
+[node name="Node2D" type="Node2D" unique_id=2034975581]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973482142]
+position = Vector2(186.99998, 86.99999)
+scale = Vector2(0.15404412, 0.17035715)
+texture = ExtResource("1_gfgqj")
+
+[node name="Bowl area" type="Area2D" parent="Sprite2D" unique_id=83741022]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Bowl area" unique_id=970012136]
+position = Vector2(-6.4915466, 3.0517578e-05)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CircleShape2D_gfgqj")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1842608860]
+script = ExtResource("1_g88od")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D2" unique_id=1666531742]
+position = Vector2(84, -3.9999998)
+scale = Vector2(0.2109375, 0.34375)
+texture = ExtResource("2_gfgqj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1430860464]
+position = Vector2(85, -3)
+shape = SubResource("CircleShape2D_8go5u")
+
+[connection signal="area_shape_entered" from="Area2D2" to="Area2D2" method="_on_area_shape_entered"]
