@@ -11,14 +11,14 @@ radius = 159.24286
 
 [node name="Node2D" type="Node2D" unique_id=2034975581]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=973482142]
+[node name="Bowl" type="Sprite2D" parent="." unique_id=973482142]
 position = Vector2(186.99998, 86.99999)
 scale = Vector2(0.15404412, 0.17035715)
 texture = ExtResource("1_gfgqj")
 
-[node name="Bowl area" type="Area2D" parent="Sprite2D" unique_id=83741022]
+[node name="Bowl_area" type="Area2D" parent="Bowl" unique_id=83741022]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Bowl area" unique_id=970012136]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bowl/Bowl_area" unique_id=970012136]
 position = Vector2(-6.4915466, 3.0517578e-05)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CircleShape2D_gfgqj")
