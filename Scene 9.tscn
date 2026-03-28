@@ -40,3 +40,10 @@ shape = SubResource("RectangleShape2D_1vtww")
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=992937189]
 position = Vector2(-23, 27)
 shape = SubResource("RectangleShape2D_1vtww")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2133424647]
+limit_left = -128
+limit_top = -128
+limit_right = 128
+limit_bottom = 128
+editor_draw_limits = true
