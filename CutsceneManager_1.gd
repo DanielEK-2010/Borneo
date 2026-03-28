@@ -9,8 +9,7 @@ extends Node
 @export var hitam_path : NodePath
 
 @export var cam_start : Vector2 = Vector2(-600, -300)
-@export var cam_mid : Vector2 = Vector2(-600, 0)
-@export var cam_end : Vector2 = Vector2(-600, 300)
+@export var cam_end : Vector2 = Vector2(0, 0)
 @export var cam_toko : Vector2 = Vector2(0, 0)
 
 @onready var ampong = get_node(ampong_path)
@@ -32,38 +31,44 @@ func _ready():
 	narration_ui.visible = false
 	hitam.visible = true
 	hitam.modulate.a = 1.0
+
+	# Kamera mulai di atas sungai, zoom in dekat
+	cam.global_position = cam_start
+	cam.zoom = Vector2(3.0, 3.0)
+
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
 
 # ===============================
-# OPENING — fade in pakai tween, kamera turun pelan
+# OPENING — fade in
 # ===============================
 func start_opening():
-	cam.global_position = cam_start
-	cam.zoom = Vector2(1.1, 1.1)
-
-	# Fade in dari hitam
 	var tween_in = create_tween()
 	tween_in.tween_property(hitam, "modulate:a", 0.0, 1.5)
 	await tween_in.finished
 	hitam.visible = false
 
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
+
+	# Mulai kamera turun dan narasi BERSAMAAN
 	_move_camera_cinematic()
 	start_narration()
 
 # ===============================
-# KAMERA CINEMATIC
+# KAMERA TURUN PELAN TANPA BERHENTI
 # ===============================
 func _move_camera_cinematic():
+	# Turun sangat pelan dari atas ke posisi Ampong
+	# Durasi panjang supaya lambat — sesuaikan dengan panjang narasi
 	var tween = create_tween()
-	tween.tween_property(cam, "global_position", cam_mid, 3.5)\
-		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(cam, "global_position", cam_end, 3.5)\
-		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(cam, "global_position", cam_end, 12.0)\
+		 .set_trans(Tween.TRANS_LINEAR)
+	# Saat sampai bawah, langsung ikut Ampong
+	await tween.finished
+	_attach_camera_to_ampong()
 
 # ===============================
-# NARASI
+# NARASI — jalan bersamaan dengan kamera
 # ===============================
 func start_narration():
 	phase = Phase.NARRATION
@@ -75,17 +80,27 @@ func start_narration():
 	narration_ui.narration_finished.connect(_on_narration_finished, CONNECT_ONE_SHOT)
 
 func _on_narration_finished():
-	move_camera_to_toko()
+	# Narasi selesai tapi kamera mungkin masih jalan
+	# Tunggu kamera sampai bawah dulu kalau belum
+	pass
 
 # ===============================
-# KAMERA GESER KE DEPAN TOKO
+# KAMERA SAMPAI BAWAH — ikut Ampong
 # ===============================
-func move_camera_to_toko():
-	var tween = create_tween()
-	tween.tween_property(cam, "global_position", cam_toko, 4.0)\
-		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.parallel().tween_property(cam, "zoom", Vector2(1, 1), 4.0)
-	await tween.finished
+func _attach_camera_to_ampong():
+	cam.reparent(ampong)
+	cam.position = Vector2.ZERO
+	# Zoom gameplay lebih dekat
+	cam.zoom = Vector2(3.5, 3.5)
+
+	# Kalau narasi sudah selesai, langsung dialog
+	# Kalau belum, tunggu narasi selesai
+	if phase == Phase.NARRATION:
+		narration_ui.narration_finished.connect(_start_dialog_after_attach, CONNECT_ONE_SHOT)
+	else:
+		_start_dialog_after_attach()
+
+func _start_dialog_after_attach():
 	start_dialog_intro()
 
 # ===============================
@@ -108,8 +123,6 @@ func _on_dialogue_finished():
 	phase = Phase.PLAYER_CONTROL
 	ampong.can_move = true
 	amin.start_follow()
-	cam.reparent(ampong)
-	cam.position = Vector2.ZERO
 	quest_ui.show_quest("Pergi menuju Jembatan Kapuas")
 
 # ===============================
@@ -119,11 +132,10 @@ func go_to_scene2():
 	ampong.can_move = false
 	quest_ui.hide_quest()
 
-	# Fade out ke hitam
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
-	get_tree().change_scene_to_file("res://Scene2.tscn")  # sesuaikan path
+	get_tree().change_scene_to_file("res://Scene2.tscn")

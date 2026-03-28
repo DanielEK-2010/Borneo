@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cq81gj8bwvws2" path="res://Aminn_1.gd" id="9_18mi4"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="11_ryq7f"]
 [ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="11_uhspm"]
+[ext_resource type="Script" uid="uid://dx6gtypdify8t" path="res://Camera2d_1.gd" id="12_0gon3"]
 [ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="12_g0vqg"]
 [ext_resource type="Texture2D" uid="uid://bvsixqqa87f8p" path="res://Map (3).png" id="14_ibt8b"]
 
@@ -485,8 +486,10 @@ limit_left = -256
 limit_top = -257
 limit_right = 256
 limit_bottom = 155
+limit_smoothed = true
 position_smoothing_enabled = true
 editor_draw_limits = true
+script = ExtResource("12_0gon3")
 
 [node name="ExitToKapuas" type="Area2D" parent="." unique_id=1614480154]
 position = Vector2(-343.00003, 238.99998)
