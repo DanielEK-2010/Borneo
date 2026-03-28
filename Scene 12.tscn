@@ -32,3 +32,9 @@ shape = SubResource("RectangleShape2D_ffivc")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=85608597]
 polygon = PackedVector2Array(-256, -130, -256, 145, 256, 146, 256, -131, -256, -131, -276, -282, 345, -297, 337, 308, -364, 290, -329, -249)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1262514747]
+limit_left = -256
+limit_top = -256
+limit_right = 256
+limit_bottom = 145

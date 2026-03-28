@@ -15,3 +15,10 @@ polygon = PackedVector2Array(-87, -128, -87, -50, -77, -50, -77, 2, 128, 2, 128,
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1728224286]
 polygon = PackedVector2Array(-128, -129, -128, 44, 128, 44, 128, -128, -128, -128, -112, -166, 157, -167, 157, 138, -154, 135, -151, -126)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1548306311]
+limit_left = -128
+limit_top = -128
+limit_right = 128
+limit_bottom = 128
+editor_draw_limits = true

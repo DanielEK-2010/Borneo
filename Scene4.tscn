@@ -459,10 +459,10 @@ shape = SubResource("CircleShape2D_w18vb")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990731006]
 zoom = Vector2(3, 3)
-limit_left = -259
-limit_top = -175
-limit_right = 253
-limit_bottom = 166
+limit_left = -159
+limit_top = -201
+limit_right = 353
+limit_bottom = 195
 editor_draw_limits = true
 
 [node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("8_u66nl")]

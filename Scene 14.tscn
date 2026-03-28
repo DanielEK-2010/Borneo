@@ -37,3 +37,9 @@ shape = SubResource("CircleShape2D_visel")
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1893090274]
 polygon = PackedVector2Array(36, 59, 37, 57, 41, 52, 46, 48, 52, 45, 55, 44, 62, 43, 74, 43, 81, 44, 85, 45, 90, 48, 95, 52, 99, 57, 100, 59, 100, 87, 90, 92, 80, 95, 70, 96, 57, 96, 48, 94, 42, 91, 36, 87, 36, 70)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1401865618]
+limit_left = -140
+limit_top = -14
+limit_right = 115
+limit_bottom = 241
