@@ -7,7 +7,7 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 
-@export var spawn_position : Vector2 = Vector2(400, 0)
+@export var spawn_position : Vector2 = Vector2(-400, 0)
 @export var persimpangan_position : Vector2 = Vector2(0, 0)
 
 @onready var ampong = get_node(ampong_path)
@@ -28,6 +28,7 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	# Spawn dari kiri
 	ampong.position = spawn_position + Vector2(0, 5)
 	amin.position = spawn_position + Vector2(0, -5)
 
@@ -52,12 +53,13 @@ func start_opening():
 	_walk_to_persimpangan()
 
 # ===============================
-# AUTO-WALK DARI KANAN KE PERSIMPANGAN
+# AUTO-WALK DARI KIRI KE PERSIMPANGAN
 # ===============================
 func _walk_to_persimpangan():
-	ampong.get_node("AnimatedSprite2D").flip_h = true
+	# Jalan ke kanan — tidak perlu flip
+	ampong.get_node("AnimatedSprite2D").flip_h = false
 	ampong.get_node("AnimatedSprite2D").play("Walk_Right")
-	amin.force_play("Walk_Right", true)
+	amin.force_play("Walk_Right", false)
 
 	var tween = create_tween()
 	tween.tween_property(ampong, "position", persimpangan_position + Vector2(0, 5), 6.0)\
@@ -66,6 +68,7 @@ func _walk_to_persimpangan():
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
+	# Ampong hadap atas, Amin hadap bawah
 	ampong.get_node("AnimatedSprite2D").flip_h = false
 	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
 	amin.force_play("Idle_Down")

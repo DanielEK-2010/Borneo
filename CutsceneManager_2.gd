@@ -6,6 +6,7 @@ extends Node
 @export var camera_path : NodePath
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
+@export var hitam_path : NodePath
 
 @onready var ampong = get_node(ampong_path)
 @onready var amin = get_node(amin_path)
@@ -13,16 +14,37 @@ extends Node
 @onready var camera = get_node(camera_path)
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
+@onready var hitam = get_node(hitam_path)
 
-enum Phase { INTRO_DIALOGUE, PLAYER_CONTROL, AN_DIALOGUE, DONE }
+enum Phase { INTRO_DIALOGUE, PAN_TO_AN, PLAYER_CONTROL, AN_DIALOGUE, DONE }
 var phase = Phase.INTRO_DIALOGUE
 
+# ===============================
+# READY
+# ===============================
 func _ready():
 	ampong.can_move = false
-	dialogue_ui.dialogue_finished.connect(_on_dialogue_finished)
+	hitam.visible = true
+	hitam.modulate.a = 1.0
+
+	await get_tree().create_timer(0.3).timeout
+	start_opening()
+
+# ===============================
+# OPENING — fade in
+# ===============================
+func start_opening():
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.0, 1.5)
+	await tween.finished
+	hitam.visible = false
+
 	await get_tree().create_timer(0.3).timeout
 	_start_intro()
 
+# ===============================
+# DIALOG INTRO — sampai Amin bilang "Lihat siapa itu"
+# ===============================
 func _start_intro():
 	phase = Phase.INTRO_DIALOGUE
 	dialogue_ui.start_dialogue([
@@ -31,16 +53,16 @@ func _start_intro():
 		{"name": "Ampong", "text": "Besok mancing yuk! Lagi air pasang, pasti banyak ikan!"},
 		{"name": "Amin",   "text": "Memangnya kamu sudah izin sama ibu kamu?"},
 		{"name": "Ampong", "text": "Ya… Belum sih… Nanti aku izin deh!"},
-		{"name": "Amin",   "text": "Lihat, siapa itu? Berdirinya tepi sekali! Ayo datangi dia!"},
-		{"name": "Ampong", "text": "Ya! Kita harus memberitahunya, Min…"},
+		{"name": "Amin",   "text": "Lihat, siapa itu? Berdirinya tepi sekali!"},
 	])
+	dialogue_ui.dialogue_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 
-func _on_dialogue_finished():
-	match phase:
-		Phase.INTRO_DIALOGUE:
-			_pan_to_an()
-		Phase.AN_DIALOGUE:
-			_an_runs()
+# ===============================
+# SETELAH AMIN BILANG "LIHAT SIAPA ITU" — pan ke An
+# ===============================
+func _on_intro_finished():
+	phase = Phase.PAN_TO_AN
+	_pan_to_an()
 
 func _pan_to_an():
 	camera.pan_to(an.global_position)
@@ -48,15 +70,28 @@ func _pan_to_an():
 	await get_tree().create_timer(1.0).timeout
 	camera.return_to_player()
 	await _wait_for_camera_follow()
+
+	# Setelah kamera balik, Ampong baru bilang
+	dialogue_ui.start_dialogue([
+		{"name": "Ampong", "text": "Ya! Kita harus memberitahunya, Min…"},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_ampong_response_finished, CONNECT_ONE_SHOT)
+
+func _on_ampong_response_finished():
 	_enable_player()
 
+# ===============================
+# PLAYER CONTROL
+# ===============================
 func _enable_player():
 	phase = Phase.PLAYER_CONTROL
 	ampong.can_move = true
 	amin.start_follow()
 	quest_ui.show_quest("Dekati anak perempuan di ujung jembatan")
 
-# Dipanggil dari An.gd saat player interact
+# ===============================
+# DIPANGGIL DARI An.gd SAAT INTERACT
+# ===============================
 func on_an_interacted():
 	if phase != Phase.PLAYER_CONTROL:
 		return
@@ -69,10 +104,35 @@ func on_an_interacted():
 		{"name": "??",     "text": "Jangan… Nanti kamu juga bakal jauhin aku… Aku ini orang aneh…"},
 		{"name": "Ampong", "text": "Ga! Ga bakal. Kok kamu nangis? Jangan nangis, ayo main!"},
 	])
+	dialogue_ui.dialogue_finished.connect(_an_runs, CONNECT_ONE_SHOT)
 
+# ===============================
+# AN LARI KE KIRI DAN MENGHILANG DI TEPI LAYAR
+# ===============================
 func _an_runs():
 	phase = Phase.DONE
-	an.run_away()
+
+	# Hitung batas kiri layar dalam world coordinates
+	# Zoom 3.0, lebar layar 1152 → world width = 384
+	# An harus jalan sampai keluar layar kiri
+	var screen_left = camera.global_position.x - (1152.0 / 3.0 / 2.0) - 20
+
+	an.get_node("AnimatedSprite2D").flip_h = true
+	an.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	# An jalan ke kiri sampai tepat di tepi layar
+	var dist = an.global_position.x - screen_left
+	var duration = dist / 80.0  # kecepatan 80px/s
+
+	var tween = create_tween()
+	tween.tween_property(an, "global_position:x", screen_left, duration)\
+		 .set_trans(Tween.TRANS_LINEAR)
+	# Fade out mulai saat An hampir di tepi
+	tween.parallel().tween_property(an, "modulate:a", 0.0, duration)\
+		 .set_trans(Tween.TRANS_LINEAR)
+	await tween.finished
+	an.queue_free()
+
 	await get_tree().create_timer(0.5).timeout
 	dialogue_ui.start_dialogue([
 		{"name": "Ampong", "text": "Yah, dia lari Min…"},
@@ -81,9 +141,20 @@ func _an_runs():
 	])
 	dialogue_ui.dialogue_finished.connect(_go_to_next_scene, CONNECT_ONE_SHOT)
 
+# ===============================
+# PINDAH KE SCENE 3
+# ===============================
 func _go_to_next_scene():
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	await tween.finished
 	get_tree().change_scene_to_file("res://Scene3.tscn")
 
+# ===============================
+# HELPERS
+# ===============================
 func _wait_for_camera_hold() -> void:
 	while camera.state != camera.CamState.CUTSCENE_HOLD:
 		await get_tree().process_frame
