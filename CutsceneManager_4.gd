@@ -31,6 +31,19 @@ func _ready():
 
 	ampong.position = spawn_position
 	an.position = an_position
+	
+# --- BAGIAN KAMERA (Sama dengan Scene 3 + Limit) ---
+	await get_tree().process_frame
+	if cam:
+		cam.reparent(ampong)
+		cam.position = Vector2.ZERO
+		
+		# Setting limit agar kamera tidak keluar map 512x512
+		cam.limit_left = 0
+		cam.limit_top = 0
+		cam.limit_right = 512
+		cam.limit_bottom = 512
+# --------------------------------------------------
 
 	an.get_node("AnimatedSprite2D").flip_h = false
 	an.get_node("AnimatedSprite2D").play("Idle_Right")
