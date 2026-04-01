@@ -10,24 +10,25 @@ enum CamState { FOLLOW, CUTSCENE_PAN, CUTSCENE_HOLD, RETURNING }
 var state = CamState.FOLLOW
 var pan_target : Vector2 = Vector2.ZERO
 
+func _ready():
+	# Set limit supaya kamera tidak keluar map
+	limit_left = 0
+	limit_top = 0
+	limit_right = 512
+	limit_bottom = 512
+
 func _process(delta):
 	match state:
 		CamState.FOLLOW:
 			if get_parent() == ampong:
-				# Jika menempel pada Ampong, cukup lerp ke posisi lokal (0,0)
 				position = position.lerp(Vector2.ZERO, 8 * delta)
 			elif ampong:
 				global_position = global_position.lerp(ampong.global_position, 8 * delta)
-
 		CamState.CUTSCENE_PAN:
 			global_position = global_position.lerp(pan_target, pan_speed * delta)
 			if global_position.distance_to(pan_target) < 3.0:
 				state = CamState.CUTSCENE_HOLD
-
 		CamState.RETURNING:
-			var target = Vector2.ZERO if get_parent() == ampong else ampong.global_position
-			var current = position if get_parent() == ampong else global_position
-			
 			if get_parent() == ampong:
 				position = position.lerp(Vector2.ZERO, return_speed * delta)
 				if position.length() < 2.0:

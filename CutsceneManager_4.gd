@@ -31,23 +31,13 @@ func _ready():
 
 	ampong.position = spawn_position
 	an.position = an_position
-	
-# --- BAGIAN KAMERA (Sama dengan Scene 3 + Limit) ---
-	await get_tree().process_frame
-	if cam:
-		cam.reparent(ampong)
-		cam.position = Vector2.ZERO
-		
-		# Setting limit agar kamera tidak keluar map 512x512
-		cam.limit_left = 0
-		cam.limit_top = 0
-		cam.limit_right = 512
-		cam.limit_bottom = 512
-# --------------------------------------------------
 
 	an.get_node("AnimatedSprite2D").flip_h = false
 	an.get_node("AnimatedSprite2D").play("Idle_Right")
 
+	# Reparent kamera ke Ampong supaya ikut
+	await get_tree().process_frame
+	cam.reparent(ampong)
 	cam.position = Vector2.ZERO
 
 	await get_tree().create_timer(0.3).timeout
@@ -153,16 +143,12 @@ func _on_ending_finished():
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 
-	# Fade ke hitam
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
-	# Layar hitam diam sebentar
 	await get_tree().create_timer(1.0).timeout
-
-	# Tampilkan teks di tengah layar
 	_show_next_day_text()
 
 func _show_next_day_text():
@@ -175,14 +161,12 @@ func _show_next_day_text():
 	label.modulate = Color(1, 1, 1, 0)
 	add_child(label)
 
-	# Fade in teks
 	var tween = create_tween()
 	tween.tween_property(label, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
 	await get_tree().create_timer(2.0).timeout
 
-	# Fade out teks
 	var tween2 = create_tween()
 	tween2.tween_property(label, "modulate:a", 0.0, 1.0)
 	await tween2.finished
