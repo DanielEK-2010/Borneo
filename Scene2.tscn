@@ -419,7 +419,7 @@ script = ExtResource("1_dgowk")
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=719237354]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-205, -45)
+position = Vector2(219, -45)
 safe_margin = 0.2
 script = ExtResource("2_8s2s7")
 speed = 40
@@ -437,7 +437,7 @@ shape = SubResource("CircleShape2D_ojdbi")
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1304018568]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-166, -83)
+position = Vector2(311, -83)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_lko7t")
@@ -458,10 +458,11 @@ shape = SubResource("CircleShape2D_03v0p")
 [node name="An" type="CharacterBody2D" parent="." unique_id=567144982]
 top_level = true
 y_sort_enabled = true
-position = Vector2(275, -83)
+position = Vector2(-145, -83)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_s4jcj")
+run_direction = Vector2(-1, 0)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1534846232]
 position = Vector2(-81, 9)
@@ -500,6 +501,7 @@ an_path = NodePath("../An")
 camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
+hitam_path = NodePath("../FadeLayer/Hitam")
 
 [node name="QuestUI" parent="." unique_id=1151423946 instance=ExtResource("11_uhbyb")]
 
@@ -516,6 +518,25 @@ polygon = PackedVector2Array(-267, -59, -261, 280, 336, 289, 267, -60)
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2039240467]
 position = Vector2(0, 6)
 polygon = PackedVector2Array(-256, -45, -257, -80, 255, -80, 256, -52, 370, -61, 319, -196, 323, -283, -17, -276, -261, -283, -286, -257, -272, -46)
+
+[node name="FadeLayer" type="CanvasLayer" parent="." unique_id=2022020098]
+layer = 10
+
+[node name="Hitam" type="ColorRect" parent="FadeLayer" unique_id=746908336]
+visible = false
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124677.01
+offset_top = -43872.0
+offset_right = -123525.01
+offset_bottom = -43224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(311.09064, 20839.27)
+size_flags_horizontal = 6
+size_flags_vertical = 6
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]

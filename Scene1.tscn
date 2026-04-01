@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://cq81gj8bwvws2" path="res://Aminn_1.gd" id="9_18mi4"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="11_ryq7f"]
 [ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="11_uhspm"]
-[ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="12_g0vqg"]
+[ext_resource type="Script" uid="uid://dx6gtypdify8t" path="res://Camera2d_1.gd" id="12_0gon3"]
 [ext_resource type="Texture2D" uid="uid://bvsixqqa87f8p" path="res://Map (3).png" id="14_ibt8b"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_isnyj"]
@@ -479,14 +479,15 @@ position = Vector2(-80, 11)
 shape = SubResource("CircleShape2D_pkg7o")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=106888514]
-position = Vector2(-575, -320)
+position = Vector2(-152, -248)
 zoom = Vector2(3, 3)
-limit_left = -256
-limit_top = -257
-limit_right = 256
-limit_bottom = 155
-position_smoothing_enabled = true
+limit_left = -255
+limit_top = -258
+limit_right = 257
+limit_bottom = 154
+limit_smoothed = true
 editor_draw_limits = true
+script = ExtResource("12_0gon3")
 
 [node name="ExitToKapuas" type="Area2D" parent="." unique_id=1614480154]
 position = Vector2(-343.00003, 238.99998)
@@ -498,11 +499,6 @@ cutscene_manager_path = NodePath("../Cutscene_manager")
 position = Vector2(0.15842319, -0.0073419064)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_jbu08")
-
-[node name="Icon" type="Sprite2D" parent="." unique_id=1848048134]
-visible = false
-position = Vector2(-352, 43)
-texture = ExtResource("12_g0vqg")
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=1006323746]
 layer = 10

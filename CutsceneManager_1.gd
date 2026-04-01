@@ -8,10 +8,9 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 
-@export var cam_start : Vector2 = Vector2(-600, -300)
-@export var cam_mid : Vector2 = Vector2(-600, 0)
-@export var cam_end : Vector2 = Vector2(-600, 300)
-@export var cam_toko : Vector2 = Vector2(0, 0)
+@export var cam_start : Vector2 = Vector2(-152, -248)
+@export var cam_end : Vector2 = Vector2(-140, 20)
+@export var ampong_pos : Vector2 = Vector2(-59, 60)
 
 @onready var ampong = get_node(ampong_path)
 @onready var amin = get_node(amin_path)
@@ -21,8 +20,10 @@ extends Node
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
 
-enum Phase { NARRATION, DIALOG, PLAYER_CONTROL }
+enum Phase { NARRATION, CAMERA_DONE, DIALOG, PLAYER_CONTROL }
 var phase = Phase.NARRATION
+var narration_done = false
+var camera_done = false
 
 # ===============================
 # READY
@@ -32,35 +33,36 @@ func _ready():
 	narration_ui.visible = false
 	hitam.visible = true
 	hitam.modulate.a = 1.0
+
+	cam.global_position = cam_start
+	cam.zoom = Vector2(8.0, 8.0)
+
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
 
 # ===============================
-# OPENING — fade in pakai tween, kamera turun pelan
+# OPENING — fade in
 # ===============================
 func start_opening():
-	cam.global_position = cam_start
-	cam.zoom = Vector2(1.1, 1.1)
-
-	# Fade in dari hitam
 	var tween_in = create_tween()
 	tween_in.tween_property(hitam, "modulate:a", 0.0, 1.5)
 	await tween_in.finished
 	hitam.visible = false
 
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
 	_move_camera_cinematic()
 	start_narration()
 
 # ===============================
-# KAMERA CINEMATIC
+# KAMERA TURUN PELAN KE JEMBATAN
 # ===============================
 func _move_camera_cinematic():
 	var tween = create_tween()
-	tween.tween_property(cam, "global_position", cam_mid, 3.5)\
-		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(cam, "global_position", cam_end, 3.5)\
-		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(cam, "global_position", cam_end, 11.0)\
+		 .set_trans(Tween.TRANS_LINEAR)
+	await tween.finished
+	camera_done = true
+	_try_transition()
 
 # ===============================
 # NARASI
@@ -75,17 +77,38 @@ func start_narration():
 	narration_ui.narration_finished.connect(_on_narration_finished, CONNECT_ONE_SHOT)
 
 func _on_narration_finished():
-	move_camera_to_toko()
+	narration_done = true
+	_try_transition()
 
 # ===============================
-# KAMERA GESER KE DEPAN TOKO
+# CEK KEDUANYA SELESAI
 # ===============================
-func move_camera_to_toko():
+func _try_transition():
+	if not narration_done or not camera_done:
+		return
+	_smooth_to_ampong()
+
+# ===============================
+# SMOOTH KE AMPONG
+# ===============================
+func _smooth_to_ampong():
 	var tween = create_tween()
-	tween.tween_property(cam, "global_position", cam_toko, 4.0)\
+	tween.tween_property(cam, "global_position", ampong_pos, 2.0)\
 		 .set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.parallel().tween_property(cam, "zoom", Vector2(1, 1), 4.0)
+	tween.parallel().tween_property(cam, "zoom", Vector2(3.5, 3.5), 2.0)
 	await tween.finished
+
+	# Simpan global position sebelum reparent
+	var gpos = cam.global_position
+	cam.reparent(ampong)
+	cam.global_position = gpos
+
+	await get_tree().process_frame
+	var tween2 = create_tween()
+	tween2.tween_property(cam, "position", Vector2.ZERO, 0.3)\
+		  .set_trans(Tween.TRANS_SINE)
+	await tween2.finished
+
 	start_dialog_intro()
 
 # ===============================
@@ -108,8 +131,6 @@ func _on_dialogue_finished():
 	phase = Phase.PLAYER_CONTROL
 	ampong.can_move = true
 	amin.start_follow()
-	cam.reparent(ampong)
-	cam.position = Vector2.ZERO
 	quest_ui.show_quest("Pergi menuju Jembatan Kapuas")
 
 # ===============================
@@ -119,11 +140,10 @@ func go_to_scene2():
 	ampong.can_move = false
 	quest_ui.hide_quest()
 
-	# Fade out ke hitam
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
-	get_tree().change_scene_to_file("res://Scene2.tscn")  # sesuaikan path
+	get_tree().change_scene_to_file("res://Scene2.tscn")

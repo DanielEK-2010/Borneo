@@ -410,7 +410,7 @@ animations = [{
 radius = 7.07
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ivucw"]
-size = Vector2(0.12649585, 0.0017747453)
+size = Vector2(0.36894622, 0.0017747453)
 
 [node name="Scene3" type="Node2D" unique_id=561409677]
 
@@ -469,7 +469,7 @@ script = ExtResource("8_lqb4a")
 cutscene_manager_path = NodePath("../CutsceneManager_3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToScene4" unique_id=1514775672]
-position = Vector2(0.039605767, -0.0051906765)
+position = Vector2(0.10653953, 0.0007677814)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_ivucw")
 
