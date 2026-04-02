@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Borneo 2.0"
-run/main_scene="uid://i7exrdstgmlc"
+run/main_scene="uid://cfx2hh3cv5y4q"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
