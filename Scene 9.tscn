@@ -454,7 +454,7 @@ editor_draw_limits = true
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=639996029]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-205, -45)
+position = Vector2(24, 91)
 safe_margin = 0.2
 script = ExtResource("2_4ld4g")
 speed = 40
@@ -472,7 +472,7 @@ shape = SubResource("CircleShape2D_ipdmh")
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1924730865]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-166, -83)
+position = Vector2(99, 69)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_h753f")
@@ -492,7 +492,7 @@ shape = SubResource("CircleShape2D_j1wge")
 [node name="An" type="CharacterBody2D" parent="." unique_id=451094992]
 top_level = true
 y_sort_enabled = true
-position = Vector2(275, -83)
+position = Vector2(66, 72)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_ov1sl")

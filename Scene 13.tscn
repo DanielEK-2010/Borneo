@@ -427,7 +427,7 @@ editor_draw_limits = true
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=639981032]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-205, -45)
+position = Vector2(32, 60)
 safe_margin = 0.2
 script = ExtResource("2_ps4xt")
 speed = 40
