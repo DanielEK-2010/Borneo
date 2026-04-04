@@ -48,6 +48,6 @@ func _on_target() -> void:
 
 func _set_animation() -> void:
 	if velocity != Vector2.ZERO:
-		fish_sprite.play("move")
+		fish_sprite.play("default")
 	else:
 		fish_sprite.stop()

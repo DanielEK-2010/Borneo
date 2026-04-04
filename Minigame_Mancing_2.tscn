@@ -1,0 +1,241 @@
+[gd_scene format=3 uid="uid://cfx2hh3cv5y4q"]
+
+[ext_resource type="Script" uid="uid://bibmad6pv7fs" path="res://fishing_game.gd" id="1_8b58v"]
+[ext_resource type="Texture2D" uid="uid://il70x0xyea5w" path="res://Background Mancing.png" id="2_tchq2"]
+[ext_resource type="Texture2D" uid="uid://d1whh5jrd13dk" path="res://SlimSlider_Background.png" id="3_vc62g"]
+[ext_resource type="Texture2D" uid="uid://dkmobpftebkxs" path="res://SlimSlider_Base.png" id="4_m63yo"]
+[ext_resource type="Script" uid="uid://bb4d2roxk1j3p" path="res://fish.gd" id="5_gvnpk"]
+[ext_resource type="Texture2D" uid="uid://dq6esfrigrrw4" path="res://Orange.png" id="6_s5swy"]
+[ext_resource type="Script" uid="uid://31onq8h0mbo3" path="res://target.gd" id="7_b273g"]
+[ext_resource type="Texture2D" uid="uid://dpumrn8oqgjpo" path="res://crosshair026.png" id="8_v0fqi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki2m4"]
+texture = ExtResource("2_tchq2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dxdyb"]
+texture = ExtResource("3_vc62g")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sytdn"]
+texture = ExtResource("4_m63yo")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21voe"]
+bg_color = Color(0.11417233, 0.26546803, 0.5725157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxdyb"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sytdn"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21voe"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slpfx"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phapp"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m66qx"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rjcfb"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnpep"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fv7f4"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au6ya"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lrrib"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_igvkh"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyya5"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(64, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vp13f"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(80, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jwpy"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(96, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gjp2x"]
+atlas = ExtResource("6_s5swy")
+region = Rect2(112, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jr026"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dxdyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sytdn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21voe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slpfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phapp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m66qx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rjcfb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnpep")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fv7f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_au6ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lrrib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_igvkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyya5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vp13f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jwpy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gjp2x")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_svsnr"]
+radius = 15.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21voe"]
+size = Vector2(45, 45)
+
+[node name="MinigameMancing" type="CanvasLayer" unique_id=2145633849]
+
+[node name="Hitam" type="ColorRect" parent="." unique_id=1583261827]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="Fishinggame" type="Control" parent="." unique_id=1778626994]
+custom_minimum_size = Vector2(300, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8b58v")
+
+[node name="PanelContainer" type="PanelContainer" parent="Fishinggame" unique_id=721137554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ki2m4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Fishinggame/PanelContainer" unique_id=1633076906]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Fishinggame/PanelContainer/MarginContainer" unique_id=1549462439]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Fishinggame/PanelContainer/MarginContainer/VBoxContainer" unique_id=1158818024]
+layout_mode = 2
+
+[node name="CatchBar" type="ProgressBar" parent="Fishinggame/PanelContainer/MarginContainer/VBoxContainer" unique_id=340150915]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_dxdyb")
+theme_override_styles/fill = SubResource("StyleBoxTexture_sytdn")
+
+[node name="AquaContainer" type="PanelContainer" parent="Fishinggame/PanelContainer/MarginContainer/VBoxContainer" unique_id=466520171]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_21voe")
+
+[node name="Fish" type="CharacterBody2D" parent="." unique_id=384814660 node_paths=PackedStringArray("aquaContainer")]
+texture_filter = 1
+position = Vector2(587, 334)
+script = ExtResource("5_gvnpk")
+aquaContainer = NodePath("../Fishinggame/PanelContainer/MarginContainer/VBoxContainer/AquaContainer")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Fish" unique_id=1818135131]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_jr026")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fish" unique_id=807435340]
+position = Vector2(2, 2)
+shape = SubResource("CircleShape2D_svsnr")
+
+[node name="Target" type="Area2D" parent="." unique_id=941280711]
+position = Vector2(591, 338)
+script = ExtResource("7_b273g")
+
+[node name="Sprite2D" type="Sprite2D" parent="Target" unique_id=1935498639]
+texture = ExtResource("8_v0fqi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Target" unique_id=56438611]
+shape = SubResource("RectangleShape2D_21voe")
+
+[connection signal="target_entered" from="Target" to="Fishinggame" method="_on_target_target_entered"]
+[connection signal="target_exited" from="Target" to="Fishinggame" method="_on_target_target_exited"]

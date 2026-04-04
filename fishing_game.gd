@@ -28,7 +28,7 @@ func _physics_process(_delta: float) -> void:
 
 func _game_end(_success: bool) -> void:
 	set_physics_process(false)
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)  # cursor balik
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	var tween = get_tree().create_tween()
 	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(self, "global_position", global_position + Vector2(0, 700), 0.5)
