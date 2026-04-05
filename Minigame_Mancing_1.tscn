@@ -484,6 +484,7 @@ radius = 6.0
 
 [sub_resource type="Animation" id="Animation_fv7f4"]
 length = 0.001
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -623,6 +624,8 @@ script = ExtResource("9_nunl3")
 position = Vector2(221.5, -8)
 shape = SubResource("RectangleShape2D_oxnkw")
 
+[connection signal="animation_finished" from="Ampong/AnimatedSprite2D" to="Ampong" method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="animation_finished" from="Ampong/AnimationPlayer" to="Ampong" method="_on_animation_player_animation_finished"]
 [connection signal="timeout" from="Ampong/WaitingTimer" to="Ampong" method="_on_waiting_timer_timeout"]
 [connection signal="body_entered" from="Fishing_Zone" to="Fishing_Zone" method="_on_body_entered"]
 [connection signal="body_exited" from="Fishing_Zone" to="Fishing_Zone" method="_on_body_exited"]

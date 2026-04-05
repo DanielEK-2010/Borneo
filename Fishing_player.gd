@@ -31,8 +31,9 @@ func _fishing_state():
 	if fishBitten: _fish_bitten_animation()
 
 func _start_fishing():
+	print("START FISHING")
 	startFishing = true
-	animated_sprite_2d.play("Fishing_start")  # animasi lempar pancing
+	animated_sprite_2d.play("Fishing_start")
 
 func _stop_fishing():
 	fishBitten = false
@@ -43,43 +44,43 @@ func _stop_fishing():
 	startFishing = false
 
 func _wait_for_fish():
-	# Animasi nunggu ikan
 	animated_sprite_2d.visible = false
-	animation_player.play("waiting")
+	waiting.visible = true
 	if waiting_timer.time_left == 0:
-		# Random waktu tunggu sebelum ikan kena
+		print("TIMER START")
 		waiting_timer.wait_time = rng.randf_range(1, maxWaitingTime)
 		waiting_timer.start()
 
 func _fish_bitten_animation():
-	# Goyangin sprite waiting
 	var forceX = rng.randf_range(-1, 1) * 2
 	var forceY = rng.randf_range(-1, 1) * 2
 	waiting.offset = Vector2(forceX, forceY)
 
 func _on_animated_sprite_2d_animation_finished():
-	if animated_sprite_2d.animation == "fishing_start":
-		# Selesai animasi lempar → mulai nunggu ikan
+	print("ANIMATION FINISHED: ", animated_sprite_2d.animation)
+	if animated_sprite_2d.animation == "Fishing_start":
+		print("WAIT FOR FISH")
 		waitForFish = true
-	elif animated_sprite_2d.animation == "fishing_end":
-		# Selesai animasi tarik → masuk minigame
+	elif animated_sprite_2d.animation == "Fishing_end":
+		print("START MINIGAME")
 		startFishing = false
 		_start_mini_game()
 
 func _on_waiting_timer_timeout() -> void:
-	# Ikan kena! mainkan animasi tarik
+	print("TIMER TIMEOUT")
 	waiting_timer.stop()
 	animation_player.stop()
 	fishBitten = false
 	waitForFish = false
 	animated_sprite_2d.visible = true
 	waiting.visible = false
-	animated_sprite_2d.play("fishing_end")  # animasi tarik pancing
+	animated_sprite_2d.play("Fishing_end")
 
 func _start_mini_game():
 	get_tree().paused = true
 	PhysicsServer2D.set_active(true)
-	var fishingGame = load("res://Minigame_Mancing.tscn").instantiate()
+	var fishingGame = load("res://Minigame_Mancing_2.tscn").instantiate()
+	fishingGame.process_mode = Node.PROCESS_MODE_ALWAYS  # ← tambah ini
 	fishingGame.connect("tree_exited", _on_minigame_finished)
 	get_tree().current_scene.add_child(fishingGame)
 
@@ -100,7 +101,8 @@ func _move_state():
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, 0.2)
 
-	_play_animation(direction)
+	if not startFishing:
+		_play_animation(direction)
 
 func _update_direction(direction: Vector2):
 	if abs(direction.x) > abs(direction.y):
