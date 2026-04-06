@@ -1,0 +1,39 @@
+extends Camera2D
+
+@export var ampong_path : NodePath
+@export var pan_speed = 2.0
+@export var return_speed = 3.0
+
+@onready var ampong = get_node_or_null(ampong_path)
+
+enum CamState { FOLLOW, CUTSCENE_PAN, CUTSCENE_HOLD, RETURNING }
+var state = CamState.FOLLOW
+var pan_target : Vector2 = Vector2.ZERO
+
+func _ready():
+	limit_left = 0
+	limit_top = 0
+	limit_right = 512
+	limit_bottom = 512
+
+func _process(delta):
+	match state:
+		CamState.FOLLOW:
+			if ampong:
+				global_position = global_position.lerp(ampong.global_position, 8 * delta)
+		CamState.CUTSCENE_PAN:
+			global_position = global_position.lerp(pan_target, pan_speed * delta)
+			if global_position.distance_to(pan_target) < 3.0:
+				state = CamState.CUTSCENE_HOLD
+		CamState.RETURNING:
+			if ampong:
+				global_position = global_position.lerp(ampong.global_position, return_speed * delta)
+				if global_position.distance_to(ampong.global_position) < 5.0:
+					state = CamState.FOLLOW
+
+func pan_to(target_pos: Vector2):
+	pan_target = target_pos
+	state = CamState.CUTSCENE_PAN
+
+func return_to_player():
+	state = CamState.RETURNING
