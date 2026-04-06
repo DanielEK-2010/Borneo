@@ -8,8 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="6_2gi4s"]
 [ext_resource type="Script" uid="uid://dek83w48aj7a" path="res://Camera2d_2.gd" id="7_2gi4s"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="8_u66nl"]
-[ext_resource type="Texture2D" uid="uid://boskfijlnjyej" path="res://Map 3 + 4 (1).png" id="9_ff78r"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="9_q0k4w"]
+[ext_resource type="Texture2D" uid="uid://cjprkmmax12rp" path="res://Map 44.png" id="10_nfbki"]
+[ext_resource type="Texture2D" uid="uid://bj4ttu75agf4a" path="res://yaxisscene4.png" id="11_d6qs6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_isnyj"]
 atlas = ExtResource("3_nfbki")
@@ -495,18 +496,31 @@ size_flags_vertical = 6
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=317795209]
 texture_filter = 1
 position = Vector2(96, 52)
-texture = ExtResource("9_ff78r")
+texture = ExtResource("10_nfbki")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1513477910]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1352636470]
 polygon = PackedVector2Array(-256, -256, -256, 145, 108, 145, 108, -256, -256, -256, -217, -408, 613, -435, 550, 467, -481, 386, -414, -403, -311, -417)
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1465741844]
-polygon = PackedVector2Array(-204, -174, -204, -159, -212, -156, -214, -149, -214, -147, -203, -143, -189, -139, -164, -139, -158, -148, -158, -150, -166, -156, -168, -161, -170, -174, -172, -176, -202, -176)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1068016261]
+polygon = PackedVector2Array(-217, -157, -162, -154, -157, -152, -151, -146, -163, -134, -190, -133, -210, -138, -217, -147)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=420998463]
-polygon = PackedVector2Array(-44, 73, -44, 69, -42, 65, -41, 63, -36, 56, -30, 53, -29, 49, -27, 46, -23, 43, -20, 42, -18, 42, -12, 44, -8, 47, -3, 52, 0, 53, 2, 55, 4, 59, 6, 64, 6, 68, 5, 70, 0, 72, -5, 73, -23, 74, -27, 75, -30, 75, -37, 74)
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=745890262]
+polygon = PackedVector2Array(-160, -134, -153, -138, -146, -138, -145, -138, -143, -137, -142, -136, -140, -135, -139, -134, -139, -131, -143, -129, -158, -129, -160, -131)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1384349901]
+polygon = PackedVector2Array(-75, -58, -33, -56, -32, -50, -36, -49, -69, -49, -73, -50, -76, -52)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1479378215]
+polygon = PackedVector2Array(-48, 68, 6, 67, 12, 67, 10, 74, 6, 76, 0, 77, -24, 78, -43, 78, -50, 76)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2123063177]
+top_level = true
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(96, 52)
+texture = ExtResource("11_d6qs6")
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]
