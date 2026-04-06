@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="12_v18y3"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="13_mtpt7"]
 [ext_resource type="Texture2D" uid="uid://cc3ojmjp8t3ui" path="res://Map 5.png" id="14_oegop"]
+[ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="15_1tf2u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("3_4nxhj")
@@ -583,11 +584,11 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2c5r"]
 radius = 7.07
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_fdhcg"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_4nxhj"]
 radius = 9.055386
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vplh"]
-size = Vector2(73, 14)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nx0tv"]
+size = Vector2(81, 21)
 
 [node name="Scene6" type="Node2D" unique_id=2068975585]
 
@@ -687,25 +688,30 @@ size_flags_vertical = 6
 [node name="NarrationUI" parent="." unique_id=23176691 instance=ExtResource("12_v18y3")]
 script = ExtResource("13_mtpt7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1828452888]
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1522757416]
 texture_filter = 1
 texture = ExtResource("14_oegop")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=401399140]
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D2" unique_id=1941203728]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1568632002]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D2/StaticBody2D" unique_id=1681697010]
 polygon = PackedVector2Array(-256, -130, -256, 145, 256, 146, 256, -131, -256, -131, -276, -282, 345, -297, 337, 308, -364, 290, -329, -249)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2002992760]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=794130569]
 position = Vector2(117, 58)
-shape = SubResource("CircleShape2D_fdhcg")
+shape = SubResource("CircleShape2D_4nxhj")
 
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=988500606]
-polygon = PackedVector2Array(99, 38, 105, 41, 111, 43, 123, 44, 137, 45, 148, 46, 162, 45, 165, 45, 175, 44, 181, 41, 184, 37, 185, 35, 186, 27, 186, 17, 185, 12, 183, 8, 179, 5, 170, -4, 169, -10, 162, -16, 157, -19, 152, -22, 145, -26, 145, -31, 144, -33, 128, -33, 119, -20, 113, -6, 111, -5, 109, -2, 107, 5, 101, 12, 93, 24, 93, 29, 94, 34)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D2/StaticBody2D" unique_id=372932227]
+polygon = PackedVector2Array(89, 44, 95, 48, 109, 49, 175, 49, 187, 48, 188, 37, 188, 34, 186, 33, 93, 33, 89, 36)
 
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=2116356694]
-polygon = PackedVector2Array(-187, -94, -110, -94, -110, -98, -106, -98, -105, -94, -89, -94, -88, -74, -95, -73, -95, -69, -98, -67, -100, -67, -103, -70, -106, -73, -138, -73, -170, -73, -176, -74, -180, -75, -185, -77, -188, -81, -188, -92)
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D2/StaticBody2D" unique_id=1967320815]
+polygon = PackedVector2Array(-190, -85, -86, -85, -86, -72, -93, -69, -95, -65, -100, -65, -106, -69, -138, -69, -170, -70, -186, -71, -190, -79)
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1735202862]
-position = Vector2(-184.5, -59)
-shape = SubResource("RectangleShape2D_0vplh")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D2/StaticBody2D" unique_id=2102611416]
+position = Vector2(-183.5, -58.5)
+shape = SubResource("RectangleShape2D_nx0tv")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1168163302]
+top_level = true
+texture_filter = 1
+texture = ExtResource("15_1tf2u")

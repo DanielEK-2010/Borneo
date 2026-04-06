@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://dek83w48aj7a" path="res://Camera2d_2.gd" id="7_e0s2c"]
 [ext_resource type="Texture2D" uid="uid://cc3ojmjp8t3ui" path="res://Map 5.png" id="8_xfnvu"]
 [ext_resource type="Script" uid="uid://bteoq4rap2wfp" path="res://Fishing_Zone.gd" id="9_nunl3"]
+[ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="10_pxitf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jr026"]
 atlas = ExtResource("2_xfnvu")
@@ -544,14 +545,14 @@ _data = {
 &"waiting": SubResource("Animation_au6ya")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nunl3"]
-radius = 9.055386
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxitf"]
-size = Vector2(73, 14)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oxnkw"]
 size = Vector2(511, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_oxnkw"]
+radius = 9.055386
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ak7m2"]
+size = Vector2(81, 21)
 
 [node name="PancingScene" type="Node2D" unique_id=577869365]
 
@@ -593,29 +594,6 @@ editor_draw_limits = true
 script = ExtResource("7_e0s2c")
 ampong_path = NodePath("../Ampong")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1926353886]
-texture_filter = 1
-texture = ExtResource("8_xfnvu")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=1639354117]
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=844809336]
-polygon = PackedVector2Array(-256, -130, -256, 145, 256, 146, 256, -131, -256, -131, -276, -282, 345, -297, 337, 308, -364, 290, -329, -249)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=467668190]
-position = Vector2(117, 58)
-shape = SubResource("CircleShape2D_nunl3")
-
-[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=991860732]
-polygon = PackedVector2Array(99, 38, 105, 41, 111, 43, 123, 44, 137, 45, 148, 46, 162, 45, 165, 45, 175, 44, 181, 41, 184, 37, 185, 35, 186, 27, 186, 17, 185, 12, 183, 8, 179, 5, 170, -4, 169, -10, 162, -16, 157, -19, 152, -22, 145, -26, 145, -31, 144, -33, 128, -33, 119, -20, 113, -6, 111, -5, 109, -2, 107, 5, 101, 12, 93, 24, 93, 29, 94, 34)
-
-[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=783138966]
-polygon = PackedVector2Array(-187, -94, -110, -94, -110, -98, -106, -98, -105, -94, -89, -94, -88, -74, -95, -73, -95, -69, -98, -67, -100, -67, -103, -70, -106, -73, -138, -73, -170, -73, -176, -74, -180, -75, -185, -77, -188, -81, -188, -92)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=904981086]
-position = Vector2(-184.5, -59)
-shape = SubResource("RectangleShape2D_pxitf")
-
 [node name="Fishing_Zone" type="Area2D" parent="." unique_id=1908002289]
 position = Vector2(-221, -113)
 script = ExtResource("9_nunl3")
@@ -623,6 +601,35 @@ script = ExtResource("9_nunl3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fishing_Zone" unique_id=534489378]
 position = Vector2(221.5, -8)
 shape = SubResource("RectangleShape2D_oxnkw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1766937710]
+texture_filter = 1
+texture = ExtResource("8_xfnvu")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=942203417]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1961967990]
+polygon = PackedVector2Array(-256, -130, -256, 145, 256, 146, 256, -131, -256, -131, -276, -282, 345, -297, 337, 308, -364, 290, -329, -249)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=444739310]
+position = Vector2(117, 58)
+shape = SubResource("CircleShape2D_oxnkw")
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=1875218476]
+polygon = PackedVector2Array(89, 44, 95, 48, 109, 49, 175, 49, 187, 48, 188, 37, 188, 34, 186, 33, 93, 33, 89, 36)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=524518442]
+polygon = PackedVector2Array(-190, -85, -86, -85, -86, -72, -93, -69, -95, -65, -100, -65, -106, -69, -138, -69, -170, -70, -186, -71, -190, -79)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1509396994]
+position = Vector2(-183.5, -58.5)
+shape = SubResource("RectangleShape2D_ak7m2")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1644945315]
+top_level = true
+y_sort_enabled = true
+texture_filter = 1
+texture = ExtResource("10_pxitf")
 
 [connection signal="animation_finished" from="Ampong/AnimatedSprite2D" to="Ampong" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="Ampong/AnimationPlayer" to="Ampong" method="_on_animation_player_animation_finished"]
