@@ -440,6 +440,7 @@ shape = SubResource("CircleShape2D_ivemq")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=1474513226]
 top_level = true
+position = Vector2(246, -5)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_ff78r")

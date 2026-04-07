@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_0lma1"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_3nwxi"]
 [ext_resource type="Texture2D" uid="uid://d2v05pg21mdkn" path="res://yaxisscene7.png" id="9_liy0a"]
+[ext_resource type="Script" uid="uid://1ucmseguqlir" path="res://node.gd" id="10_liy0a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -603,7 +604,7 @@ editor_draw_limits = true
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=93570364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-205, -45)
+position = Vector2(21, 50)
 safe_margin = 0.2
 script = ExtResource("2_s1rhu")
 speed = 40
@@ -621,7 +622,7 @@ shape = SubResource("CircleShape2D_uw0op")
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=34715790]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-166, -83)
+position = Vector2(55, 33)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_liy0a")
@@ -641,7 +642,7 @@ shape = SubResource("CircleShape2D_u0cis")
 [node name="An" type="CharacterBody2D" parent="." unique_id=790787364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(275, -83)
+position = Vector2(108, 31)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_0lma1")
@@ -661,3 +662,6 @@ top_level = true
 texture_filter = 1
 position = Vector2(-2, -186)
 texture = ExtResource("9_liy0a")
+
+[node name="CutsceneManager" type="Node" parent="." unique_id=118389912]
+script = ExtResource("10_liy0a")
