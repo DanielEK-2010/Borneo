@@ -9,7 +9,11 @@
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_0lma1"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_3nwxi"]
 [ext_resource type="Texture2D" uid="uid://d2v05pg21mdkn" path="res://yaxisscene7.png" id="9_liy0a"]
-[ext_resource type="Script" uid="uid://1ucmseguqlir" path="res://node.gd" id="10_liy0a"]
+[ext_resource type="Script" uid="uid://ceshlcj0idmny" path="res://cutscene_manager_7.gd" id="10_uw0op"]
+[ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="11_y7dix"]
+[ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_u0cis"]
+[ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_w2yap"]
+[ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_860xo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -604,7 +608,7 @@ editor_draw_limits = true
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=93570364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(21, 50)
+position = Vector2(21, 70)
 safe_margin = 0.2
 script = ExtResource("2_s1rhu")
 speed = 40
@@ -663,5 +667,31 @@ texture_filter = 1
 position = Vector2(-2, -186)
 texture = ExtResource("9_liy0a")
 
-[node name="CutsceneManager" type="Node" parent="." unique_id=118389912]
-script = ExtResource("10_liy0a")
+[node name="CutsceneManager_7" type="Node" parent="." unique_id=311118397]
+script = ExtResource("10_uw0op")
+
+[node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
+
+[node name="QuestUI2" parent="." unique_id=1151423946 instance=ExtResource("12_u0cis")]
+
+[node name="NarrationUI2" parent="." unique_id=23176691 instance=ExtResource("13_w2yap")]
+script = ExtResource("14_860xo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=642834851]
+layer = 10
+
+[node name="Hitam" type="ColorRect" parent="CanvasLayer" unique_id=1543680424]
+visible = false
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124677.01
+offset_top = -43872.0
+offset_right = -123525.01
+offset_bottom = -43224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(311.09064, 20839.27)
+size_flags_horizontal = 6
+size_flags_vertical = 6
