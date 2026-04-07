@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_05s2a"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_m2c5r"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_p5ria"]
+[ext_resource type="Texture2D" uid="uid://osj43olyfh1d" path="res://yaxisscene6.png" id="15_syh2o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("2_3v1hg")
@@ -622,13 +623,14 @@ texture = ExtResource("1_3g6vj")
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=720810183]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=10186683]
-polygon = PackedVector2Array(-256, -156, -127, -157, -128, -127, -110, -127, -110, -156, -87, -156, -88, -127, -70, -127, -71, -156, -44, -156, -45, -127, -28, -127, -27, -156, 1, -156, 1, -86, 5, -85, 5, -156, 6, -207, 2, -207, 2, -217, -28, -217, -28, -256, -256, -256)
+polygon = PackedVector2Array(-256, -197, 1, -197, 1, -86, 5, -86, 5, -156, 6, -208, 1, -208, -256, -208)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=501002901]
-polygon = PackedVector2Array(20, -88, 25, -87, 25, -156, 55, -156, 55, -126, 73, -126, 73, -156, 97, -156, 97, -126, 115, -126, 115, -156, 138, -156, 138, -127, 156, -126, 156, -156, 257, -156, 257, -281, -30, -279, -29, -256, 56, -256, 55, -217, 23, -217, 24, -208, 20, -208)
+position = Vector2(0, -1)
+polygon = PackedVector2Array(21, -85, 25, -85, 25, -196, 256, -196, 292, -196, 293, -284, -290, -281, -291, -189, -256, -197, -256, -256, 256, -255, 256, -207, 20, -207)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=888341779]
-polygon = PackedVector2Array(-257, -157, -256, 143, 258, 146, 254, -159, 391, -152, 391, 254, -360, 255, -360, -162)
+polygon = PackedVector2Array(-256, -198, -256, 145, 256, 145, 256, -197, 392, -195, 391, 254, -360, 255, -357, -178)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=844655027]
 limit_left = -265
@@ -701,3 +703,10 @@ size_flags_vertical = 6
 
 [node name="NarrationUI" parent="." unique_id=23176691 instance=ExtResource("13_m2c5r")]
 script = ExtResource("14_p5ria")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1947388400]
+top_level = true
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(-10, 2)
+texture = ExtResource("15_syh2o")

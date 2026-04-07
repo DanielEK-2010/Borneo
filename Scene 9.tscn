@@ -8,15 +8,19 @@
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_hn12w"]
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_ov1sl"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_ah1fj"]
+[ext_resource type="Texture2D" uid="uid://bb05ndcyla61a" path="res://yaxisscene9a.png" id="9_0jj2v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mu263"]
-size = Vector2(105, 28.5)
+size = Vector2(105, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4ineq"]
-size = Vector2(105, 28.5)
+size = Vector2(105, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h753f"]
+size = Vector2(2, 70)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vtww"]
-size = Vector2(2, 80)
+size = Vector2(2, 69.25)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_ah1fj")
@@ -592,25 +596,25 @@ texture = ExtResource("1_mu263")
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=91417677]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=2052946067]
-polygon = PackedVector2Array(-106, -39, 113, -39, 113, -83, 120, -83, 120, -130, -114, -130, -114, -83, -106, -83)
+polygon = PackedVector2Array(-106, -39, 113, -39, 113, -83, 113, -130, -106, -131, -106, -83)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=420707496]
-polygon = PackedVector2Array(-128, -35, -129, 128, 128, 128, 128, -128, -128, -128, -128, -34, -176, -6, -187, -169, 161, -154, 158, 162, -176, 164, -173, -1)
+polygon = PackedVector2Array(-128, -34, -128, 128, 128, 128, 128, -128, -128, -128, -128, -34, -176, -6, -187, -169, 161, -154, 158, 162, -176, 164, -173, -1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1236271121]
-position = Vector2(-76.5, 2.5)
+position = Vector2(-76.5, -1.5)
 shape = SubResource("RectangleShape2D_mu263")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1889144738]
-position = Vector2(82, 2)
+position = Vector2(82, -1.5)
 shape = SubResource("RectangleShape2D_4ineq")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=381800414]
-position = Vector2(29, 28)
-shape = SubResource("RectangleShape2D_1vtww")
+position = Vector2(29, 32)
+shape = SubResource("RectangleShape2D_h753f")
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=992937189]
-position = Vector2(-23, 27)
+position = Vector2(-23, 31.625)
 shape = SubResource("RectangleShape2D_1vtww")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2133424647]
@@ -675,3 +679,9 @@ texture_filter = 1
 position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_0jj2v")
 animation = &"Idle_Down"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1159035887]
+top_level = true
+y_sort_enabled = true
+texture_filter = 1
+texture = ExtResource("9_0jj2v")

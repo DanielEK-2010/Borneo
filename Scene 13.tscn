@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_gu4lr"]
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_y4ave"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_6cu04"]
+[ext_resource type="Texture2D" uid="uid://dkr7vcv6n6q8x" path="res://yaxisscene13.png" id="9_wyaw3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_6cu04")
@@ -584,7 +585,7 @@ texture = ExtResource("1_erqfk")
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=928343961]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=224414828]
-polygon = PackedVector2Array(-68, -128, -51, -74, -64, -74, -64, -73, -59, -68, -58, -66, -58, -61, -64, -56, -64, -43, -51, -3, -63, -3, -62, 1, -58, 5, -58, 9, -63, 14, -63, 32, -51, 71, -64, 71, -58, 79, -58, 83, -62, 87, -64, 91, -64, 120, -64, 128, 65, 128, 65, 87, 60, 82, 60, 78, 65, 71, 53, 71, 65, 30, 65, 13, 60, 8, 60, 4, 62, -4, 53, -4, 65, -45, 128, -45, 128, -128, -68, -128, -61, -165, 143, -157, 148, 156, -163, 158, -150, -139)
+polygon = PackedVector2Array(-64, -128, -64, 128, 66, 128, 66, -44, 128, -44, 128, -128, -64, -128, -61, -165, 143, -157, 148, 156, -163, 158, -150, -139)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=300206336]
 limit_left = -129
@@ -648,3 +649,10 @@ texture_filter = 1
 position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_wyaw3")
 animation = &"Idle_Down"
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1338007216]
+top_level = true
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(-1, 1)
+texture = ExtResource("9_wyaw3")

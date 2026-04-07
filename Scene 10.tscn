@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c3pepjvnunpc7"]
 
-[ext_resource type="Texture2D" uid="uid://df15gfa5f8jsm" path="res://Untitled 03-24-2026 08-00-51 (3).png" id="1_solty"]
+[ext_resource type="Texture2D" uid="uid://cw6r2wcfshrnr" path="res://Map 1010.png" id="1_yo3nr"]
 [ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="2_f7ofr"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_yo3nr"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_t66sb"]
@@ -16,7 +16,7 @@ size = Vector2(48, 28)
 size = Vector2(10, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4d63"]
-size = Vector2(30, 96)
+size = Vector2(30, 89)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_yo3nr")
@@ -587,7 +587,7 @@ animations = [{
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1314138918]
 texture_filter = 1
-texture = ExtResource("1_solty")
+texture = ExtResource("1_yo3nr")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=193588136]
 
@@ -603,7 +603,7 @@ position = Vector2(106, 11)
 shape = SubResource("RectangleShape2D_etneg")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=2017102847]
-position = Vector2(-104, 71)
+position = Vector2(-104, 74.5)
 shape = SubResource("RectangleShape2D_v4d63")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1243877223]
