@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dt75ixfi5mfkr"]
 
 [ext_resource type="Texture2D" uid="uid://hp40jtl50obx" path="res://Map 77.png" id="1_xjdj6"]
-[ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="2_s1rhu"]
+[ext_resource type="Script" uid="uid://ccsutt17fc286" path="res://Ampong_7.gd" id="2_0lma1"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_3nwxi"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_xjdj6"]
-[ext_resource type="Script" uid="uid://dqeht2r2oghfi" path="res://Aminn_2.gd" id="5_liy0a"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="5_jch3p"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_o3bkg"]
-[ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_0lma1"]
+[ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="7_uw0op"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_3nwxi"]
 [ext_resource type="Texture2D" uid="uid://d2v05pg21mdkn" path="res://yaxisscene7.png" id="9_liy0a"]
 [ext_resource type="Script" uid="uid://ceshlcj0idmny" path="res://cutscene_manager_7.gd" id="10_uw0op"]
@@ -715,8 +715,7 @@ top_level = true
 y_sort_enabled = true
 position = Vector2(161, 39)
 safe_margin = 0.2
-script = ExtResource("2_s1rhu")
-speed = 40
+script = ExtResource("2_0lma1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1977426478]
 texture_filter = 1
@@ -734,9 +733,7 @@ y_sort_enabled = true
 position = Vector2(64, 33)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("5_liy0a")
-player_path = NodePath("../Ampong")
-speed = 40
+script = ExtResource("5_jch3p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=2027966908]
 texture_filter = 1
@@ -754,7 +751,7 @@ y_sort_enabled = true
 position = Vector2(198, 2)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("7_0lma1")
+script = ExtResource("7_uw0op")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1169109840]
 texture_filter = 1
@@ -774,26 +771,14 @@ texture = ExtResource("9_liy0a")
 
 [node name="CutsceneManager_7" type="Node" parent="." unique_id=311118397]
 script = ExtResource("10_uw0op")
-ampong_path = null
-amin_path = null
-an_path = null
-nenek_ampong_path = null
-camera_path = null
-dialogue_ui_path = null
-quest_ui_path = null
-hitam_path = null
-ampong_spawn = null
-ampong_target = null
-ampong_target2 = null
-amin_spawn = null
-amin_target = null
-amin_target2 = null
-an_spawn = null
-an_target = null
-an_target2 = null
-nenek_ampong_start = null
-nenek_ampong_target = null
-nenek_ampong_target2 = null
+ampong_path = NodePath("../Ampong")
+amin_path = NodePath("../Aminn")
+an_path = NodePath("../An")
+nenek_ampong_path = NodePath("../Nenek_Ampong")
+camera_path = NodePath("../Camera2D")
+dialogue_ui_path = NodePath("../DialogueUI2")
+quest_ui_path = NodePath("../QuestUI2")
+hitam_path = NodePath("../CanvasLayer/Hitam")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
 

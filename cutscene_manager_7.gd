@@ -22,14 +22,17 @@ extends Node
 @export var nenek_ampong_target : Vector2 = Vector2(-1, 15)
 @export var nenek_ampong_target2 : Vector2 = Vector2(159, 15)
 
-@onready var ampong = get_node("ampong_path")
-@onready var amin = get_node("amin_path")
-@onready var an = get_node("an_path")
-@onready var nenek_ampong = get_node("nenek_ampong_path")
-@onready var cam = get_node("camera_path")
-@onready var dialogue_ui = get_node("dialogue_ui_path")
-@onready var quest_ui = get_node("quest_ui_path")
-@onready var hitam = get_node("hitam_path")
+enum Phase { CUTSCENE, PLAYER_CONTROL }
+var phase: Phase = Phase.CUTSCENE
+
+@onready var ampong = get_node(ampong_path)
+@onready var amin = get_node(amin_path)
+@onready var an = get_node(an_path)
+@onready var nenek_ampong = get_node(nenek_ampong_path)
+@onready var cam = get_node(camera_path)
+@onready var dialogue_ui = get_node(dialogue_ui_path)
+@onready var quest_ui = get_node(quest_ui_path)
+@onready var hitam = get_node(hitam_path)
 
 # ===============================
 #READY
@@ -63,7 +66,7 @@ func start_opening():
 	var tween1 = create_tween()
 	tween1.tween_property(ampong, "position", ampong_target, 1.0)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween1.finished
 
 	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
 
@@ -72,7 +75,7 @@ func start_opening():
 	var tween2 = create_tween()
 	tween2.tween_property(amin, "position", amin_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween2.finished
 
 	amin.get_node("AnimatedSprite2D").play("Idle_Up")
 
@@ -81,7 +84,7 @@ func start_opening():
 	var tween3 = create_tween()
 	tween3.tween_property(an, "position", an_target, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween3.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
 	
@@ -159,7 +162,7 @@ func _jalan_jalan():
 	var tween1 = create_tween()
 	tween1.tween_property(ampong, "position", ampong_target2, 4.0)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween1.finished
 
 	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 
@@ -168,7 +171,7 @@ func _jalan_jalan():
 	var tween2 = create_tween()
 	tween2.tween_property(amin, "position", amin_target2, 4.5)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween2.finished
 
 	amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
@@ -177,17 +180,17 @@ func _jalan_jalan():
 	var tween3 = create_tween()
 	tween3.tween_property(an, "position", an_target2, 5.0)\
 		.set_trans(Tween.TRANS_SINE)
-	await tween.finished
+	await tween3.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Down")
 
-	await get_tree().create_timer(0.3).timeout
+	await get_tree().create_timer(0.5).timeout
 	start_dialog_makanan()
 
 # ===============================
 # MAKANAN
 # ===============================
-func _makanan():
+func start_dialog_makanan():
 	dialogue_ui.start_dialogue([
 		{"name": "Nenek Ampong", "text": "Ini makanan khas kami. Hari ini Nenek masak Manok Pansoh dan Tumpi"},
 		{"name": "Amin", "text": "Manok Pansoh itu apa nek?"},
@@ -203,3 +206,28 @@ func _makanan():
 		{"name": "Amin", "text": "Iya Nek, ayo An, kita pergi bersama"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makanan_finished, CONNECT_ONE_SHOT)
+
+# ===============================
+# SETELAH DIALOG
+# ===============================
+func _on_makanan_finished():
+	phase = Phase.PLAYER_CONTROL
+	ampong.can_move = true
+	amin.start_follow()
+	an.start_follow()
+	quest_ui.show_request("Pergi ke sebelah kanan untuk menuju dapur dan memasak lebih banyak tumpi")
+
+# ===============================
+# TRIGGER - dipanggil dari ExitToKitchen.gd
+# ===============================
+func go_to_scene8():
+	ampong.can_move = false
+	quest_ui.hide_quest()
+
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate.a", 1.0, 1.5)
+	await tween.finished
+
+	get_tree().change_scene_to_file("res://Scene 8.tscn")
