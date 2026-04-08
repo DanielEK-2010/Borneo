@@ -721,24 +721,24 @@ ampong_path = NodePath("../Ampong")
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=93570364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(43, 51)
+position = Vector2(1, 83)
 safe_margin = 0.2
 script = ExtResource("2_0lma1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1977426478]
 texture_filter = 1
-position = Vector2(-21, -28)
+position = Vector2(0, 2)
 sprite_frames = SubResource("SpriteFrames_jch3p")
 animation = &"Idle_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=1479515823]
-position = Vector2(-21, -26)
+position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_uw0op")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=34715790]
 top_level = true
 y_sort_enabled = true
-position = Vector2(77, 27)
+position = Vector2(113, 24)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_jch3p")
@@ -747,18 +747,17 @@ stop_distance = 10
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=2027966908]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_y7dix")
 animation = &"Walk_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1815158317]
-position = Vector2(-81, 12)
+position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_u0cis")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=790787364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(118, 29)
+position = Vector2(95, 25)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_uw0op")
@@ -768,12 +767,11 @@ stop_distance = 20
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1169109840]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_xjdj6")
 animation = &"Idle_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1801776484]
-position = Vector2(-81, 11)
+position = Vector2(0, 3)
 shape = SubResource("CircleShape2D_liy0a")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1964518932]
@@ -792,8 +790,6 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
-ampong_spawn = Vector2(21, 150)
-ampong_target = Vector2(21, 51)
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
 

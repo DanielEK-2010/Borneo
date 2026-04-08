@@ -9,17 +9,17 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 
-@export var ampong_spawn : Vector2 = Vector2(22, 110)
-@export var ampong_target : Vector2 = Vector2(21, 67)
-@export var ampong_target2 : Vector2 = Vector2(161, 56)
-@export var amin_spawn : Vector2 = Vector2(82, 110)
-@export var amin_target : Vector2 = Vector2(60, 28)
-@export var amin_target2 : Vector2 = Vector2(198, 18)
-@export var an_spawn : Vector2 = Vector2(83, 149)
-@export var an_target : Vector2 = Vector2(100, 29)
-@export var an_target2 : Vector2 = Vector2(177, 18)
-@export var nenek_ampong_start : Vector2 = Vector2(-1, -26)
-@export var nenek_ampong_target : Vector2 = Vector2(-1, 3)
+@export var ampong_spawn : Vector2 = Vector2(0, 140)
+@export var ampong_target : Vector2 = Vector2(0, 27)
+@export var ampong_target2 : Vector2 = Vector2(132, 23)
+@export var amin_spawn : Vector2 = Vector2(0, 120)
+@export var amin_target : Vector2 = Vector2(-16, 42)
+@export var amin_target2 : Vector2 = Vector2(113, 24)
+@export var an_spawn : Vector2 = Vector2(0, 120)
+@export var an_target : Vector2 = Vector2(17, 42)
+@export var an_target2 : Vector2 = Vector2(95, 25)
+@export var nenek_ampong_start : Vector2 = Vector2(0, -26)
+@export var nenek_ampong_target : Vector2 = Vector2(17, 6)
 @export var nenek_ampong_target2 : Vector2 = Vector2(159, 26)
 
 enum Phase { CUTSCENE, PLAYER_CONTROL }
@@ -64,7 +64,7 @@ func start_opening():
 	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
 
 	var tween1 = create_tween()
-	tween1.tween_property(ampong, "position", ampong_target, 3.0)\
+	tween1.tween_property(ampong, "position", ampong_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
 
@@ -73,7 +73,7 @@ func start_opening():
 	amin.get_node("AnimatedSprite2D").play("Walk_Up")
 
 	var tween2 = create_tween()
-	tween2.tween_property(amin, "position", amin_target, 3.0)\
+	tween2.tween_property(amin, "position", amin_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
 
@@ -82,7 +82,7 @@ func start_opening():
 	an.get_node("AnimatedSprite2D").play("Walk_Up")
 
 	var tween3 = create_tween()
-	tween3.tween_property(an, "position", an_target, 3.0)\
+	tween3.tween_property(an, "position", an_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween3.finished
 
