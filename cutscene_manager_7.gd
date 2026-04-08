@@ -11,26 +11,30 @@ extends Node
 
 @export var ampong_spawn : Vector2 = Vector2(22, 110)
 @export var ampong_target : Vector2 = Vector2(21, 67)
+@export var ampong_target2 : Vector2 = Vector2(161, 39)
 @export var amin_spawn : Vector2 = Vector2(82, 110)
 @export var amin_target : Vector2 = Vector2(64, 33)
+@export var amin_target2 : Vector2 = Vector2(177, 2)
 @export var an_spawn : Vector2 = Vector2(83, 149)
 @export var an_target : Vector2 = Vector2(99, 33)
+@export var an_target2 : Vector2 = Vector2(198, 2)
 @export var nenek_ampong_start : Vector2 = Vector2(-1, -26)
 @export var nenek_ampong_target : Vector2 = Vector2(-1, 15)
+@export var nenek_ampong_target2 : Vector2 = Vector2(159, 15)
 
-@onready var ampong = get_node(ampong_path)
-@onready var amin = get_node(amin_path)
-@onready var an = get_node(an_path)
-@onready var nenek_ampong = get_node(nenek_ampong_path)
-@onready var cam = get_node(camera_path)
-@onready var dialogue_ui = get_node(dialogue_ui_path)
-@onready var quest_ui = get_node(quest_ui_path)
-@onready var hitam = get_node(hitam_path)
+@onready var ampong = get_node("ampong_path")
+@onready var amin = get_node("amin_path")
+@onready var an = get_node("an_path")
+@onready var nenek_ampong = get_node("nenek_ampong_path")
+@onready var cam = get_node("camera_path")
+@onready var dialogue_ui = get_node("dialogue_ui_path")
+@onready var quest_ui = get_node("quest_ui_path")
+@onready var hitam = get_node("hitam_path")
 
 # ===============================
 #READY
 # ===============================
-func _ready()
+func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
@@ -47,7 +51,7 @@ func _ready()
 # ===============================
 #OPENING - fade in langsung tanpa narasi
 # ===============================
-func start_opening()
+func start_opening():
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -56,32 +60,32 @@ func start_opening()
 
 	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var tween = create_tween()
-	tween,tween_property(ampong, "position", ampong_target, 1.0)\
-		.set_trans(Tween,TRANS_SINE)
+	var tween2 = create_tween()
+	tween2.tween_property(ampong, "position", ampong_target, 1.0)\
+		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
 	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	amin.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var tween = create_tween()
-	tween,tween_property(amin, "position", amin_target, 2.0)\
-		.set_trans(Tween,TRANS_SINE)
+	var _tween3 = create_tween()
+	tween.tween_property(amin, "position", amin_target, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
 	amin.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	an.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var tween = create_tween()
-	tween,tween_property(an, "position", an_target, 3.0)\
-		.set_trans(Tween,TRANS_SINE)
+	var _tween4 = create_tween()
+	tween.tween_property(an, "position", an_target, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
 	
-	nenek_ampong.get_ndoe("AnimatedSprite2D").play("Idle_Down")
+	nenek_ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_rumah_panjang1()
@@ -104,7 +108,7 @@ func _on_rumah_panjang1_finished():
 # NENEK AMPONG BERJALAN MENDEKATI AN
 # ===============================
 func _nenek_ampong_datang():
-	nenek_ampong.get_node("AnimatedSprite2D"),play("Walk_Down")
+	nenek_ampong.get_node("AnimatedSprite2D").play("Walk_Down")
 
 	var tween = create_tween()
 	tween.tween_property(nenek_ampong, "position", nenek_ampong_target, 3.0)\
@@ -121,26 +125,65 @@ func _nenek_ampong_datang():
 # ===============================
 func start_dialog_rumah_panjang2():
 	dialogue_ui.start_dialogue([
-		{"name", "Nenek Ampong", "text": "An... nama yang indah untuk anak yang cantik"},
-		{"name", "Nenek Ampong", "text": "Jangan takut, cucuku. Mata Nenek sudah tua, tapi Nenek masih bisa melihat... kamu punya hati yang baik"},
-		{"name", "Nenek Ampong", "text": "Selamat datang pulang, cucuku. Rumah ini... juga rumahmu"},
-		{"name", "An", "text": "Te... terima kasih... Nenek..."},
-		{"name", "An", "text": "Ramai... sekali..."},
-		{"name", "Ampong", "text": "Iya! Enak kan? Nggak pernah sepi! Selalu ada yang bisa diajak main!"},
-		{"name", "An", "text": "Di rumahku... selalu... sunyi..."},
-		{"name", "Amin", "text": "Sekarang kamu punya tempat yang ramai, An. Kapan pun kamu merasa kesepian... datang ke sini."},
-		{"name", "Ampong", "text": "Ayo ikut nenek! Nenek akan menunjukkan budaya kami"}
+		{"name": "Nenek Ampong", "text": "An... nama yang indah untuk anak yang cantik"},
+		{"name": "Nenek Ampong", "text": "Jangan takut, cucuku. Mata Nenek sudah tua, tapi Nenek masih bisa melihat... kamu punya hati yang baik"},
+		{"name": "Nenek Ampong", "text": "Selamat datang pulang, cucuku. Rumah ini... juga rumahmu"},
+		{"name": "An", "text": "Te... terima kasih... Nenek..."},
+		{"name": "An", "text": "Ramai... sekali..."},
+		{"name": "Ampong", "text": "Iya! Enak kan? Nggak pernah sepi! Selalu ada yang bisa diajak main!"},
+		{"name": "An", "text": "Di rumahku... selalu... sunyi..."},
+		{"name": "Amin", "text": "Sekarang kamu punya tempat yang ramai, An. Kapan pun kamu merasa kesepian... datang ke sini."},
+		{"name": "Ampong", "text": "Ayo ikut nenek! Nenek akan menunjukkan budaya kami"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_rumah_panjang2_finished, CONNECT_ONE_SHOT)
 
-func _on_rumah_panjang1_finished():
+func _on_rumah_panjang2_finished():
 	await get_tree().create_timer(0.5).timeout
-	_ajajajaja()
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+	_jalan_jalan()
 
+# ===============================
+# JALAN JALAN
+# ===============================
+func _jalan_jalan():
+	nenek_ampong.get_node("AnimatedSprite2D").play("Walk_Right")
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+	var tween = create_tween()
+	tween.tween_property(nenek_ampong, "position", nenek_ampong_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	nenek_ampong.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	ampong.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween1 = create_tween()
+	tween1.tween_property(ampong, "position", ampong_target2, 4.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	amin.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween2 = create_tween()
+	tween2.tween_property(amin, "position", amin_target2, 4.5)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	amin.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	an.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween3 = create_tween()
+	tween3.tween_property(an, "position", an_target2, 5.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	an.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	await get_tree().create_timer(0.3).timeout
+	
+
+# ===============================
+# MAKANAN
+# ===============================
