@@ -1,3 +1,90 @@
 [gd_scene format=3 uid="uid://cw13ujhq1i5me"]
 
-[node name="Node2D" type="Node2D" unique_id=2031791509]
+[ext_resource type="Script" uid="uid://c4re4n6nsortx" path="res://minigame_dress_up.gd" id="1_612jc"]
+
+[node name="DressUpScene" type="Node2D" unique_id=2031791509]
+script = ExtResource("1_612jc")
+
+[node name="Character" type="Node2D" parent="." unique_id=1128218044]
+
+[node name="Base" type="Sprite2D" parent="Character" unique_id=33839455]
+
+[node name="Bottom" type="Sprite2D" parent="Character" unique_id=368411619]
+
+[node name="Top" type="Sprite2D" parent="Character" unique_id=245610754]
+
+[node name="Accessory" type="Sprite2D" parent="Character" unique_id=1547773837]
+
+[node name="UI" type="Control" parent="." unique_id=1159216779]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=187865122]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.5
+offset_top = -38.5
+offset_right = 12.5
+offset_bottom = 38.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TopSelector" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=1732970266]
+layout_mode = 2
+
+[node name="TopLeft" type="Button" parent="UI/VBoxContainer/TopSelector" unique_id=1170765033]
+layout_mode = 2
+
+[node name="TopLabel" type="Label" parent="UI/VBoxContainer/TopSelector" unique_id=289757723]
+layout_mode = 2
+
+[node name="TopRight" type="Button" parent="UI/VBoxContainer/TopSelector" unique_id=456740737]
+layout_mode = 2
+
+[node name="BottomSelector" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=1579741892]
+layout_mode = 2
+
+[node name="BottomLeft" type="Button" parent="UI/VBoxContainer/BottomSelector" unique_id=1190070930]
+layout_mode = 2
+
+[node name="BottomLabel" type="Label" parent="UI/VBoxContainer/BottomSelector" unique_id=1503126376]
+layout_mode = 2
+
+[node name="BottomRight" type="Button" parent="UI/VBoxContainer/BottomSelector" unique_id=1760226122]
+layout_mode = 2
+
+[node name="AccessorySelector" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=1467362630]
+layout_mode = 2
+
+[node name="AccesoryLeft" type="Button" parent="UI/VBoxContainer/AccessorySelector" unique_id=1636924823]
+layout_mode = 2
+
+[node name="AccessoryLabel" type="Label" parent="UI/VBoxContainer/AccessorySelector" unique_id=1200390229]
+layout_mode = 2
+
+[node name="AccessoryRight" type="Button" parent="UI/VBoxContainer/AccessorySelector" unique_id=1875822753]
+layout_mode = 2
+
+[node name="FinishButton" type="Button" parent="UI" unique_id=1467856415]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+
+[node name="DialogueLabel" type="Label" parent="UI" unique_id=963561433]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="pressed" from="UI/VBoxContainer/TopSelector/TopLeft" to="." method="_on_top_left_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/TopSelector/TopRight" to="." method="_on_top_right_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/BottomSelector/BottomLeft" to="." method="_on_bottom_left_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/BottomSelector/BottomRight" to="." method="_on_bottom_right_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/AccessorySelector/AccesoryLeft" to="." method="_on_accesory_left_pressed"]
+[connection signal="pressed" from="UI/VBoxContainer/AccessorySelector/AccessoryRight" to="." method="_on_accessory_right_pressed"]
