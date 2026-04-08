@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://hp40jtl50obx" path="res://Map 77.png" id="1_xjdj6"]
 [ext_resource type="Script" uid="uid://ccsutt17fc286" path="res://Ampong_7.gd" id="2_0lma1"]
+[ext_resource type="Script" uid="uid://dw64xx10kc1lx" path="res://camera_7.gd" id="2_y7dix"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_3nwxi"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_xjdj6"]
 [ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="5_jch3p"]
@@ -14,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_u0cis"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_w2yap"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_860xo"]
+[ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="16_u0cis"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -688,6 +690,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_si5ko"]
 radius = 9.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w2yap"]
+size = Vector2(0.144, 0.006)
+
 [node name="Node2D" type="Node2D" unique_id=1807420953]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417485188]
@@ -704,16 +709,19 @@ polygon = PackedVector2Array(-257, 144, -71, 144, -71, 150, -9, 150, -9, 144, 15
 polygon = PackedVector2Array(85, 225, 173, 225, 173, 241, 172, 252, 86, 252, 85, 241)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=384927166]
-limit_left = -256
+zoom = Vector2(4, 4)
+limit_left = -258
 limit_top = -104
-limit_right = 256
+limit_right = 254
 limit_bottom = 70
 editor_draw_limits = true
+script = ExtResource("2_y7dix")
+ampong_path = NodePath("../Ampong")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=93570364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(161, 39)
+position = Vector2(43, 51)
 safe_margin = 0.2
 script = ExtResource("2_0lma1")
 
@@ -724,16 +732,18 @@ sprite_frames = SubResource("SpriteFrames_jch3p")
 animation = &"Idle_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=1479515823]
-position = Vector2(-21, -9)
+position = Vector2(-21, -26)
 shape = SubResource("CircleShape2D_uw0op")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=34715790]
 top_level = true
 y_sort_enabled = true
-position = Vector2(64, 33)
+position = Vector2(77, 27)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_jch3p")
+player_path = NodePath("../Ampong")
+stop_distance = 10
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=2027966908]
 texture_filter = 1
@@ -742,16 +752,19 @@ sprite_frames = SubResource("SpriteFrames_y7dix")
 animation = &"Walk_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1815158317]
-position = Vector2(-81, 29)
+position = Vector2(-81, 12)
 shape = SubResource("CircleShape2D_u0cis")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=790787364]
 top_level = true
 y_sort_enabled = true
-position = Vector2(198, 2)
+position = Vector2(118, 29)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_uw0op")
+player_path = NodePath("../Ampong")
+speed = 60
+stop_distance = 20
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1169109840]
 texture_filter = 1
@@ -760,7 +773,7 @@ sprite_frames = SubResource("SpriteFrames_xjdj6")
 animation = &"Idle_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1801776484]
-position = Vector2(-81, 29)
+position = Vector2(-81, 11)
 shape = SubResource("CircleShape2D_liy0a")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1964518932]
@@ -779,6 +792,8 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+ampong_spawn = Vector2(21, 150)
+ampong_target = Vector2(21, 51)
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
 
@@ -807,7 +822,7 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 
 [node name="Nenek_Ampong" type="CharacterBody2D" parent="." unique_id=717144674]
-position = Vector2(162, 15)
+position = Vector2(159, 26)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Nenek_Ampong" unique_id=1269725168]
 texture_filter = 1
@@ -816,3 +831,16 @@ animation = &"Idle_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Nenek_Ampong" unique_id=401437241]
 shape = SubResource("CircleShape2D_si5ko")
+
+[node name="ExitToKapuas" type="Area2D" parent="." unique_id=167870251]
+position = Vector2(246.99997, 165.99998)
+scale = Vector2(315.61063, 20839.27)
+script = ExtResource("16_u0cis")
+cutscene_manager_path = NodePath("../CutsceneManager_7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToKapuas" unique_id=1835649942]
+position = Vector2(0.15842319, -0.0073419064)
+scale = Vector2(3.0808973, 1.0182723)
+shape = SubResource("RectangleShape2D_w2yap")
+
+[connection signal="body_entered" from="ExitToKapuas" to="ExitToKapuas" method="_on_body_entered"]

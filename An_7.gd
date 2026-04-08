@@ -8,7 +8,7 @@ extends CharacterBody2D
 @onready var sprite = $AnimatedSprite2D
 
 var follow_mode = false
-var last_direction = "down"
+var last_direction = "up"
 
 func start_follow():
 	follow_mode = true
@@ -19,7 +19,6 @@ func _physics_process(_delta):
 	if not follow_mode:
 		velocity = velocity.lerp(Vector2.ZERO, 0.2)
 		move_and_slide()
-		sprite.play("Idle_Down")
 		return
 
 	var dist = global_position.distance_to(player.global_position)

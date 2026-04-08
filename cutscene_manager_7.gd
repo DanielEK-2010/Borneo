@@ -11,16 +11,16 @@ extends Node
 
 @export var ampong_spawn : Vector2 = Vector2(22, 110)
 @export var ampong_target : Vector2 = Vector2(21, 67)
-@export var ampong_target2 : Vector2 = Vector2(161, 39)
+@export var ampong_target2 : Vector2 = Vector2(161, 56)
 @export var amin_spawn : Vector2 = Vector2(82, 110)
-@export var amin_target : Vector2 = Vector2(64, 33)
-@export var amin_target2 : Vector2 = Vector2(177, 2)
+@export var amin_target : Vector2 = Vector2(60, 28)
+@export var amin_target2 : Vector2 = Vector2(198, 18)
 @export var an_spawn : Vector2 = Vector2(83, 149)
-@export var an_target : Vector2 = Vector2(99, 33)
-@export var an_target2 : Vector2 = Vector2(198, 2)
+@export var an_target : Vector2 = Vector2(100, 29)
+@export var an_target2 : Vector2 = Vector2(177, 18)
 @export var nenek_ampong_start : Vector2 = Vector2(-1, -26)
-@export var nenek_ampong_target : Vector2 = Vector2(-1, 15)
-@export var nenek_ampong_target2 : Vector2 = Vector2(159, 15)
+@export var nenek_ampong_target : Vector2 = Vector2(-1, 3)
+@export var nenek_ampong_target2 : Vector2 = Vector2(159, 26)
 
 enum Phase { CUTSCENE, PLAYER_CONTROL }
 var phase: Phase = Phase.CUTSCENE
@@ -64,7 +64,7 @@ func start_opening():
 	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
 
 	var tween1 = create_tween()
-	tween1.tween_property(ampong, "position", ampong_target, 1.0)\
+	tween1.tween_property(ampong, "position", ampong_target, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
 
@@ -73,7 +73,7 @@ func start_opening():
 	amin.get_node("AnimatedSprite2D").play("Walk_Up")
 
 	var tween2 = create_tween()
-	tween2.tween_property(amin, "position", amin_target, 2.0)\
+	tween2.tween_property(amin, "position", amin_target, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
 
@@ -160,7 +160,7 @@ func _jalan_jalan():
 	ampong.get_node("AnimatedSprite2D").play("Walk_Right")
 
 	var tween1 = create_tween()
-	tween1.tween_property(ampong, "position", ampong_target2, 4.0)\
+	tween1.tween_property(ampong, "position", ampong_target2, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
 
@@ -169,7 +169,7 @@ func _jalan_jalan():
 	amin.get_node("AnimatedSprite2D").play("Walk_Right")
 
 	var tween2 = create_tween()
-	tween2.tween_property(amin, "position", amin_target2, 4.5)\
+	tween2.tween_property(amin, "position", amin_target2, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
 
@@ -178,7 +178,7 @@ func _jalan_jalan():
 	an.get_node("AnimatedSprite2D").play("Walk_Right")
 
 	var tween3 = create_tween()
-	tween3.tween_property(an, "position", an_target2, 5.0)\
+	tween3.tween_property(an, "position", an_target2, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween3.finished
 
@@ -215,7 +215,7 @@ func _on_makanan_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_request("Pergi ke sebelah kanan untuk menuju dapur dan memasak lebih banyak tumpi")
+	quest_ui.show_quest("Pergi ke sebelah kanan untuk menuju dapur dan memasak lebih banyak tumpi")
 
 # ===============================
 # TRIGGER - dipanggil dari ExitToKitchen.gd
