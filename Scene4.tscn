@@ -440,16 +440,17 @@ shape = SubResource("CircleShape2D_ivemq")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=1474513226]
 top_level = true
-position = Vector2(246, -5)
+position = Vector2(80, 60)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_ff78r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1478967015]
-position = Vector2(0, 5)
+position = Vector2(-81, 10)
 shape = SubResource("CircleShape2D_f0a4h")
 
 [node name="InteractArea" type="Area2D" parent="An" unique_id=2110975250]
+position = Vector2(-81, 10)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An/InteractArea" unique_id=954255663]

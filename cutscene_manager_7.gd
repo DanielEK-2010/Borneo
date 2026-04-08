@@ -60,8 +60,8 @@ func start_opening():
 
 	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var tween2 = create_tween()
-	tween2.tween_property(ampong, "position", ampong_target, 1.0)\
+	var tween1 = create_tween()
+	tween1.tween_property(ampong, "position", ampong_target, 1.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
@@ -69,8 +69,8 @@ func start_opening():
 
 	amin.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var _tween3 = create_tween()
-	tween.tween_property(amin, "position", amin_target, 2.0)\
+	var tween2 = create_tween()
+	tween2.tween_property(amin, "position", amin_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
@@ -78,8 +78,8 @@ func start_opening():
 
 	an.get_node("AnimatedSprite2D").play("Walk_Up")
 
-	var _tween4 = create_tween()
-	tween.tween_property(an, "position", an_target, 3.0)\
+	var tween3 = create_tween()
+	tween3.tween_property(an, "position", an_target, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 
@@ -182,8 +182,24 @@ func _jalan_jalan():
 	an.get_node("AnimatedSprite2D").play("Idle_Down")
 
 	await get_tree().create_timer(0.3).timeout
-	
+	start_dialog_makanan()
 
 # ===============================
 # MAKANAN
 # ===============================
+func _makanan():
+	dialogue_ui.start_dialogue([
+		{"name": "Nenek Ampong", "text": "Ini makanan khas kami. Hari ini Nenek masak Manok Pansoh dan Tumpi"},
+		{"name": "Amin", "text": "Manok Pansoh itu apa nek?"},
+		{"name": "Nenek Ampong", "text": "Manok pansoh itu Ayam yang dimasukkan kedalam bambu, kemudian dibakar… Sangat enak loh…"},
+		{"name": "An", "text": "Enak... hangat... rasanya... seperti... pelukan..."},
+		{"name": "Nenek Ampong", "text": "Karena dibuat dengan cinta, cucu"},
+		{"name": "Ampong", "text": "Nek! Tumpinya sepertinya kurang, sudah habis!"},
+		{"name": "Nenek Ampong", "text": "Kamu yang makan ya Ampong?"},
+		{"name": "Ampong", "text": "Kami bantu buat boleh nggak nek?"},
+		{"name": "Nenek Ampong", "text": "Boleh… Bahan-bahannya harusnya masih ada di dapur… Yakin bisa buat sendiri?"},
+		{"name": "Ampong", "text": "Bisa dong nek! Ampong udah besar"},
+		{"name": "Nenek Ampong", "text": "Amin… Perhatikan Ampong ya…"},
+		{"name": "Amin", "text": "Iya Nek, ayo An, kita pergi bersama"}
+	])
+	dialogue_ui.dialogue_finished.connect(_on_makanan_finished, CONNECT_ONE_SHOT)

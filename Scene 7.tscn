@@ -774,6 +774,26 @@ texture = ExtResource("9_liy0a")
 
 [node name="CutsceneManager_7" type="Node" parent="." unique_id=311118397]
 script = ExtResource("10_uw0op")
+ampong_path = null
+amin_path = null
+an_path = null
+nenek_ampong_path = null
+camera_path = null
+dialogue_ui_path = null
+quest_ui_path = null
+hitam_path = null
+ampong_spawn = null
+ampong_target = null
+ampong_target2 = null
+amin_spawn = null
+amin_target = null
+amin_target2 = null
+an_spawn = null
+an_target = null
+an_target2 = null
+nenek_ampong_start = null
+nenek_ampong_target = null
+nenek_ampong_target2 = null
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
 
