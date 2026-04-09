@@ -663,6 +663,7 @@ collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("8_6w8tj")
 player_path = NodePath("../Ampong")
+stop_distance = 10
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1764677112]
 texture_filter = 1
