@@ -9,6 +9,11 @@
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_y4ave"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_6cu04"]
 [ext_resource type="Texture2D" uid="uid://dkr7vcv6n6q8x" path="res://yaxisscene13.png" id="9_wyaw3"]
+[ext_resource type="Script" uid="uid://f7ovbdutmjqx" path="res://cutscene_manager_13.gd" id="10_ixr0e"]
+[ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="11_5430i"]
+[ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_fcdvu"]
+[ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_0av2d"]
+[ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_5yuwb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_6cu04")
@@ -656,3 +661,32 @@ y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-1, 1)
 texture = ExtResource("9_wyaw3")
+
+[node name="CutsceneManager_13" type="Node" parent="." unique_id=1031360393]
+script = ExtResource("10_ixr0e")
+
+[node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_5430i")]
+
+[node name="QuestUI2" parent="." unique_id=1151423946 instance=ExtResource("12_fcdvu")]
+
+[node name="NarrationUI2" parent="." unique_id=23176691 instance=ExtResource("13_0av2d")]
+script = ExtResource("14_5yuwb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2029899182]
+layer = 10
+
+[node name="Hitam" type="ColorRect" parent="CanvasLayer" unique_id=882763553]
+visible = false
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124677.01
+offset_top = -43872.0
+offset_right = -123525.01
+offset_bottom = -43224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(311.09064, 20839.27)
+size_flags_horizontal = 6
+size_flags_vertical = 6
