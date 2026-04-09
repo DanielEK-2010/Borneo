@@ -43,15 +43,15 @@ func _ready():
 # OPENING 
 # ===============================
 func start_opening():
+	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
+	amin.get_node("AnimatedSprite2D").play("Idle_Down")
+	an.get_node("AnimatedSprite2D").play("Idle_Up")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	hitam.visible = false
-
-	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
-	amin.get_node("AnimatedSprite2D").play("Idle_Down")
-	an.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_opening()
