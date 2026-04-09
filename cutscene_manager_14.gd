@@ -1,0 +1,288 @@
+extends Node
+
+@export var ampong_path : NodePath
+@export var amin_path : NodePath
+@export var an_path : NodePath
+@export var camera_path : NodePath
+@export var dialogue_ui_path : NodePath
+@export var quest_ui_path : NodePath
+@export var hitam_path : NodePath
+
+@export var ampong_spawn : Vector2 = Vector2(0, 255)
+@export var ampong_target : Vector2 = Vector2(0, 219)
+@export var ampong_target2 : Vector2 = Vector2(59, 219)
+@export var ampong_spawn2 : Vector2 = Vector2(-63, 95)
+@export var amin_spawn : Vector2 = Vector2(0, 270)
+@export var amin_target : Vector2 = Vector2(-17, 227)
+@export var amin_target2 : Vector2 = Vector2(34, 217)
+@export var amin_spawn2 : Vector2 = Vector2(-91, 67)
+@export var an_spawn : Vector2 = Vector2(0, 270)
+@export var an_target : Vector2 = Vector2(17, 226)
+@export var an_target2 : Vector2 = Vector2(81, 213)
+@export var an_spawn2 : Vector2 = Vector2(-100, 95)
+
+enum Phase { CUTSCENE, PLAYER_CONTROL }
+var phase: Phase = Phase.CUTSCENE
+
+@onready var ampong = get_node(ampong_path)
+@onready var amin = get_node(amin_path)
+@onready var an = get_node(an_path)
+@onready var cam = get_node(camera_path)
+@onready var dialogue_ui = get_node(dialogue_ui_path)
+@onready var quest_ui = get_node(quest_ui_path)
+@onready var hitam = get_node(hitam_path)
+
+# ===============================
+#READY
+# ===============================
+func _ready():
+	hitam.visible = true
+	hitam.modulate.a = 1.0
+
+	ampong.position = ampong_spawn
+	amin.position = amin_spawn
+	an.position = an_spawn
+
+	cam.position = Vector2.ZERO
+
+	await get_tree().create_timer(0.3).timeout
+	start_opening()
+
+# ===============================
+#OPENING - fade in langsung tanpa narasi
+# ===============================
+func start_opening():
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	hitam.visible = false
+
+	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
+
+	var tween1 = create_tween()
+	tween1.tween_property(ampong, "position", ampong_target, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween1.finished
+
+	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	amin.get_node("AnimatedSprite2D").play("Walk_Up")
+
+	var tween2 = create_tween()
+	tween2.tween_property(amin, "position", amin_target, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween2.finished
+
+	amin.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	an.get_node("AnimatedSprite2D").play("Walk_Up")
+
+	var tween3 = create_tween()
+	tween3.tween_property(an, "position", an_target, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween3.finished
+
+	an.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	await get_tree().create_timer(0.3).timeout
+	start_dialog_makanan()
+
+# ===============================
+# DIALOG RUMAH PANJANG
+# ===============================
+func start_dialog_makanan():
+	dialogue_ui.start_dialogue([
+		{"name": "An", "text": "Selamat datang dirumah ku, ayo ikut aku!"},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_makanan_finished, CONNECT_ONE_SHOT)
+
+func _on_makanan_finished():
+	await get_tree().create_timer(0.5).timeout
+	_comeherefood()
+
+# ===============================
+# NENEK AMPONG BERJALAN MENDEKATI AN
+# ===============================
+func _comeherefood():
+	an.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween = create_tween()
+	tween.tween_property(an, "position", an_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	an.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	ampong.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween1 = create_tween()
+	tween1.tween_property(ampong, "position", ampong_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween1.finished
+
+	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	amin.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween2 = create_tween()
+	tween2.tween_property(amin, "position", amin_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween2.finished
+
+	amin.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	await get_tree().create_timer(0.5).timeout
+	start_dialog_makan_makan()
+
+# ===============================
+# DIALOG MAKAN MAKAN
+# ===============================
+func start_dialog_makan_makan():
+	dialogue_ui.start_dialogue([
+		{"name": "An", "text": "Ini kue keranjang, melambangkan peningkatan kehidupan."},
+		{"name": "An", "text": "Ini kue bulan untuk kebersamaan."},
+		{"name": "An", "text": "Ini lek tau suan yang terbuat dari kacang hijau yang telah dikupas."},
+		{"name": "An", "text": "Dan ini... dumplings! Bentuknya seperti emas kuno, jadi melambangkan kemakmuran!"},
+		{"name": "Ampong", "text": "Enak! Lembut!"},
+		{"name": "An", "text": "Makanlah yang banyak! Akan kuceritakan yang lain"},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_makan_makan_finished, CONNECT_ONE_SHOT)
+
+func _on_makan_makan_finished():
+	await get_tree().create_timer(0.5).timeout
+	_transition()
+
+# ===============================
+# TRANSITION
+# ===============================
+func _transition():
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	await tween.finished
+	_transition2()
+
+# ===============================
+# TRANSITION2
+# ===============================
+func _transition2():
+	ampong.position = ampong_spawn2
+	amin.position = amin_spawn2
+	an.position = an_spawn2
+
+	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
+	amin.get_node("AnimatedSprite2D").play("Idle_Down")
+	an.get_node("AnimatedSprite2D").play("Idle_Up")
+
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	hitam.visible = false
+
+	await get_tree().create_timer(0.3).timeout
+	start_dialog_lampion()
+
+# ===============================
+# DIALOG LAMPION
+# ===============================
+func start_dialog_lampion():
+	dialogue_ui.start_dialogue([
+		{"name": "An", "text": "Lampion merah melambangkan keberuntungan dan kebahagiaan. Kami menuliskan harapan di kertas dan..."},
+		{"name": "An", "text": "......"},
+		{"name": "Amin", "text": "An? Kamu kenapa?"},
+		{"name": "An", "text": "Maaf... aku... aku hanya..."},
+		{"name": "An", "text": "Untuk pertama kalinya..."},
+		{"name": "An", "text": "Aku bisa berbagi budayaku..."},
+		{"name": "An", "text": "Dan kalian... mendengarkan... kalian tidak... menolakku..."},
+		{"name": "Ampong", "text": "....."},
+		{"name": "Amin", "text": "An, dengar. Budayamu... indah. KAMU indah."},
+		{"name": "Ampong", "text": "Kami bersyukur... kamu mau berbagi dengan kami."},
+		{"name": "Ampong", "text": "Dan aku mau buat lampion!"},
+		{"name": "Amin", "text": "Ampong! Tidak sopan!"},
+		{"name": "An", "text": "Tidak apa-apa, lebih baik kita tulis harapan kita untuk tahun ini yuk!"},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_lampion_finished, CONNECT_ONE_SHOT)
+
+func _on_lampion_finished():
+	await get_tree().create_timer(0.5).timeout
+	_minigame_transition()
+
+# ===============================
+# MINIGAME TRANSITION
+# ===============================
+func _minigame_transition():
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	await tween.finished
+	_minigame_transition2()
+
+# ===============================
+# MINIGAME TRANSITION2
+# ===============================
+func _minigame_transition2():
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	hitam.visible = false
+	start_dialog_ending()
+
+# ===============================
+# ENDING
+# ===============================
+func start_dialog_ending():
+	dialogue_ui.start_dialogue([
+		{"name": "Kertas Ampong", "text": "[i]Semoga kita bertiga teman selamanya![/i]"},
+		{"name": "Kertas Amin", "text": "[i]Semoga An tidak pernah merasa sendirian lagi.[/i]"},
+		{"name": "Kertas An", "text": "[i]Terima kasih Tuhan akhirnya aku punya rumah. Akhirnya aku punya keluarga. Semoga ini berlangsung selamanya.[/i]"},
+		{"name": "An", "text": "..."},
+		{"name": "An", "text": "Selama ini... aku merasa seperti benang kusut... tidak tahu tempatku di mana..."},
+		{"name": "An", "text": "Tapi kalian... kalian menunjukkan padaku..."},
+		{"name": "An", "text": "Bahwa setiap benang... punya tempatnya dalam tenunan."},
+		{"name": "Ampong", "text": "Seperti kata Nenek... berbeda tapi bersama..."},
+		{"name": "Amin", "text": "Menjadi indah."},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_ending_finished, CONNECT_ONE_SHOT)
+
+func _on_ending_finished():
+	await get_tree().create_timer(0.5).timeout
+	start_dialog_ending2()
+
+# ===============================
+# ENDING
+# ===============================
+func start_dialog_ending2():
+	dialogue_ui.start_dialogue([
+		{"name": "An", "text": "Ampong, Amin... aku ingin bilang sesuatu..."},
+		{"name": "Ampong dan Amin", "text": "Apa, An?"},
+		{"name": "An", "text": "Terima kasih... sudah mengajariku... bahwa berbeda itu bukan salah."},
+		{"name": "An", "text": "Terima kasih... sudah menjadi keluargaku."},
+		{"name": "An", "text": "Kalian... menyelamatkan hidupku."},
+		{"name": "Ampong", "text": "An..."},
+		{"name": "Ampong", "text": "Kamu juga menyelamatkan kami... kamu mengajarkan kami... arti persahabatan yang sesungguhnya..."},
+		{"name": "Amin", "text": "Kita... saling menyelamatkan..."},
+		{"name": "An", "text": "..."},
+		{"name": "An", "text": "Aku... sudah menemukan rumah..."},
+		{"name": "Ampong", "text": "Iya, An. Rumahmu ada di sini."},
+		{"name": "Amin", "text": "Di hati kami. Selamanya."},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_ending2_finished, CONNECT_ONE_SHOT)
+
+func _on_ending2_finished():
+	await get_tree().create_timer(0.5).timeout
+	_final()
+
+# ===============================
+# FINAL
+# ===============================
+func _final():
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	await tween.finished
