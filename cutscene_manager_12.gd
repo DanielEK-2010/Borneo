@@ -12,6 +12,7 @@ extends Node
 @export var amin_start : Vector2 = Vector2(25, 0)
 @export var an_spawn : Vector2 = Vector2(0, 160)
 @export var an_target : Vector2 = Vector2(0, 25)
+@export var an_target2 : Vector2 = Vector2(0, 161)
 
 enum Phase { CUTSCENE, PLAYER_CONTROL }
 var phase: Phase = Phase.CUTSCENE
@@ -34,8 +35,6 @@ func _ready():
 	ampong.position = ampong_start
 	amin.position = amin_start
 	an.position = an_spawn
-
-	cam.position = Vector2.ZERO
 
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
@@ -97,15 +96,71 @@ func start_dialog_lanjutan():
 		{"name": "Amin", "text": "An! Kamu... kamu cantik sekali!"},
 		{"name": "Ampong", "text": "Wah... bajumu... indah banget!"},
 		{"name": "An", "text": "Ini cheongsam. Baju tradisional Tionghoa.."},
-	]) akwokaoawoamk edjbdhdjdjjdjdbelumyahhh
-func go_to_scene8():
+		{"name": "An", "text": "Hari ini... Imlek. Tahun Baru Tionghoa"},
+		{"name": "Ampong", "text": "Imlek?! Wah, pasti seru!"},
+		{"name": "An", "text": "..."}
+	])
+	dialogue_ui.dialogue_finished.connect(_on_lanjutan_finished, CONNECT_ONE_SHOT)
+
+func _on_lanjutan_finished():
+	await get_tree().create_timer(0.5).timeout
+	start_dialog_jangan_nangis_pls()
+
+# ===============================
+# DIALOG JANGAN NANGIS PLS
+# ===============================
+func start_dialog_jangan_nangis_pls():
+	dialogue_ui.start_dialogue([
+		{"name": "An", "text": "Kalian berdua... sudah menunjukkan budaya kalian kepadaku.."},
+		{"name": "An", "text": "Kalian... menerimaku... walaupun aku berbeda."},
+		{"name": "An", "text": "Sekarang... giliran aku. Aku ingin... kalian melihat budayaku. Aku ingin... berbagi warnaku dengan kalian.."},
+		{"name": "Amin", "text": "An..."},
+		{"name": "An", "text": "Aku ingin mengajak kalian... ke festival Imlek di perkampunganku. Mau... ikut?"},
+		{"name": "Ampong", "text": "Tentu saja! Kami sudah tidak sabar!"},
+		{"name": "An", "text": "Ayo, ikut aku"}
+	])
+	dialogue_ui.dialogue_finished.connect(_on_jangan_nangis_pls_finished, CONNECT_ONE_SHOT)
+	
+func _on_jangan_nangis_pls_finished():
+	await get_tree().create_timer(0.5).timeout
+	_ikut_an()
+
+# ===============================
+# AYO IKUT AN
+# ===============================
+func _ikut_an():
+	an.get_node("AnimatedSprite2D").play("Walk_Down")
+
+	var tween = create_tween()
+	tween.tween_property(an, "position", an_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+	an.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	await get_tree().create_timer(0.5).timeout
+	_ikut_an2()
+
+# ===============================
+# SETELAH IKUT AN
+# ===============================
+func _ikut_an2():
+	phase = Phase.PLAYER_CONTROL
+	ampong.can_move = true
+	amin.start_follow()
+	quest_ui.show_quest("Ikuti An")
+
+# ===============================
+# TRIGGER - dipanggil dari EnterHouse.gd
+# ===============================
+func go_to_scene13():
 	ampong.can_move = false
 	quest_ui.hide_quest()
 
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate.a", 1.0, 1.5)
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
-	get_tree().change_scene_to_file("res://Scene 10.tscn")
+	get_tree().change_scene_to_file("res://Scene 13.tscn")

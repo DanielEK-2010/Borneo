@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_u0cis"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_w2yap"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_860xo"]
-[ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="16_u0cis"]
+[ext_resource type="Script" uid="uid://dbyxs6j0t37ej" path="res://exit_to_kitchen.gd" id="16_u0cis"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -828,15 +828,15 @@ animation = &"Idle_Down"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Nenek_Ampong" unique_id=401437241]
 shape = SubResource("CircleShape2D_si5ko")
 
-[node name="ExitToKapuas" type="Area2D" parent="." unique_id=167870251]
+[node name="ExitToKitchen" type="Area2D" parent="." unique_id=167870251]
 position = Vector2(246.99997, 165.99998)
 scale = Vector2(315.61063, 20839.27)
 script = ExtResource("16_u0cis")
-cutscene_manager_path = NodePath("../CutsceneManager_7")
+cutscene_manager_7_path = NodePath("../CutsceneManager_7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToKapuas" unique_id=1835649942]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToKitchen" unique_id=1835649942]
 position = Vector2(0.15842319, -0.0073419064)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_w2yap")
 
-[connection signal="body_entered" from="ExitToKapuas" to="ExitToKapuas" method="_on_body_entered"]
+[connection signal="body_entered" from="ExitToKitchen" to="ExitToKitchen" method="_on_body_entered"]

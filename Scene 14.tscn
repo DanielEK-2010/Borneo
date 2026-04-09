@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://cxhxibj58grqs"]
 
 [ext_resource type="Texture2D" uid="uid://bmbxllotexxwr" path="res://Map 1414.png" id="1_8va1q"]
-[ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="2_q00a0"]
+[ext_resource type="Script" uid="uid://dw64xx10kc1lx" path="res://camera_7.gd" id="2_ixrwp"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_nmsx0"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_8va1q"]
-[ext_resource type="Script" uid="uid://dqeht2r2oghfi" path="res://Aminn_2.gd" id="5_6xf58"]
+[ext_resource type="Script" uid="uid://bqajaqnfyk7oq" path="res://cutscene_manager_14.gd" id="4_h5vh1"]
+[ext_resource type="Script" uid="uid://ccsutt17fc286" path="res://Ampong_7.gd" id="5_rvodc"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_ij5dl"]
-[ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_b25gr"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="8_061p8"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_nmsx0"]
 [ext_resource type="Texture2D" uid="uid://csffd1ivg5chy" path="res://yaxisscene14.png" id="9_6xf58"]
+[ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="10_yic1q"]
+[ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="12_5f5ko"]
+[ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="13_prd3k"]
+[ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="14_oxo0p"]
+[ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="15_f48n8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -115,7 +121,7 @@ region = Rect2(80, 23, 20, 22)
 atlas = ExtResource("3_nmsx0")
 region = Rect2(120, 23, 20, 22)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_67ocj"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_v072w"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -242,7 +248,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_iscjj"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_5orut"]
 radius = 7.071068
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
@@ -317,7 +323,7 @@ region = Rect2(80, 23, 20, 22)
 atlas = ExtResource("6_ij5dl")
 region = Rect2(120, 23, 20, 22)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ixrwp"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_6gt34"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -413,7 +419,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_h5vh1"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_vgpkj"]
 radius = 7.07
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
@@ -488,7 +494,7 @@ region = Rect2(80, 23, 20, 22)
 atlas = ExtResource("8_nmsx0")
 region = Rect2(120, 23, 20, 22)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8va1q"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_fy3p0"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -612,66 +618,13 @@ shape = SubResource("CircleShape2D_visel")
 polygon = PackedVector2Array(55, 54, 81, 54, 84, 55, 86, 56, 91, 58, 94, 60, 98, 64, 100, 66, 100, 89, 97, 91, 85, 95, 76, 96, 56, 96, 48, 95, 42, 92, 36, 90, 36, 66, 42, 60, 45, 58, 50, 56, 52, 55)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1401865618]
+zoom = Vector2(5, 5)
 limit_left = -140
 limit_top = -14
 limit_right = 115
 limit_bottom = 241
-
-[node name="Ampong" type="CharacterBody2D" parent="." unique_id=459632290]
-top_level = true
-y_sort_enabled = true
-position = Vector2(19, 242)
-safe_margin = 0.2
-script = ExtResource("2_q00a0")
-speed = 40
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=2114827186]
-texture_filter = 1
-position = Vector2(-21, -28)
-sprite_frames = SubResource("SpriteFrames_67ocj")
-animation = &"Walk_Down"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=618814624]
-position = Vector2(-21, -9)
-shape = SubResource("CircleShape2D_iscjj")
-
-[node name="Aminn" type="CharacterBody2D" parent="." unique_id=2020560381]
-top_level = true
-y_sort_enabled = true
-position = Vector2(85, 142)
-collision_layer = 2
-safe_margin = 1.0
-script = ExtResource("5_6xf58")
-player_path = NodePath("../Ampong")
-speed = 40
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1772058671]
-texture_filter = 1
-position = Vector2(-81, 9)
-sprite_frames = SubResource("SpriteFrames_ixrwp")
-animation = &"Walk_Up"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=611482959]
-position = Vector2(-81, 29)
-shape = SubResource("CircleShape2D_h5vh1")
-
-[node name="An" type="CharacterBody2D" parent="." unique_id=26092611]
-top_level = true
-y_sort_enabled = true
-position = Vector2(275, -83)
-collision_layer = 2
-safe_margin = 1.0
-script = ExtResource("7_b25gr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1748207518]
-position = Vector2(-81, 29)
-shape = SubResource("CircleShape2D_h5vh1")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=82173038]
-texture_filter = 1
-position = Vector2(-81, 9)
-sprite_frames = SubResource("SpriteFrames_8va1q")
-animation = &"Idle_Down"
+script = ExtResource("2_ixrwp")
+ampong_path = NodePath("../Ampong")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=616414517]
 top_level = true
@@ -679,3 +632,97 @@ y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-13, 114)
 texture = ExtResource("9_6xf58")
+
+[node name="CutsceneManager_14" type="Node" parent="." unique_id=1603354660]
+script = ExtResource("4_h5vh1")
+ampong_path = NodePath("../Ampong")
+amin_path = NodePath("../Aminn")
+an_path = NodePath("../An")
+camera_path = NodePath("../Camera2D")
+dialogue_ui_path = NodePath("../DialogueUI2")
+quest_ui_path = NodePath("../QuestUI2")
+hitam_path = NodePath("../CanvasLayer/Hitam")
+
+[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243]
+top_level = true
+y_sort_enabled = true
+position = Vector2(-63, 95)
+safe_margin = 0.2
+script = ExtResource("5_rvodc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1159220248]
+texture_filter = 1
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_v072w")
+animation = &"Walk_Down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=193931579]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_5orut")
+
+[node name="Aminn" type="CharacterBody2D" parent="." unique_id=1914882077]
+top_level = true
+y_sort_enabled = true
+position = Vector2(-91, 67)
+collision_layer = 2
+safe_margin = 1.0
+script = ExtResource("8_061p8")
+player_path = NodePath("../Ampong")
+stop_distance = 10
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=971319975]
+texture_filter = 1
+position = Vector2(0, 1)
+sprite_frames = SubResource("SpriteFrames_6gt34")
+animation = &"Walk_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=27404129]
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_vgpkj")
+
+[node name="An" type="CharacterBody2D" parent="." unique_id=1387906388]
+top_level = true
+y_sort_enabled = true
+position = Vector2(-100, 95)
+collision_layer = 2
+safe_margin = 1.0
+script = ExtResource("10_yic1q")
+player_path = NodePath("../Ampong")
+speed = 60
+stop_distance = 20
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=910874195]
+position = Vector2(0, 5)
+shape = SubResource("CircleShape2D_vgpkj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=515084509]
+texture_filter = 1
+position = Vector2(0, 3)
+sprite_frames = SubResource("SpriteFrames_fy3p0")
+animation = &"Idle_Down"
+
+[node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("12_5f5ko")]
+
+[node name="QuestUI2" parent="." unique_id=1151423946 instance=ExtResource("13_prd3k")]
+
+[node name="NarrationUI2" parent="." unique_id=23176691 instance=ExtResource("14_oxo0p")]
+script = ExtResource("15_f48n8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=280704277]
+layer = 10
+
+[node name="Hitam" type="ColorRect" parent="CanvasLayer" unique_id=41659215]
+visible = false
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124677.01
+offset_top = -43872.0
+offset_right = -123525.01
+offset_bottom = -43224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(311.09064, 20839.27)
+size_flags_horizontal = 6
+size_flags_vertical = 6
