@@ -17,9 +17,11 @@ script = ExtResource("1_612jc")
 
 [node name="UI" type="Control" parent="." unique_id=1159216779]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=187865122]
 layout_mode = 1
@@ -41,12 +43,14 @@ layout_mode = 2
 
 [node name="TopLeft" type="Button" parent="UI/VBoxContainer/TopSelector" unique_id=1170765033]
 layout_mode = 2
+text = "<"
 
 [node name="TopLabel" type="Label" parent="UI/VBoxContainer/TopSelector" unique_id=289757723]
 layout_mode = 2
 
 [node name="TopRight" type="Button" parent="UI/VBoxContainer/TopSelector" unique_id=456740737]
 layout_mode = 2
+text = ">"
 
 [node name="BottomSelector" type="HBoxContainer" parent="UI/VBoxContainer" unique_id=1579741892]
 layout_mode = 2
