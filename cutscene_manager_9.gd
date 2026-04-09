@@ -79,14 +79,14 @@ func _on_opening_finished():
 # ===============================
 # TRIGGER - dipanggil dari EnterHouse.gd
 # ===============================
-func go_to_scene8():
+func go_to_scene10():
 	ampong.can_move = false
 	quest_ui.hide_quest()
 
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate.a", 1.0, 1.5)
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
 	get_tree().change_scene_to_file("res://Scene 10.tscn")

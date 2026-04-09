@@ -8,4 +8,4 @@ var triggered = false  # ← tambah ini
 func _on_body_entered(body):
 	if body.name == "Ampong" and not triggered:
 		triggered = true  # ← langsung kunci
-		cutscene_manager.go_to_scene8()
+		cutscene_manager.go_to_scene2()

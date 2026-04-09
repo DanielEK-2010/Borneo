@@ -227,7 +227,7 @@ func go_to_scene8():
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate.a", 1.0, 1.5)
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 
 	get_tree().change_scene_to_file("res://Scene 8.tscn")

@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="13_j1wge"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="14_smbya"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="15_qtn7h"]
-[ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="16_j1wge"]
+[ext_resource type="Script" uid="uid://dcqn6ayktjenb" path="res://enter_house.gd" id="16_j1wge"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mu263"]
 size = Vector2(105, 3)
@@ -628,7 +628,7 @@ position = Vector2(-23, 31.625)
 shape = SubResource("RectangleShape2D_1vtww")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2133424647]
-zoom = Vector2(4, 4)
+zoom = Vector2(5, 5)
 limit_left = -128
 limit_top = -128
 limit_right = 128
@@ -734,15 +734,15 @@ scale = Vector2(311.09064, 20839.27)
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="ExitToKapuas" type="Area2D" parent="." unique_id=779508606]
+[node name="EnterHouse" type="Area2D" parent="." unique_id=779508606]
 position = Vector2(-40, 110)
 scale = Vector2(315.61063, 20839.27)
 script = ExtResource("16_j1wge")
-cutscene_manager_path = NodePath("../CutsceneManager_9")
+cutscene_manager_9_path = NodePath("../CutsceneManager_9")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToKapuas" unique_id=1677041420]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterHouse" unique_id=1677041420]
 position = Vector2(0.13782805, -0.008345543)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_smbya")
 
-[connection signal="body_entered" from="ExitToKapuas" to="ExitToKapuas" method="_on_body_entered"]
+[connection signal="body_entered" from="EnterHouse" to="EnterHouse" method="_on_body_entered"]
