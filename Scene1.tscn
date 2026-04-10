@@ -543,7 +543,7 @@ shape = SubResource("RectangleShape2D_ryq7f")
 polygon = PackedVector2Array(-450, -21, -205, -21, -205, -137, 52, -137, 52, 67, -450, 68, -450, -19, -536, -12, -529, 235, 140, 243, 125, -315, -428, -316)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1114394835]
-polygon = PackedVector2Array(-147, -53, -147, -57, 50, -57, 50, -53)
+polygon = PackedVector2Array(-147, -53, -147, -57, -49.56668, -57, 50, -57, 50, -53)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=207127128]
 polygon = PackedVector2Array(45, -63, 45, -66, 94, -66, 94, -63)
