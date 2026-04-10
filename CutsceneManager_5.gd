@@ -25,24 +25,37 @@ extends Node
 # READY
 # ===============================
 func _ready():
+	if Global.from_minigame:
+		Global.from_minigame = false
+		hitam.visible = false
+		ampong.position = ampong_start
+		amin.position = amin_start
+		an.position = an_target
+		an.visible = true
+		an.get_node("AnimatedSprite2D").play("Idle_Up")
+		ampong.get_node("AnimatedSprite2D").play("Idle_Down")
+		amin.get_node("AnimatedSprite2D").play("Idle_Down")
+		await get_tree().process_frame
+		cam.position = Vector2.ZERO
+		await get_tree().create_timer(0.3).timeout
+		start_dialog_mancing()
+		return
+
+	# Normal flow dari awal
 	hitam.visible = true
 	hitam.modulate.a = 1.0
-
 	ampong.position = ampong_start
 	amin.position = amin_start
 	an.position = an_spawn
 	an.visible = false
-
 	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 	amin.get_node("AnimatedSprite2D").play("Idle_Down")
-
 	cam.position = Vector2.ZERO
-
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
 
 # ===============================
-# OPENING — fade in langsung tanpa narasi
+# OPENING — fade in
 # ===============================
 func start_opening():
 	var tween = create_tween()
@@ -50,7 +63,6 @@ func start_opening():
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	hitam.visible = false
-
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_nunggu()
 
@@ -83,7 +95,6 @@ func _an_datang():
 	await tween.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
-
 	await get_tree().create_timer(0.5).timeout
 	start_dialog_perkenalan()
 
@@ -109,10 +120,10 @@ func start_dialog_perkenalan():
 
 func _on_perkenalan_finished():
 	await get_tree().create_timer(0.5).timeout
-	start_dialog_mancing()
+	get_tree().change_scene_to_file("res://Minigame_Mancing_1.tscn")  # sesuaikan path
 
 # ===============================
-# DIALOG MANCING
+# DIALOG MANCING — dipanggil setelah balik dari minigame
 # ===============================
 func start_dialog_mancing():
 	dialogue_ui.start_dialogue([
@@ -146,7 +157,6 @@ func _an_pulang():
 	tween.parallel().tween_property(an, "modulate:a", 0.0, 2.5)
 	await tween.finished
 	an.queue_free()
-
 	await get_tree().create_timer(0.5).timeout
 	_fade_to_next()
 
@@ -160,4 +170,4 @@ func _fade_to_next():
 	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
-	get_tree().change_scene_to_file("res://Scene6.tscn")
+	get_tree().change_scene_to_file("res://Scene 6 Part 1.tscn")

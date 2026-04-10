@@ -100,4 +100,4 @@ func _fade_to_scene7():
 	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
 		 .set_trans(Tween.TRANS_SINE)
 	await tween.finished
-	get_tree().change_scene_to_file("res://Scene7.tscn")
+	get_tree().change_scene_to_file("res://Scene 6 Part 2.tscn")

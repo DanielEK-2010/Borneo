@@ -5,6 +5,8 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var waiting_timer: Timer = $WaitingTimer
 
+var quest_ui  
+
 const SPEED = 100.0
 var rng = RandomNumberGenerator.new()
 var startFishing = false
@@ -14,8 +16,24 @@ var maxWaitingTime = 4
 var last_direction = "down"
 var in_fishing_zone = false
 
+var fish_count = 0
+var fish_target = 3
+
 func _ready() -> void:
 	waiting.visible = false
+	
+	# 🔥 FIX UTAMA (ambil dari root scene, bukan parent)
+	quest_ui = get_tree().current_scene.get_node("QuestUI")
+	
+	# 🛡️ Safety check
+	if quest_ui == null:
+		print("❌ QuestUI NOT FOUND")
+		return
+	
+	# ⏳ Tunggu 1 frame biar UI ready
+	await get_tree().process_frame
+	
+	quest_ui.show_quest("Tangkap ikan! (0/" + str(fish_target) + ")")
 
 func _physics_process(_delta):
 	if startFishing:
@@ -47,7 +65,6 @@ func _wait_for_fish():
 	animated_sprite_2d.visible = false
 	waiting.visible = true
 	if waiting_timer.time_left == 0:
-		print("TIMER START")
 		waiting_timer.wait_time = rng.randf_range(1, maxWaitingTime)
 		waiting_timer.start()
 
@@ -57,17 +74,13 @@ func _fish_bitten_animation():
 	waiting.offset = Vector2(forceX, forceY)
 
 func _on_animated_sprite_2d_animation_finished():
-	print("ANIMATION FINISHED: ", animated_sprite_2d.animation)
 	if animated_sprite_2d.animation == "Fishing_start":
-		print("WAIT FOR FISH")
 		waitForFish = true
 	elif animated_sprite_2d.animation == "Fishing_end":
-		print("START MINIGAME")
 		startFishing = false
 		_start_mini_game()
 
 func _on_waiting_timer_timeout() -> void:
-	print("TIMER TIMEOUT")
 	waiting_timer.stop()
 	animation_player.stop()
 	fishBitten = false
@@ -80,12 +93,26 @@ func _start_mini_game():
 	get_tree().paused = true
 	PhysicsServer2D.set_active(true)
 	var fishingGame = load("res://Minigame_Mancing_2.tscn").instantiate()
-	fishingGame.process_mode = Node.PROCESS_MODE_ALWAYS  # ← tambah ini
+	fishingGame.process_mode = Node.PROCESS_MODE_ALWAYS
 	fishingGame.connect("tree_exited", _on_minigame_finished)
 	get_tree().current_scene.add_child(fishingGame)
 
 func _on_minigame_finished():
 	_stop_fishing()
+
+	fish_count += 1
+	
+	if quest_ui != null:
+		quest_ui.show_quest("Tangkap ikan! (" + str(fish_count) + "/" + str(fish_target) + ")")
+
+	if fish_count >= fish_target:
+		await get_tree().create_timer(1.0).timeout
+		
+		if quest_ui != null:
+			quest_ui.hide_quest()
+			
+		Global.from_minigame = true
+		get_tree().change_scene_to_file("res://Scene5.tscn")
 
 # ─── MOVEMENT ──────────────────────────────────────
 func _move_state():
@@ -93,14 +120,12 @@ func _move_state():
 		if in_fishing_zone and last_direction == "up":
 			_start_fishing()
 		return
-
 	var direction = Input.get_vector("Walk_Left", "Walk_Right", "Walk_Up", "Walk_Down")
 	if direction != Vector2.ZERO:
 		velocity = direction * SPEED
 		_update_direction(direction)
 	else:
 		velocity = velocity.lerp(Vector2.ZERO, 0.2)
-
 	if not startFishing:
 		_play_animation(direction)
 

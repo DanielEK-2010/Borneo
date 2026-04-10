@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqn388cqw764u"]
 
 [ext_resource type="Script" uid="uid://dyinvpg2ugivi" path="res://Fishing_player.gd" id="1_6lwfm"]
+[ext_resource type="Script" uid="uid://b0xx22cahbqk2" path="res://Pancing_Scene.gd" id="1_oxnkw"]
 [ext_resource type="Texture2D" uid="uid://ex4td477ggyh" path="res://spr_caught_strip10.png" id="2_xfnvu"]
 [ext_resource type="Texture2D" uid="uid://ce85f6r4nt7h0" path="res://spr_casting_strip15.png" id="3_nunl3"]
 [ext_resource type="Texture2D" uid="uid://cvaefe7jy0ojh" path="res://spr_waiting_strip9.png" id="4_pxitf"]
@@ -10,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cc3ojmjp8t3ui" path="res://Map 5.png" id="8_xfnvu"]
 [ext_resource type="Script" uid="uid://bteoq4rap2wfp" path="res://Fishing_Zone.gd" id="9_nunl3"]
 [ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="10_pxitf"]
+[ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_ak7m2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jr026"]
 atlas = ExtResource("2_xfnvu")
@@ -555,6 +557,7 @@ radius = 9.055386
 size = Vector2(81, 21)
 
 [node name="PancingScene" type="Node2D" unique_id=577869365]
+script = ExtResource("1_oxnkw")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1122576666]
 top_level = true
@@ -630,6 +633,8 @@ top_level = true
 y_sort_enabled = true
 texture_filter = 1
 texture = ExtResource("10_pxitf")
+
+[node name="QuestUI" parent="." unique_id=1151423946 instance=ExtResource("12_ak7m2")]
 
 [connection signal="animation_finished" from="Ampong/AnimatedSprite2D" to="Ampong" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="Ampong/AnimationPlayer" to="Ampong" method="_on_animation_player_animation_finished"]
