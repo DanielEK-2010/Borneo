@@ -13,7 +13,7 @@ var current_line = 0
 var is_active = false  # ← tambah flag ini
 
 var portrait_db = {
-	"Amin":   preload("res://Aminn Picture 2.png"), preload("")
+	"Amin":   preload("res://Aminn Picture 2.png"),
 	"Ampong": preload("res://Ampong Picture 2.png"),
 	"An":     preload("res://Aminn Picture 2.png"),
 	"??":     preload("res://Aminn Picture 2.png")

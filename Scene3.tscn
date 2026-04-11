@@ -426,6 +426,7 @@ hitam_path = NodePath("../CanvasLayer/Hitam")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1901012365]
 top_level = true
+z_index = 1
 safe_margin = 0.2
 script = ExtResource("2_8hiql")
 
@@ -522,6 +523,7 @@ polygon = PackedVector2Array(14, 137, 14, 140, 26, 141, 40, 141, 54, 140, 83, 14
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=2042663754]
 top_level = true
+z_index = 2
 y_sort_enabled = true
 texture_filter = 1
 position = Vector2(95, 76)

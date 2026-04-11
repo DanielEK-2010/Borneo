@@ -629,6 +629,7 @@ ampong_path = NodePath("../Ampong")
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=501003376]
 visible = false
 top_level = true
+z_index = 5
 texture_filter = 1
 texture = ExtResource("9_b6avl")
 
@@ -670,6 +671,7 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=2048254040]
+z_index = 2
 y_sort_enabled = true
 position = Vector2(-151, -5)
 safe_margin = 0.2
@@ -686,13 +688,14 @@ position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_r8fpy")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=638687169]
+z_index = 1
 y_sort_enabled = true
 position = Vector2(42, -3)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("11_a2fmr")
 player_path = NodePath("../Ampong")
-stop_distance = 10
+stop_distance = 40
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1945547384]
 texture_filter = 1
@@ -707,11 +710,10 @@ shape = SubResource("CircleShape2D_05h2u")
 y_sort_enabled = true
 position = Vector2(42, 17)
 collision_layer = 2
-safe_margin = 1.0
+safe_margin = 2.0
 script = ExtResource("13_cwuwn")
 player_path = NodePath("../Ampong")
 speed = 60
-stop_distance = 20
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=1956108264]
 texture_filter = 1

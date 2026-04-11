@@ -26,7 +26,6 @@ func _ready():
 	hitam.modulate.a = 1.0
 
 	await get_tree().process_frame
-	cam.reparent(ampong)
 	cam.position = Vector2.ZERO
 
 	await get_tree().create_timer(0.3).timeout
