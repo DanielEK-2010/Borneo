@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="2_8s2s7"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_8s2s7"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_errda"]
-[ext_resource type="Script" uid="uid://dqeht2r2oghfi" path="res://Aminn_2.gd" id="5_lko7t"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="5_errda"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_4qwja"]
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_s4jcj"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="8_errda"]
@@ -238,7 +238,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ojdbi"]
-radius = 7.071068
+radius = 10.049875
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
 atlas = ExtResource("6_4qwja")
@@ -409,7 +409,6 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_03v0p"]
-radius = 7.07
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cwba2"]
 radius = 57.0
@@ -582,61 +581,54 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_errda"]
+
 [node name="Scene2" type="Node2D" unique_id=264426718]
 script = ExtResource("1_dgowk")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=719237354]
 top_level = true
 y_sort_enabled = true
-position = Vector2(219, -45)
+position = Vector2(194, -71)
 safe_margin = 0.2
 script = ExtResource("2_8s2s7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=829696032]
 texture_filter = 1
-position = Vector2(-21, -28)
 sprite_frames = SubResource("SpriteFrames_7fis5")
 animation = &"Walk_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=1267706072]
-position = Vector2(-21, -9)
 shape = SubResource("CircleShape2D_ojdbi")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1304018568]
 top_level = true
 y_sort_enabled = true
-position = Vector2(311, -83)
+position = Vector2(216, -71)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("5_lko7t")
+script = ExtResource("5_errda")
 player_path = NodePath("../Ampong")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=930827142]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_ggrbq")
 animation = &"Walk_Up"
 frame_progress = 0.93315214
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1325357219]
-position = Vector2(-81, 29)
 shape = SubResource("CircleShape2D_03v0p")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=567144982]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-145, -83)
+position = Vector2(-207, -70)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("7_s4jcj")
 run_direction = Vector2(-1, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=130579007]
-position = Vector2(-81, 29)
-shape = SubResource("CircleShape2D_03v0p")
-
 [node name="InteractArea" type="Area2D" parent="An" unique_id=1686129668]
-position = Vector2(-81, 16)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An/InteractArea" unique_id=620083105]
@@ -644,13 +636,21 @@ shape = SubResource("CircleShape2D_cwba2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=140469490]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_4qwja")
 animation = &"Idle_Down"
 
+[node name="StaticBody2D" type="StaticBody2D" parent="An" unique_id=1281642725]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="An/StaticBody2D" unique_id=130579007]
+shape = SubResource("CircleShape2D_03v0p")
+debug_color = Color(0.9603953, 0, 0.5189879, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1744622108]
+shape = SubResource("CircleShape2D_errda")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1476011278]
 position = Vector2(-6, -8)
-zoom = Vector2(3, 3)
+zoom = Vector2(5, 5)
 limit_left = -256
 limit_top = -256
 limit_right = 256
@@ -681,11 +681,11 @@ texture = ExtResource("12_lko7t")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1655205665]
 position = Vector2(-3, 15)
-polygon = PackedVector2Array(-267, -59, -261, 280, 336, 289, 267, -60)
+polygon = PackedVector2Array(-259, -75, -261, 280, 336, 289, 266, -75)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2039240467]
 position = Vector2(0, 6)
-polygon = PackedVector2Array(-256, -45, -257, -80, 255, -80, 256, -52, 370, -61, 319, -196, 323, -283, -17, -276, -261, -283, -286, -257, -272, -46)
+polygon = PackedVector2Array(-256, -45, -256, -88, 256, -88, 256, -52, 370, -61, 319, -196, 323, -283, -17, -276, -261, -283, -286, -257, -272, -46)
 
 [node name="FadeLayer" type="CanvasLayer" parent="." unique_id=2022020098]
 layer = 10

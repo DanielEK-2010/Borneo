@@ -1,17 +1,23 @@
 extends CharacterBody2D
-
 @export var player_path : NodePath
 @export var speed = 70
-@export var stop_distance = 60
-
+@export var stop_distance = 8
+@export var offset_distance: float = 24.0
 @onready var player = get_node(player_path)
 @onready var sprite = $AnimatedSprite2D
-
 var follow_mode = false
 var last_direction = "up"
 
 func start_follow():
 	follow_mode = true
+
+func get_follow_offset() -> Vector2:
+	match player.last_direction:
+		"up":    return Vector2(0, offset_distance)   # trail below
+		"down":  return Vector2(0, -offset_distance)  # trail above
+		"right": return Vector2(-offset_distance, 0)  # trail to the left
+		"left":  return Vector2(offset_distance, 0)   # trail to the right
+	return Vector2(0, offset_distance)
 
 func _physics_process(_delta):
 	if player == null:
@@ -21,14 +27,16 @@ func _physics_process(_delta):
 		move_and_slide()
 		return
 
-	var dist = global_position.distance_to(player.global_position)
+	var target_pos = player.global_position + get_follow_offset()
+	var dist = global_position.distance_to(target_pos)
+
 	if dist < stop_distance:
 		velocity = velocity.lerp(Vector2.ZERO, 0.1)
 		move_and_slide()
 		play_idle()
 		return
 
-	var direction = (player.global_position - global_position).normalized()
+	var direction = (target_pos - global_position).normalized()
 	velocity = velocity.lerp(direction * speed, 0.1)
 	move_and_slide()
 	update_direction(direction)

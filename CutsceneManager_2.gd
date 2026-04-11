@@ -48,12 +48,12 @@ func start_opening():
 func _start_intro():
 	phase = Phase.INTRO_DIALOGUE
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Amin, lihat sungainya! Indah banget pagi ini!"},
-		{"name": "Amin",   "text": "Iya, Kapuas emang selalu tenang..."},
-		{"name": "Ampong", "text": "Besok mancing yuk! Lagi air pasang, pasti banyak ikan!"},
-		{"name": "Amin",   "text": "Memangnya kamu sudah izin sama ibu kamu?"},
-		{"name": "Ampong", "text": "Ya… Belum sih… Nanti aku izin deh!"},
-		{"name": "Amin",   "text": "Lihat, siapa itu? Berdirinya tepi sekali!"},
+		{"name": "Ampong", "emotion": 1, "text": "Amin, lihat sungainya! Indah banget pagi ini!"},
+		{"name": "Amin", "emotion": 1,  "text": "Iya, Kapuas emang selalu tenang..."},
+		{"name": "Ampong", "emotion": 1, "text": "Besok mancing yuk! Lagi air pasang, pasti banyak ikan!"},
+		{"name": "Amin", "emotion": 0, "text": "Memangnya kamu sudah izin sama ibu kamu?"},
+		{"name": "Ampong", "emotion": 0, "text": "Ya… Belum sih… Nanti aku izin deh!"},
+		{"name": "Amin", "emotion": 3,   "text": "Lihat, siapa itu? Berdirinya tepi sekali!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_intro_finished, CONNECT_ONE_SHOT)
 
@@ -73,7 +73,7 @@ func _pan_to_an():
 
 	# Setelah kamera balik, Ampong baru bilang
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Ya! Kita harus memberitahunya, Min…"},
+		{"name": "Ampong", "emotion": 3, "text": "Ya! Kita harus memberitahunya, Min… HEII!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_ampong_response_finished, CONNECT_ONE_SHOT)
 
@@ -99,10 +99,10 @@ func on_an_interacted():
 	ampong.can_move = false
 	quest_ui.hide_quest()
 	dialogue_ui.start_dialogue([
-		{"name": "??",     "text": "Jangan… Jangan dekat-dekat aku…"},
-		{"name": "Ampong", "text": "Aku cuma mau temenan!"},
-		{"name": "??",     "text": "Jangan… Nanti kamu juga bakal jauhin aku… Aku ini orang aneh…"},
-		{"name": "Ampong", "text": "Ga! Ga bakal. Kok kamu nangis? Jangan nangis, ayo main!"},
+		{"name": "??", "emotion": 3, "text": "Jangan… Jangan dekat-dekat aku…"},
+		{"name": "Ampong", "emotion": 3, "text": "Aku cuma mau temenan!"},
+		{"name": "??", "emotion": 3, "text": "Jangan… Nanti kamu juga bakal jauhin aku… Aku ini orang aneh…"},
+		{"name": "Ampong", "emotion": 3, "text": "Ga! Ga bakal. Kok kamu nangis? Jangan nangis, ayo main!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_an_runs, CONNECT_ONE_SHOT)
 
@@ -135,9 +135,9 @@ func _an_runs():
 
 	await get_tree().create_timer(0.5).timeout
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Yah, dia lari Min…"},
-		{"name": "Amin",   "text": "Kamu juga kenapa teriak sih?"},
-		{"name": "Ampong", "text": "Mungkin dia pulang, kita lanjut aja yuk."},
+		{"name": "Ampong", "emotion": 3, "text": "Yah, dia lari Min…"},
+		{"name": "Amin", "emotion": 3, "text": "Kamu juga kenapa teriak sih?"},
+		{"name": "Ampong", "emotion": 0, "text": "Mungkin dia pulang, kita lanjut aja yuk."},
 	])
 	dialogue_ui.dialogue_finished.connect(_go_to_next_scene, CONNECT_ONE_SHOT)
 
