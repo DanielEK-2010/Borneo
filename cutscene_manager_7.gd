@@ -10,17 +10,17 @@ extends Node
 @export var hitam_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 140)
-@export var ampong_target : Vector2 = Vector2(0, 27)
+@export var ampong_target : Vector2 = Vector2(0, 23)
 @export var ampong_target2 : Vector2 = Vector2(132, 23)
 @export var amin_spawn : Vector2 = Vector2(0, 120)
-@export var amin_target : Vector2 = Vector2(-16, 42)
-@export var amin_target2 : Vector2 = Vector2(113, 24)
+@export var amin_target : Vector2 = Vector2(-15, 44)
+@export var amin_target2 : Vector2 = Vector2(95, 23)
 @export var an_spawn : Vector2 = Vector2(0, 120)
-@export var an_target : Vector2 = Vector2(17, 42)
-@export var an_target2 : Vector2 = Vector2(95, 25)
+@export var an_target : Vector2 = Vector2(15, 44)
+@export var an_target2 : Vector2 = Vector2(117, 23)
 @export var nenek_ampong_start : Vector2 = Vector2(0, -26)
 @export var nenek_ampong_target : Vector2 = Vector2(17, 6)
-@export var nenek_ampong_target2 : Vector2 = Vector2(159, 26)
+@export var nenek_ampong_target2 : Vector2 = Vector2(159, 23)
 
 enum Phase { CUTSCENE, PLAYER_CONTROL }
 var phase: Phase = Phase.CUTSCENE
@@ -99,7 +99,7 @@ func start_opening():
 func start_dialog_rumah_panjang1():
 	dialogue_ui.start_dialogue([
 		{"name": "Nenek Ampong", "text": "Ampong, cucuku! Siapa teman manismu ini?"},
-		{"name": "Ampong", "text": "Nenek! Ini teman baru kami! Namanya An"},
+		{"name": "Ampong", "emotion": 1, "text": "Nenek! Ini teman baru kami! Namanya An"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_rumah_panjang1_finished, CONNECT_ONE_SHOT)
 
@@ -131,12 +131,12 @@ func start_dialog_rumah_panjang2():
 		{"name": "Nenek Ampong", "text": "An... nama yang indah untuk anak yang cantik"},
 		{"name": "Nenek Ampong", "text": "Jangan takut, cucuku. Mata Nenek sudah tua, tapi Nenek masih bisa melihat... kamu punya hati yang baik"},
 		{"name": "Nenek Ampong", "text": "Selamat datang pulang, cucuku. Rumah ini... juga rumahmu"},
-		{"name": "An", "text": "Te... terima kasih... Nenek..."},
-		{"name": "An", "text": "Ramai... sekali..."},
-		{"name": "Ampong", "text": "Iya! Enak kan? Nggak pernah sepi! Selalu ada yang bisa diajak main!"},
-		{"name": "An", "text": "Di rumahku... selalu... sunyi..."},
-		{"name": "Amin", "text": "Sekarang kamu punya tempat yang ramai, An. Kapan pun kamu merasa kesepian... datang ke sini."},
-		{"name": "Ampong", "text": "Ayo ikut nenek! Nenek akan menunjukkan budaya kami"}
+		{"name": "An", "emotion": 1, "text": "Te... terima kasih... Nenek..."},
+		{"name": "An", "emotion": 0, "text": "Ramai... sekali..."},
+		{"name": "Ampong", "emotion": 1, "text": "Iya! Enak kan? Nggak pernah sepi! Selalu ada yang bisa diajak main!"},
+		{"name": "An", "emotion": 0, "text": "Di rumahku... selalu... sunyi..."},
+		{"name": "Amin", "emotion": 1, "text": "Sekarang kamu punya tempat yang ramai, An. Kapan pun kamu merasa kesepian... datang ke sini."},
+		{"name": "Ampong", "emotion": 1, "text": "Ayo ikut nenek! Nenek akan menunjukkan budaya kami"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_rumah_panjang2_finished, CONNECT_ONE_SHOT)
 
@@ -166,15 +166,6 @@ func _jalan_jalan():
 
 	ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 
-	amin.get_node("AnimatedSprite2D").play("Walk_Right")
-
-	var tween2 = create_tween()
-	tween2.tween_property(amin, "position", amin_target2, 3.0)\
-		.set_trans(Tween.TRANS_SINE)
-	await tween2.finished
-
-	amin.get_node("AnimatedSprite2D").play("Idle_Down")
-
 	an.get_node("AnimatedSprite2D").play("Walk_Right")
 
 	var tween3 = create_tween()
@@ -183,6 +174,15 @@ func _jalan_jalan():
 	await tween3.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	amin.get_node("AnimatedSprite2D").play("Walk_Right")
+
+	var tween2 = create_tween()
+	tween2.tween_property(amin, "position", amin_target2, 3.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween2.finished
+
+	amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
 	await get_tree().create_timer(0.5).timeout
 	start_dialog_makanan()
@@ -193,17 +193,17 @@ func _jalan_jalan():
 func start_dialog_makanan():
 	dialogue_ui.start_dialogue([
 		{"name": "Nenek Ampong", "text": "Ini makanan khas kami. Hari ini Nenek masak Manok Pansoh dan Tumpi"},
-		{"name": "Amin", "text": "Manok Pansoh itu apa nek?"},
+		{"name": "Amin", "emotion": 0, "text": "Manok Pansoh itu apa nek?"},
 		{"name": "Nenek Ampong", "text": "Manok pansoh itu Ayam yang dimasukkan kedalam bambu, kemudian dibakar… Sangat enak loh…"},
-		{"name": "An", "text": "Enak... hangat... rasanya... seperti... pelukan..."},
+		{"name": "An", "emotion": 1, "text": "Enak... hangat... rasanya... seperti... pelukan..."},
 		{"name": "Nenek Ampong", "text": "Karena dibuat dengan cinta, cucu"},
-		{"name": "Ampong", "text": "Nek! Tumpinya sepertinya kurang, sudah habis!"},
+		{"name": "Ampong", "emotion": 0, "text": "Nek! Tumpinya sepertinya kurang, sudah habis!"},
 		{"name": "Nenek Ampong", "text": "Kamu yang makan ya Ampong?"},
-		{"name": "Ampong", "text": "Kami bantu buat boleh nggak nek?"},
+		{"name": "Ampong", "emotion": 1, "text": "Kami bantu buat boleh nggak nek?"},
 		{"name": "Nenek Ampong", "text": "Boleh… Bahan-bahannya harusnya masih ada di dapur… Yakin bisa buat sendiri?"},
-		{"name": "Ampong", "text": "Bisa dong nek! Ampong udah besar"},
+		{"name": "Ampong", "emotion": 1, "text": "Bisa dong nek! Ampong udah besar"},
 		{"name": "Nenek Ampong", "text": "Amin… Perhatikan Ampong ya…"},
-		{"name": "Amin", "text": "Iya Nek, ayo An, kita pergi bersama"}
+		{"name": "Amin", "emotion": 0, "text": "Iya Nek, ayo An, kita pergi bersama"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makanan_finished, CONNECT_ONE_SHOT)
 

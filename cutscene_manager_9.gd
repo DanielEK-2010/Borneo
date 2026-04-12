@@ -43,15 +43,15 @@ func _ready():
 # OPENING 
 # ===============================
 func start_opening():
+	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
+	amin.get_node("AnimatedSprite2D").play("Idle_Up")
+	an.get_node("AnimatedSprite2D").play("Idle_Up")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	hitam.visible = false
-
-	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
-	amin.get_node("AnimatedSprite2D").play("Idle_Up")
-	an.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_opening()
@@ -61,8 +61,8 @@ func start_opening():
 # ===============================
 func start_dialog_opening():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Wah.. Ini adalah Rumah Panggung?"},
-		{"name": "Amin", "text": "Iya, ayo masuk!"},
+		{"name": "An", "emotion": 0, "text": "Wah.. Ini adalah Rumah Panggung?"},
+		{"name": "Amin", "emotion": 1, "text": "Iya, ayo masuk!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_opening_finished, CONNECT_ONE_SHOT)
 

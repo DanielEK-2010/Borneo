@@ -101,8 +101,8 @@ func start_opening():
 # ===============================
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Wah... ramai sekali! Meriah!"},
-		{"name": "An", "text": "Imlek adalah hari dimana keluarga berkumpul. Kami merayakan tahun baru, berharap keberuntungan, dan bersyukur."},
+		{"name": "Ampong", "emotion": 2, "text": "Wah... ramai sekali! Meriah!"},
+		{"name": "An", "emotion": 1, "text": "Imlek adalah hari dimana keluarga berkumpul. Kami merayakan tahun baru, berharap keberuntungan, dan bersyukur."},
 		{"name": "Ibu An", "text": "An, kamu sudah tiba."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_openingg_finished, CONNECT_ONE_SHOT)
@@ -146,7 +146,7 @@ func start_dialog_startup():
 		{"name": "Ibu An", "text": "Kalian tidak tahu... betapa sakitnya... melihat An menangis setiap kami pindah..."},
 		{"name": "Ibu An", "text": "Dia selalu... sendirian..."},
 		{"name": "Ibu An", "text": "Tapi sekarang... dia punya kalian..."},
-		{"name": "An", "text": "Ibu... aku bahagia... akhirnya..."},
+		{"name": "An", "emotion": 1, "text": "Ibu... aku bahagia... akhirnya..."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_startup_finished, CONNECT_ONE_SHOT)
 
@@ -180,13 +180,13 @@ func _pan_camera():
 # ===============================
 func start_dialog_wowbarongsai():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Itu barongsai! Tarian singa untuk mengusir roh jahat dan membawa keberuntungan!"},
-		{"name": "Amin", "text": "Gerakannya... seperti hidup!"},
-		{"name": "An", "text": "Iya! Butuh latihan bertahun-tahun!"},
+		{"name": "An", "emotion": 1, "text": "Itu barongsai! Tarian singa untuk mengusir roh jahat dan membawa keberuntungan!"},
+		{"name": "Amin", "emotion": 0, "text": "Gerakannya... seperti hidup!"},
+		{"name": "An", "emotion": 1, "text": "Iya! Butuh latihan bertahun-tahun!"},
 		{"name": "Ibu An", "text": "Baiklah, kalian jalan-jalan saja dulu, nanti kalau sudah selesai masuk kedalam rumah saja ya"},
-		{"name": "An", "text": "Baik Bu"},
-		{"name": "An", "text": "Ayo kita lanjut melihat yang lain! Kalau sudah, kita ke rumahku yang beratap merah."},
-		{"name": "Ampong", "text": "Baiklah!"},
+		{"name": "An", "emotion": 1, "text": "Baik Bu"},
+		{"name": "An", "emotion": 1, "text": "Ayo kita lanjut melihat yang lain! Kalau sudah, kita ke rumahku yang beratap merah."},
+		{"name": "Ampong", "emotion": 1, "text": "Baiklah!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_wowbarongsai_finished, CONNECT_ONE_SHOT)
 

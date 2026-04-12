@@ -9,7 +9,7 @@ extends Node
 @export var hitam_path : NodePath
 @export var exit_kitchen_path : NodePath
 
-@export var ampong_spawn : Vector2 = Vector2(-151, -6)
+@export var ampong_spawn : Vector2 = Vector2(-250, -6)
 @export var ampong_target : Vector2 = Vector2(41, -23)
 @export var amin_spawn : Vector2 = Vector2(-159, -6)
 @export var amin_target : Vector2 = Vector2(41, -3)
@@ -95,7 +95,7 @@ func start_opening():
 # ===============================
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Baiklah, mari mulai memasak!!"},
+		{"name": "Ampong", "emotion": 1, "text": "Baiklah, mari mulai memasak!!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_openingg_finished, CONNECT_ONE_SHOT)
 
@@ -132,9 +132,9 @@ func _transition_minigame2():
 # ===============================
 func start_dialog_selesai():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Yang ini dulu, kemudian ini…"},
-		{"name": "Amin", "text": "Jangan terlalu lama, nanti gosong!"},
-		{"name": "Ampong", "text": "Iya ini udah di keluarin..! Yes! Udah jadi, ayo bawa ke nenek!"},
+		{"name": "Ampong", "emotion": 0, "text": "Yang ini dulu, kemudian ini…"},
+		{"name": "Amin", "emotion": 2, "text": "Jangan terlalu lama, nanti gosong!"},
+		{"name": "Ampong", "emotion": 1, "text": "Iya ini udah di keluarin..! Yes! Udah jadi, ayo bawa ke nenek!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_selesai_finished, CONNECT_ONE_SHOT)
 

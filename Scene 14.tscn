@@ -26,7 +26,7 @@ size = Vector2(22, 47)
 radius = 8.062258
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5orut"]
-radius = 7.071068
+radius = 11.18034
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yodjd"]
 atlas = ExtResource("6_ixrwp")
@@ -252,7 +252,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vgpkj"]
-radius = 7.07
+radius = 10.198039
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6ykd"]
 atlas = ExtResource("9_rvodc")
@@ -645,38 +645,35 @@ hitam_path = NodePath("../CanvasLayer/Hitam")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243]
 top_level = true
+z_index = 3
 y_sort_enabled = true
 position = Vector2(-63, 95)
 safe_margin = 0.2
 script = ExtResource("5_rvodc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=193931579]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_5orut")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1784419931]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_yic1q")
 animation = &"Walk_Up"
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1914882077]
 top_level = true
+z_index = 2
 y_sort_enabled = true
 position = Vector2(-91, 67)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("8_061p8")
 player_path = NodePath("../Ampong")
-stop_distance = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=27404129]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_vgpkj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1522980446]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_5f5ko")
 animation = &"Idle_Down"
 
@@ -687,17 +684,13 @@ position = Vector2(-100, 95)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("10_yic1q")
-player_path = NodePath("../Ampong")
-speed = 60
-stop_distance = 20
+player_path = NodePath("../Aminn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=910874195]
-position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_vgpkj")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=580224663]
 texture_filter = 1
-position = Vector2(0, 3)
 sprite_frames = SubResource("SpriteFrames_prd3k")
 animation = &"Walk_Up"
 
