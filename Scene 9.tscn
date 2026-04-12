@@ -29,6 +29,18 @@ size = Vector2(2, 70)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1vtww"]
 size = Vector2(2, 69.25)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1wge"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qtn7h"]
+size = Vector2(5, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_egsxo"]
+size = Vector2(5, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4fhyn"]
+size = Vector2(5, 4)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_ah1fj")
 region = Rect2(0, 1, 20, 22)
@@ -253,7 +265,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ipdmh"]
-radius = 7.071068
+radius = 10.198039
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
 atlas = ExtResource("6_hn12w")
@@ -424,7 +436,8 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j1wge"]
-radius = 7.07
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_smbya"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("8_ah1fj")
@@ -627,6 +640,22 @@ shape = SubResource("RectangleShape2D_h753f")
 position = Vector2(-23, 31.625)
 shape = SubResource("RectangleShape2D_1vtww")
 
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1559240186]
+position = Vector2(-99, 15)
+shape = SubResource("RectangleShape2D_j1wge")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=504527013]
+position = Vector2(-63.5, 15)
+shape = SubResource("RectangleShape2D_qtn7h")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1299334143]
+position = Vector2(72.5, 15)
+shape = SubResource("RectangleShape2D_egsxo")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1035486382]
+position = Vector2(107.5, 15)
+shape = SubResource("RectangleShape2D_4fhyn")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2133424647]
 zoom = Vector2(5, 5)
 limit_left = -128
@@ -639,6 +668,7 @@ ampong_path = NodePath("../Ampong")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=639996029]
 top_level = true
+z_index = 3
 y_sort_enabled = true
 position = Vector2(3, 115)
 safe_margin = 0.2
@@ -646,16 +676,15 @@ script = ExtResource("3_ov1sl")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1191416688]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_60vt3")
 animation = &"Walk_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=91987581]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_ipdmh")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1924730865]
 top_level = true
+z_index = 2
 y_sort_enabled = true
 position = Vector2(21, 115)
 collision_layer = 2
@@ -665,12 +694,10 @@ player_path = NodePath("../Ampong")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=54255047]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_qppvb")
 animation = &"Walk_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1370129216]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_j1wge")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=451094992]
@@ -680,20 +707,19 @@ position = Vector2(-15, 114)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("8_ipdmh")
-player_path = NodePath("../Ampong")
+player_path = NodePath("../Aminn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1707320682]
-position = Vector2(0, 5)
-shape = SubResource("CircleShape2D_j1wge")
+shape = SubResource("CircleShape2D_smbya")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=8866904]
 texture_filter = 1
-position = Vector2(0, 3)
 sprite_frames = SubResource("SpriteFrames_0jj2v")
 animation = &"Idle_Down"
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1159035887]
 top_level = true
+z_index = 4
 y_sort_enabled = true
 texture_filter = 1
 texture = ExtResource("9_0jj2v")

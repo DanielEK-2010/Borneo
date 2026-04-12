@@ -82,10 +82,10 @@ func _walk_to_persimpangan():
 func start_dialog_perpisahan():
 	phase = Phase.CUTSCENE
 	dialogue_ui.start_dialogue([
-		{"name": "Amin",   "text": "Hati-hati ya Pong, nanti tentang mancingnya infoin aja ya."},
-		{"name": "Ampong", "text": "Siap boss!"},
-		{"name": "Amin",   "text": "Oke, sampai besok!"},
-		{"name": "Ampong", "text": "Dadah Min!"},
+		{"name": "Amin", "emotion": 1, "text": "Hati-hati ya Pong, nanti tentang mancingnya infoin aja ya."},
+		{"name": "Ampong", "emotion": 1, "text": "Siap boss!"},
+		{"name": "Amin", "emotion": 1, "text": "Oke, sampai besok!"},
+		{"name": "Ampong", "emotion": 1, "text": "Dadah Min!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_perpisahan_finished, CONNECT_ONE_SHOT)
 

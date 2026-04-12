@@ -237,7 +237,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ivemq"]
-radius = 7.071068
+radius = 10.198039
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
 atlas = ExtResource("6_of5v7")

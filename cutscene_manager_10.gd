@@ -107,7 +107,7 @@ func start_opening():
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
 		{"name": "Ibu Amin", "text": "Assalamualaikum! Masuk, masuk!"},
-		{"name": "Amin", "text": "Wa'alaikumsalam"},
+		{"name": "Amin", "emotion": 0, "text": "Wa'alaikumsalam"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_openingg_finished, CONNECT_ONE_SHOT)
 
@@ -137,14 +137,14 @@ func _ibu_amin_datang():
 func start_dialog_startup():
 	dialogue_ui.start_dialogue([
 		{"name": "Ibu Amin", "text": "Wah, ini pasti An yang Amin ceritakan tiap hari!"},
-		{"name": "An", "text": "Ma... maaf... mengganggu..."},
+		{"name": "An", "emotion": 0, "text": "Ma... maaf... mengganggu..."},
 		{"name": "Ibu Amin", "text": "Tidak mengganggu sama sekali, sayang. Ibu sudah tidak sabar ingin bertemu denganmu."},
-		{"name": "An", "text": "Amin... cerita tentang... aku?"},
-		{"name": "Amin", "text": "Iya... Aku bilang ke Ibu... aku punya teman baru yang... sangat spesial."},
+		{"name": "An", "emotion": 2, "text": "Amin... cerita tentang... aku?"},
+		{"name": "Amin", "emotion": 0, "text": "Iya... Aku bilang ke Ibu... aku punya teman baru yang... sangat spesial."},
 		{"name": "Ibu Amin", "text": "Amin bilang kamu anak yang baik hati dan pemberani."},
-		{"name": "An", "text": "Pem... pemberani? Tapi... aku... penakut..."},
-		{"name": "Amin", "text": "An, kamu sudah berani datang kemarin walaupun takut. Itu... adalah keberanian sejati."},
-		{"name": "An", "text": "..."}
+		{"name": "An", "emotion": 0, "text": "Pem... pemberani? Tapi... aku... penakut..."},
+		{"name": "Amin", "emotion": 0, "text": "An, kamu sudah berani datang kemarin walaupun takut. Itu... adalah keberanian sejati."},
+		{"name": "An", "emotion": 3, "text": "..."}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_startup_finished, CONNECT_ONE_SHOT)
 
@@ -158,13 +158,13 @@ func _on_startup_finished():
 func start_dialog_nangis_kah():
 	dialogue_ui.start_dialogue([
 		{"name": "Ibu Amin", "text": "Anak manis... jangan menangis. Ibu tau... kamu sudah berjuang keras selama ini, kan?"},
-		{"name": "An", "text": "..."},
+		{"name": "An", "emotion": 3, "text": "..."},
 		{"name": "Ibu Amin", "text": "Sekarang kamu tidak perlu berjuang sendirian lagi. Kamu punya kami. Kamu punya... rumah di sini."},
 		{"name": "Ibu Amin", "text": "..."},
 		{"name": "Ibu Amin", "text": "Ibu juga ada hadiah untuk kamu."},
-		{"name": "An", "text": "Ha... hadiah? Untuk... aku?"},
+		{"name": "An", "emotion": 3, "text": "Ha... hadiah? Untuk... aku?"},
 		{"name": "Ibu Amin", "text": "Ini baju kurung. Ibu buat sendiri untuk kamu. Ibu harap... kamu mau pakai."},
-		{"name": "An", "text": "Ke... kenapa... Ibu baik sekali... pada aku? Padahal... kita baru kenal..."},
+		{"name": "An", "emotion": 3, "text": "Ke... kenapa... Ibu baik sekali... pada aku? Padahal... kita baru kenal..."},
 		{"name": "Ibu Amin", "text": "Karena kamu spesial, An. Dan... teman Amin adalah keluarga kami. Coba kamu pakai dulu. Sini Ibu bawa ke ruang ganti"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_nangis_kah_finished, CONNECT_ONE_SHOT)
@@ -238,13 +238,13 @@ func minigame_transition2():
 # ===============================
 func start_dialog_wow():
 	dialogue_ui.start_dialogue([
-		{"name": "Amin", "text": "Cantik ya..."},
-		{"name": "Ampong", "text": "Iya. An... cocok dengan semua budaya."},
+		{"name": "Amin", "emotion": 1, "text": "Cantik ya..."},
+		{"name": "Ampong", "emotion": 1, "text": "Iya. An... cocok dengan semua budaya."},
 		{"name": "Ibu Amin", "text": "Lihat... kamu cantik sekali, sayang."},
-		{"name": "An", "text": "Aku... cantik...?"},
+		{"name": "An", "emotion": 1, "text": "Aku... cantik...?"},
 		{"name": "Ibu Amin", "text": "Selalu cantik, sayang. Dari dulu."},
 		{"name": "Ibu Amin", "text": "Kalian pergi ke beranda dulu ya, nanti kita makan bersama disana"},
-		{"name": "Amin", "text": "Baik Bu, yuk ke beranda!"},
+		{"name": "Amin", "emotion": 1, "text": "Baik Bu, yuk ke beranda!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_wow_finished, CONNECT_ONE_SHOT)
 

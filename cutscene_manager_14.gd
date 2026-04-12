@@ -93,7 +93,7 @@ func start_opening():
 # ===============================
 func start_dialog_makanan():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Selamat datang dirumah ku, ayo ikut aku!"},
+		{"name": "An", "emotion": 1, "text": "Selamat datang dirumah ku, ayo ikut aku!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makanan_finished, CONNECT_ONE_SHOT)
 
@@ -140,12 +140,12 @@ func _comeherefood():
 # ===============================
 func start_dialog_makan_makan():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Ini kue keranjang, melambangkan peningkatan kehidupan."},
-		{"name": "An", "text": "Ini kue bulan untuk kebersamaan."},
-		{"name": "An", "text": "Ini lek tau suan yang terbuat dari kacang hijau yang telah dikupas."},
-		{"name": "An", "text": "Dan ini... dumplings! Bentuknya seperti emas kuno, jadi melambangkan kemakmuran!"},
-		{"name": "Ampong", "text": "Enak! Lembut!"},
-		{"name": "An", "text": "Makanlah yang banyak! Akan kuceritakan yang lain"},
+		{"name": "An", "emotion": 1, "text": "Ini kue keranjang, melambangkan peningkatan kehidupan."},
+		{"name": "An", "emotion": 1, "text": "Ini kue bulan untuk kebersamaan."},
+		{"name": "An", "emotion": 1, "text": "Ini lek tau suan yang terbuat dari kacang hijau yang telah dikupas."},
+		{"name": "An", "emotion": 1, "text": "Dan ini... dumplings! Bentuknya seperti emas kuno, jadi melambangkan kemakmuran!"},
+		{"name": "Ampong", "emotion": 1, "text": "Enak! Lembut!"},
+		{"name": "An", "emotion": 1, "text": "Makanlah yang banyak! Akan kuceritakan yang lain"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makan_makan_finished, CONNECT_ONE_SHOT)
 
@@ -190,19 +190,19 @@ func _transition2():
 # ===============================
 func start_dialog_lampion():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Lampion merah melambangkan keberuntungan dan kebahagiaan. Kami menuliskan harapan di kertas dan..."},
-		{"name": "An", "text": "......"},
-		{"name": "Amin", "text": "An? Kamu kenapa?"},
-		{"name": "An", "text": "Maaf... aku... aku hanya..."},
-		{"name": "An", "text": "Untuk pertama kalinya..."},
-		{"name": "An", "text": "Aku bisa berbagi budayaku..."},
-		{"name": "An", "text": "Dan kalian... mendengarkan... kalian tidak... menolakku..."},
-		{"name": "Ampong", "text": "....."},
-		{"name": "Amin", "text": "An, dengar. Budayamu... indah. KAMU indah."},
-		{"name": "Ampong", "text": "Kami bersyukur... kamu mau berbagi dengan kami."},
-		{"name": "Ampong", "text": "Dan aku mau buat lampion!"},
-		{"name": "Amin", "text": "Ampong! Tidak sopan!"},
-		{"name": "An", "text": "Tidak apa-apa, lebih baik kita tulis harapan kita untuk tahun ini yuk!"},
+		{"name": "An", "emotion": 1, "text": "Lampion merah melambangkan keberuntungan dan kebahagiaan. Kami menuliskan harapan di kertas dan..."},
+		{"name": "An", "emotion": 1, "text": "......"},
+		{"name": "Amin", "emotion": 3, "text": "An? Kamu kenapa?"},
+		{"name": "An", "emotion": 3, "text": "Maaf... aku... aku hanya..."},
+		{"name": "An", "emotion": 3, "text": "Untuk pertama kalinya..."},
+		{"name": "An", "emotion": 1, "text": "Aku bisa berbagi budayaku..."},
+		{"name": "An", "emotion": 1, "text": "Dan kalian... mendengarkan... kalian tidak... menolakku..."},
+		{"name": "Ampong", "emotion": 3, "text": "....."},
+		{"name": "Amin", "emotion": 3, "text": "An, dengar. Budayamu... indah. KAMU indah."},
+		{"name": "Ampong", "emotion": 3, "text": "Kami bersyukur... kamu mau berbagi dengan kami."},
+		{"name": "Ampong", "emotion": 1, "text": "Dan aku mau buat lampion!"},
+		{"name": "Amin", "emotion": 3, "text": "Ampong! Tidak sopan!"},
+		{"name": "An", "emotion": 1, "text": "Tidak apa-apa, lebih baik kita tulis harapan kita untuk tahun ini yuk!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_lampion_finished, CONNECT_ONE_SHOT)
 
@@ -240,12 +240,12 @@ func start_dialog_ending():
 		{"name": "Kertas Ampong", "text": "[i]Semoga kita bertiga teman selamanya![/i]"},
 		{"name": "Kertas Amin", "text": "[i]Semoga An tidak pernah merasa sendirian lagi.[/i]"},
 		{"name": "Kertas An", "text": "[i]Terima kasih Tuhan akhirnya aku punya rumah. Akhirnya aku punya keluarga. Semoga ini berlangsung selamanya.[/i]"},
-		{"name": "An", "text": "..."},
-		{"name": "An", "text": "Selama ini... aku merasa seperti benang kusut... tidak tahu tempatku di mana..."},
-		{"name": "An", "text": "Tapi kalian... kalian menunjukkan padaku..."},
-		{"name": "An", "text": "Bahwa setiap benang... punya tempatnya dalam tenunan."},
-		{"name": "Ampong", "text": "Seperti kata Nenek... berbeda tapi bersama..."},
-		{"name": "Amin", "text": "Menjadi indah."},
+		{"name": "An", "emotion": 3, "text": "..."},
+		{"name": "An", "emotion": 3, "text": "Selama ini... aku merasa seperti benang kusut... tidak tahu tempatku di mana..."},
+		{"name": "An", "emotion": 3, "text": "Tapi kalian... kalian menunjukkan padaku..."},
+		{"name": "An", "emotion": 1, "text": "Bahwa setiap benang... punya tempatnya dalam tenunan."},
+		{"name": "Ampong", "emotion": 1, "text": "Seperti kata Nenek... berbeda tapi bersama..."},
+		{"name": "Amin", "emotion": 1, "text": "Menjadi indah."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_ending_finished, CONNECT_ONE_SHOT)
 
@@ -258,18 +258,18 @@ func _on_ending_finished():
 # ===============================
 func start_dialog_ending2():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Ampong, Amin... aku ingin bilang sesuatu..."},
+		{"name": "An", "emotion": 1, "text": "Ampong, Amin... aku ingin bilang sesuatu..."},
 		{"name": "Ampong dan Amin", "text": "Apa, An?"},
-		{"name": "An", "text": "Terima kasih... sudah mengajariku... bahwa berbeda itu bukan salah."},
-		{"name": "An", "text": "Terima kasih... sudah menjadi keluargaku."},
-		{"name": "An", "text": "Kalian... menyelamatkan hidupku."},
-		{"name": "Ampong", "text": "An..."},
-		{"name": "Ampong", "text": "Kamu juga menyelamatkan kami... kamu mengajarkan kami... arti persahabatan yang sesungguhnya..."},
-		{"name": "Amin", "text": "Kita... saling menyelamatkan..."},
-		{"name": "An", "text": "..."},
-		{"name": "An", "text": "Aku... sudah menemukan rumah..."},
-		{"name": "Ampong", "text": "Iya, An. Rumahmu ada di sini."},
-		{"name": "Amin", "text": "Di hati kami. Selamanya."},
+		{"name": "An", "emotion": 3, "text": "Terima kasih... sudah mengajariku... bahwa berbeda itu bukan salah."},
+		{"name": "An", "emotion": 3, "text": "Terima kasih... sudah menjadi keluargaku."},
+		{"name": "An", "emotion": 1, "text": "Kalian... menyelamatkan hidupku."},
+		{"name": "Ampong", "emotion": 3, "text": "An..."},
+		{"name": "Ampong", "emotion": 3, "text": "Kamu juga menyelamatkan kami... kamu mengajarkan kami... arti persahabatan yang sesungguhnya..."},
+		{"name": "Amin", "emotion": 3, "text": "Kita... saling menyelamatkan..."},
+		{"name": "An", "emotion": 3, "text": "..."},
+		{"name": "An", "emotion": 1, "text": "Aku... sudah menemukan rumah..."},
+		{"name": "Ampong", "emotion": 0, "text": "Iya, An. Rumahmu ada di sini."},
+		{"name": "Amin", "emotion": 1, "text": "Di hati kami. Selamanya."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_ending2_finished, CONNECT_ONE_SHOT)
 

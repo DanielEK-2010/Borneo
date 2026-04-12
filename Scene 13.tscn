@@ -360,7 +360,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_5yuwb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7nv5a"]
-radius = 7.071068
+radius = 11.045361
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yodjd"]
 atlas = ExtResource("12_7nv5a")
@@ -586,7 +586,6 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0rikc"]
-radius = 7.07
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6ykd"]
 atlas = ExtResource("15_0rikc")
@@ -951,6 +950,7 @@ ampong_path = NodePath("../Ampong")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1338007216]
 top_level = true
+z_index = 3
 y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-1, 1)
@@ -1021,37 +1021,34 @@ shape = SubResource("CircleShape2D_5yuwb")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1410944443]
 visibility_layer = 2
+z_index = 2
 y_sort_enabled = true
 position = Vector2(0, -7)
 safe_margin = 0.2
 script = ExtResource("8_t3ebu")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=904635025]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_7nv5a")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1740019135]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_8snlc")
 animation = &"Walk_Up"
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1059028257]
+z_index = 1
 y_sort_enabled = true
 position = Vector2(17, -1)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("11_ixr0e")
 player_path = NodePath("../Ampong")
-stop_distance = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=718781576]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_0rikc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=743278706]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_5hr22")
 animation = &"Idle_Down"
 
@@ -1062,17 +1059,13 @@ position = Vector2(-18, -2)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("14_fcdvu")
-player_path = NodePath("../Ampong")
-speed = 60
-stop_distance = 20
+player_path = NodePath("../Aminn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=611597014]
-position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_0rikc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=703009706]
 texture_filter = 1
-position = Vector2(0, 3)
 sprite_frames = SubResource("SpriteFrames_kmkkm")
 animation = &"Walk_Up"
 

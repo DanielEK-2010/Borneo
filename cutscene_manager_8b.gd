@@ -63,20 +63,20 @@ func start_opening():
 # ===============================
 func start_dialog_tumpi():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Gimana nek? Saya udah jago kan??"},
+		{"name": "Ampong", "emotion": 1, "text": "Gimana nek? Saya udah jago kan??"},
 		{"name": "Nenek Ampong", "text": "Iya Ampong, enak banget…"},
-		{"name": "Ampong", "text": "Hore! Lain kali saya akan coba masak yang lain lagi!"},
-		{"name": "Ampong", "text": "Oh iya Nek, kita mulai siap-siap Naik Dango kapan ya nek?"},
+		{"name": "Ampong", "emotion": 1, "text": "Hore! Lain kali saya akan coba masak yang lain lagi!"},
+		{"name": "Ampong", "emotion": 0, "text": "Oh iya Nek, kita mulai siap-siap Naik Dango kapan ya nek?"},
 		{"name": "Nenek Ampong", "text": "Sebentar lagi akan dilakukan, kamu sangat tidak sabar ya…"},
-		{"name": "An", "text": "Maaf nek… Naik dango itu untuk apa?"},
+		{"name": "An", "emotion": 0, "text": "Maaf nek… Naik dango itu untuk apa?"},
 		{"name": "Nenek Ampong", "text": "Ah, nenek senang sekali ada yang bertanya."},
 		{"name": "Nenek Ampong", "text": "Naik dango itu adalah ritual yang kami lakukan untuk menunjukkan syukur atas hasil panen yang berlimpah…"},
 		{"name": "Nenek Ampong", "text": "Acaranya sangat meriah, ada berbagai lomba, tarian, sangat menyenangkan…"},
 		{"name": "Nenek Ampong", "text": "Biasanya saat naik dango itu, kami akan membawa hasil bumi yang paling baik, seperti ketan harum, dan ayam yang gemuk"},
-		{"name": "Ampong", "text": "Biasanya kami melempar seikat padi hasil panen ke dalam dango itu. Seru deh pokoknya!"},
-		{"name": "An", "text": "Iya, kedengarannya seru…"},
-		{"name": "Ampong", "text": "Nah, An! Kamu sudah belajar budaya Dayak! Besok kita ke rumah Amin ya!"},
-		{"name": "An", "text": "...Iya... aku... mau..."},
+		{"name": "Ampong", "emotion": 1, "text": "Biasanya kami melempar seikat padi hasil panen ke dalam dango itu. Seru deh pokoknya!"},
+		{"name": "An", "emotion": 1, "text": "Iya, kedengarannya seru…"},
+		{"name": "Ampong", "emotion": 1, "text": "Nah, An! Kamu sudah belajar budaya Dayak! Besok kita ke rumah Amin ya!"},
+		{"name": "An", "emotion": 1, "text": "...Iya... aku... mau..."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_tumpi_finished, CONNECT_ONE_SHOT)
 

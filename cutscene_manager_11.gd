@@ -81,18 +81,18 @@ func start_opening():
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
 		{"name": "Ibu Amin", "text": "Maaf telah menunggu, ini silahkan dimakan"},
-		{"name": "Ampong", "text": "Wah! Enak banget! Ibunya Amin paling jago masak deh!"},
+		{"name": "Ampong", "emotion": 1, "text": "Wah! Enak banget! Ibunya Amin paling jago masak deh!"},
 		{"name": "Ibu Amin", "text": "Aduh... Jangan gitu dong Ampong, Ibu jadi malu nih haha"},
-		{"name": "An", "text": "Enak sekali... berbeda dengan kemarin... tapi... sama hangatnya..."},
+		{"name": "An", "emotion": 1, "text": "Enak sekali... berbeda dengan kemarin... tapi... sama hangatnya..."},
 		{"name": "Ibu Amin", "text": "Karena setiap budaya punya cara sendiri untuk menunjukkan cinta, An… "},
 		{"name": "Ibu Amin", "text": "Oh iya Amin, selagi kita semua disini, ceritakan lah tentang Robo-Robo"},
-		{"name": "Ampong", "text": "Robo-robo? Apa itu?"},
-		{"name": "Amin", "text": "Robo-robo itu adalah doa tolak bala, terus kami makan saprahan"},
-		{"name": "An", "text": "Saprahan..? Apa itu?"},
-		{"name": "Amin", "text": "Saprahan itu makan bersama di luar rumah, saling berbicara dengan satu sama lain… mempererat hubungan dengan keluarga deh. Banyak lomba-lomba dan penampilan juga!"},
-		{"name": "Ampong", "text": "Wih! Mirip Naik Dango dong, haha!"},
+		{"name": "Ampong", "emotion": 0, "text": "Robo-robo? Apa itu?"},
+		{"name": "Amin", "emotion": 0, "text": "Robo-robo itu adalah doa tolak bala, terus kami makan saprahan"},
+		{"name": "An", "emotion": 0, "text": "Saprahan..? Apa itu?"},
+		{"name": "Amin", "emotion": 0, "text": "Saprahan itu makan bersama di luar rumah, saling berbicara dengan satu sama lain… mempererat hubungan dengan keluarga deh. Banyak lomba-lomba dan penampilan juga!"},
+		{"name": "Ampong", "emotion": 1, "text": "Wih! Mirip Naik Dango dong, haha!"},
 		{"name": "Ibu Amin", "text": " Baiklah, ibu masuk dulu ya, kalian disini saja."},
-		{"name": "Amin", "text": "Baik bu"},
+		{"name": "Amin", "emotion": 1, "text": "Baik bu"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_openingg_finished, CONNECT_ONE_SHOT)
 
@@ -139,12 +139,12 @@ func _transition_beranda2():
 # ===============================
 func start_dialog_wellwellwell():
 	dialogue_ui.start_dialogue([
-		{"name": "Amin", "text": "An... kamu bahagia?"},
-		{"name": "An", "text": "..."},
-		{"name": "An", "text": "Iya... untuk pertama kalinya... aku merasa... bahagia."},
-		{"name": "An", "text": "Terima kasih... terima kasih sudah... menerima aku..."},
-		{"name": "Ampong", "text": "Kamu bagian dari kami sekarang, An!"},
-		{"name": "Amin", "text": "Selamanya."},
+		{"name": "Amin", "emotion": 3, "text": "An... kamu bahagia?"},
+		{"name": "An", "emotion": 0, "text": "..."},
+		{"name": "An", "emotion": 1, "text": "Iya... untuk pertama kalinya... aku merasa... bahagia."},
+		{"name": "An", "emotion": 1, "text": "Terima kasih... terima kasih sudah... menerima aku..."},
+		{"name": "Ampong", "emotion": 1, "text": "Kamu bagian dari kami sekarang, An!"},
+		{"name": "Amin", "emotion": 1, "text": "Selamanya."},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_wellwellwell_finished, CONNECT_ONE_SHOT)
 

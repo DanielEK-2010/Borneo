@@ -61,9 +61,9 @@ func start_opening():
 # ===============================
 func start_dialog_opening():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "text": "Kok An belum datang ya?"},
-		{"name": "Amin", "text": "Dia baik-baik saja kan? Jangan-jangan..."},
-		{"name": "An", "text": "Ampong! Amin!"},
+		{"name": "Ampong", "emotion": 3, "text": "Kok An belum datang ya?"},
+		{"name": "Amin", "emotion": 3, "text": "Dia baik-baik saja kan? Jangan-jangan..."},
+		{"name": "An", "emotion": 1, "text": "Ampong! Amin!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_opening_finished, CONNECT_ONE_SHOT)
 
@@ -92,13 +92,13 @@ func _an_datang():
 # ===============================
 func start_dialog_lanjutan():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Maaf aku terlambat!"},
-		{"name": "Amin", "text": "An! Kamu... kamu cantik sekali!"},
-		{"name": "Ampong", "text": "Wah... bajumu... indah banget!"},
-		{"name": "An", "text": "Ini cheongsam. Baju tradisional Tionghoa.."},
-		{"name": "An", "text": "Hari ini... Imlek. Tahun Baru Tionghoa"},
-		{"name": "Ampong", "text": "Imlek?! Wah, pasti seru!"},
-		{"name": "An", "text": "..."}
+		{"name": "An", "emotion": 1, "text": "Maaf aku terlambat!"},
+		{"name": "Amin", "emotion": 1, "text": "An! Kamu... kamu cantik sekali!"},
+		{"name": "Ampong", "emotion": 1, "text": "Wah... bajumu... indah banget!"},
+		{"name": "An", "emotion": 1, "text": "Ini cheongsam. Baju tradisional Tionghoa.."},
+		{"name": "An", "emotion": 1, "text": "Hari ini... Imlek. Tahun Baru Tionghoa"},
+		{"name": "Ampong", "emotion": 1, "text": "Imlek?! Wah, pasti seru!"},
+		{"name": "An", "emotion": 1, "text": "..."}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_lanjutan_finished, CONNECT_ONE_SHOT)
 
@@ -111,13 +111,13 @@ func _on_lanjutan_finished():
 # ===============================
 func start_dialog_jangan_nangis_pls():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "text": "Kalian berdua... sudah menunjukkan budaya kalian kepadaku.."},
-		{"name": "An", "text": "Kalian... menerimaku... walaupun aku berbeda."},
-		{"name": "An", "text": "Sekarang... giliran aku. Aku ingin... kalian melihat budayaku. Aku ingin... berbagi warnaku dengan kalian.."},
-		{"name": "Amin", "text": "An..."},
-		{"name": "An", "text": "Aku ingin mengajak kalian... ke festival Imlek di perkampunganku. Mau... ikut?"},
-		{"name": "Ampong", "text": "Tentu saja! Kami sudah tidak sabar!"},
-		{"name": "An", "text": "Ayo, ikut aku"}
+		{"name": "An", "emotion": 1, "text": "Kalian berdua... sudah menunjukkan budaya kalian kepadaku.."},
+		{"name": "An", "emotion": 3, "text": "Kalian... menerimaku... walaupun aku berbeda."},
+		{"name": "An", "emotion": 1, "text": "Sekarang... giliran aku. Aku ingin... kalian melihat budayaku. Aku ingin... berbagi warnaku dengan kalian.."},
+		{"name": "Amin", "emotion": 3, "text": "An..."},
+		{"name": "An", "emotion": 1, "text": "Aku ingin mengajak kalian... ke festival Imlek di perkampunganku. Mau... ikut?"},
+		{"name": "Ampong", "emotion": 1, "text": "Tentu saja! Kami sudah tidak sabar!"},
+		{"name": "An", "emotion": 1, "text": "Ayo, ikut aku"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_jangan_nangis_pls_finished, CONNECT_ONE_SHOT)
 	

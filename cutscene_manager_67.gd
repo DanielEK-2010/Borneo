@@ -91,15 +91,15 @@ func start_opening():
 # ===============================
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong",   "text": "An! Ini dia rumah Radank! Keren kan?!"},
-		{"name": "An", "text": "Besar... sekali..."},
-		{"name": "Amin",   "text": "An... kamu kenapa?"},
-		{"name": "An",     "text": "Aku... aku takut... Bagaimana kalau... orang-orang di dalam... tidak suka aku ada di sini? Bagaimana kalau... mereka marah karena aku... datang..."},
-		{"name": "Ampong", "text": "Tidak mungkin! Di rumah panjang, semua orang adalah keluarga. Kamu... juga keluarga kami sekarang."},
-		{"name": "Amin",   "text": "Rumah panjang itu simbol kebersamaan, An. Tidak ada yang akan menolakmu. Kami berjanji."},
-		{"name": "An", "text": "Tapi... bagaimana kalau..."},
-		{"name": "Ampong",   "text": "Aku di sini. Amin juga. Kamu tidak sendirian, ingat?"},
-		{"name": "Ampong",     "text": "Ayo kita masuk!"},
+		{"name": "Ampong", "emotion": 1,   "text": "An! Ini dia rumah Radank! Keren kan?!"},
+		{"name": "An", "emotion": 2, "text": "Besar... sekali..."},
+		{"name": "Amin", "emotion": 3,   "text": "An... kamu kenapa?"},
+		{"name": "An", "emotion": 3,     "text": "Aku... aku takut... Bagaimana kalau... orang-orang di dalam... tidak suka aku ada di sini? Bagaimana kalau... mereka marah karena aku... datang..."},
+		{"name": "Ampong", "emotion": 2, "text": "Tidak mungkin! Di rumah panjang, semua orang adalah keluarga. Kamu... juga keluarga kami sekarang."},
+		{"name": "Amin", "emotion": 1,   "text": "Rumah panjang itu simbol kebersamaan, An. Tidak ada yang akan menolakmu. Kami berjanji."},
+		{"name": "An", "emotion": 3, "text": "Tapi... bagaimana kalau..."},
+		{"name": "Ampong", "emotion": 1,   "text": "Aku di sini. Amin juga. Kamu tidak sendirian, ingat?"},
+		{"name": "Ampong", "emotion": 1,     "text": "Ayo kita masuk!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_openingg_finished, CONNECT_ONE_SHOT)
 

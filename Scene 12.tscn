@@ -246,7 +246,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dwm8k"]
-radius = 7.071068
+radius = 11.18034
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l6ykd"]
 atlas = ExtResource("9_dwm8k")
@@ -417,7 +417,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yodjd"]
-radius = 7.07
+radius = 9.055386
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t4vhh"]
 atlas = ExtResource("10_wp1km")
@@ -626,6 +626,7 @@ shape = SubResource("RectangleShape2D_83ixf")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1041003942]
 top_level = true
+z_index = 3
 texture_filter = 1
 texture = ExtResource("9_4miej")
 
@@ -641,6 +642,7 @@ hitam_path = NodePath("../CanvasLayer/Hitam")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=746224045]
 visibility_layer = 2
+z_index = 2
 y_sort_enabled = true
 position = Vector2(-25, 0)
 safe_margin = 0.2
@@ -648,14 +650,12 @@ script = ExtResource("5_4fqf4")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=1805410903]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_rkx6p")
 animation = &"Walk_Up"
 frame = 3
 frame_progress = 0.6890349
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=574045335]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_dwm8k")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1792042545]
@@ -665,18 +665,15 @@ collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("8_6w8tj")
 player_path = NodePath("../Ampong")
-stop_distance = 10
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1764677112]
 texture_filter = 1
-position = Vector2(0, 1)
 sprite_frames = SubResource("SpriteFrames_wp1km")
 animation = &"Idle_Down"
 frame = 2
 frame_progress = 0.67706436
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=990927271]
-position = Vector2(0, 4)
 shape = SubResource("CircleShape2D_yodjd")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=1683391522]
