@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dpj74uji5e1j"
-path="res://.godot/imported/AN DRESS UP! JAWA fit.png-9e1fb14587fe5c8a298b0809af5456e5.ctex"
+path="res://.godot/imported/AN DRESS UP! JAWA fit.png-bdd0f8ee8be8676530f9ee8fa25ca867.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://an minigame/AN DRESS UP! JAWA fit.png"
-dest_files=["res://.godot/imported/AN DRESS UP! JAWA fit.png-9e1fb14587fe5c8a298b0809af5456e5.ctex"]
+source_file="res://AN DRESS UP! JAWA fit.png"
+dest_files=["res://.godot/imported/AN DRESS UP! JAWA fit.png-bdd0f8ee8be8676530f9ee8fa25ca867.ctex"]
 
 [params]
 
