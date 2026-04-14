@@ -485,6 +485,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_v0fqi"]
 radius = 6.0
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ak7m2"]
+load_path = "res://.godot/imported/Fishing casting.png-50282713b02755c49dbd7da49eee2dfb.ctex"
+
 [sub_resource type="Animation" id="Animation_fv7f4"]
 length = 0.001
 loop_mode = 1
@@ -577,7 +580,7 @@ shape = SubResource("CircleShape2D_v0fqi")
 
 [node name="Waiting" type="Sprite2D" parent="Ampong" unique_id=202986672]
 texture_filter = 1
-texture = ExtResource("4_bja1c")
+texture = SubResource("CompressedTexture2D_ak7m2")
 hframes = 10
 vframes = 2
 frame = 14
