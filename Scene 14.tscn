@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="13_prd3k"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="14_oxo0p"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="15_f48n8"]
+[ext_resource type="PackedScene" uid="uid://dpc1uecai6isk" path="res://Minigame Writing.tscn" id="16_h5vh1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -719,3 +720,6 @@ grow_vertical = 2
 scale = Vector2(311.09064, 20839.27)
 size_flags_horizontal = 6
 size_flags_vertical = 6
+
+[node name="MinigameWriting" parent="." unique_id=824226200 instance=ExtResource("16_h5vh1")]
+visible = false

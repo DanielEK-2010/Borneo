@@ -31,6 +31,7 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@export var writing_scene : PackedScene
 
 # ===============================
 #READY
@@ -220,11 +221,25 @@ func _minigame_transition():
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
 	_minigame_transition2()
+	
+func start_minigame_writing():
+	var writing = writing_scene.instantiate()
+	add_child(writing)
+
+	# Pause semua scene utama
+	get_tree().paused = true
+
+	# Supaya minigame tetap jalan
+	writing.process_mode = Node.PROCESS_MODE_ALWAYS
+
+	# Connect signal dari minigame
+	writing.connect("done", _minigame_transition2)
 
 # ===============================
 # MINIGAME TRANSITION2
 # ===============================
 func _minigame_transition2():
+	get_tree().paused = false
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
