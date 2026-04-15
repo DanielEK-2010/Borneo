@@ -2,17 +2,17 @@ extends CanvasLayer
 
 signal done(text)
 
-@onready var text_edit = $TextEdit
-@onready var button = $Start  # tombol Done kamu namanya "Start"
+@onready var ui_root = $Control
+@onready var text_edit = $Control/TextEdit
+@onready var button = $Control/Start  # tombol Done kamu namanya "Start"
 
 func _ready():
 	text_edit.placeholder_text = "Tuliskan harapanmu untuk tahun baru ini..."
 	text_edit.grab_focus()
 
-	# OPTIONAL: animasi muncul
-	self.modulate.a = 0
+	ui_root.modulate.a = 0
 	var tween = create_tween()
-	tween.tween_property(self, "modulate:a", 1.0, 0.5)
+	tween.tween_property(ui_root, "modulate:a", 1.0, 0.5)
 
 func _on_start_pressed() -> void:
 	var isi = text_edit.text.strip_edges()

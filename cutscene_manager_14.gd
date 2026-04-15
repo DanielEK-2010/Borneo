@@ -209,42 +209,39 @@ func start_dialog_lampion():
 
 func _on_lampion_finished():
 	await get_tree().create_timer(0.5).timeout
-	_minigame_transition()
+	start_minigame_writing()  # ← langsung ke minigame, bukan transition dulu
 
-# ===============================
-# MINIGAME TRANSITION
-# ===============================
-func _minigame_transition():
+func start_minigame_writing():
+	# Fade ke hitam transparan dulu
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	tween.tween_property(hitam, "modulate:a", 0.6, 1.0)  # ← 0.6 bukan 1.0, supaya scene keliatan di belakang
 	await tween.finished
-	_minigame_transition2()
-	
-func start_minigame_writing():
+
+	# Instantiate minigame di atas scene
 	var writing = writing_scene.instantiate()
-	add_child(writing)
-
-	# Pause semua scene utama
-	get_tree().paused = true
-
-	# Supaya minigame tetap jalan
+	get_tree().current_scene.add_child(writing)
 	writing.process_mode = Node.PROCESS_MODE_ALWAYS
 
-	# Connect signal dari minigame
-	writing.connect("done", _minigame_transition2)
+	# Pause scene utama tapi minigame tetap jalan
+	get_tree().paused = true
 
-# ===============================
-# MINIGAME TRANSITION2
-# ===============================
-func _minigame_transition2():
+	# Connect signal done
+	writing.connect("done", _on_writing_done, CONNECT_ONE_SHOT)
+
+func _on_writing_done(text: String):
 	get_tree().paused = false
+	
+	# Simpan teks kalau perlu
+	print("Harapan ditulis: ", text)
+	
+	# Fade hitam hilang lalu lanjut
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
-		.set_trans(Tween.TRANS_SINE)
+	tween.tween_property(hitam, "modulate:a", 0.0, 1.0)
 	await tween.finished
 	hitam.visible = false
+
 	start_dialog_ending()
 
 # ===============================

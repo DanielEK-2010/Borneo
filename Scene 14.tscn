@@ -643,6 +643,7 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+writing_scene = ExtResource("16_h5vh1")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243]
 top_level = true
