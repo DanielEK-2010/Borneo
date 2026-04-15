@@ -48,11 +48,12 @@ func _ready():
 
 	print("yes_button: ", yes_button)  # ← add
 	print("no_button: ", no_button)    # ← add
-
 	yes_button.pressed.connect(_on_confirm_yes)
 	no_button.pressed.connect(_on_confirm_no)
 
-	print("buttons connected!")      
+	print("buttons connected!")   
+	var an_area = an.get_node("InteractArea")  # adjust path to your actual Area2D node
+	an_area.body_entered.connect(_on_an_area_entered)   
 
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
@@ -177,6 +178,10 @@ func _on_makan_makan_finished():
 # ===============================
 # INTERACTION
 # ===============================
+func _on_an_area_entered(body):
+	if body == ampong:  # or however you reference the player
+		on_an_interacted()
+
 func on_an_interacted():
 	if phase != Phase.PLAYER_CONTROL:
 		return
@@ -186,7 +191,6 @@ func on_an_interacted():
 	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
 
 	confirm_ui.visible = true
-
 func _on_confirm_yes():
 	print("YES CLICKED")   # ← add this
 	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
@@ -199,7 +203,7 @@ func _on_confirm_yes():
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
-	_transition()
+	_transition2()
 
 func _on_confirm_no():
 	print("NO CLICKED")
@@ -207,18 +211,6 @@ func _on_confirm_no():
 	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
 	confirm_ui.visible = false
 	ampong.can_move = true
-
-
-# ===============================
-# TRANSITION
-# ===============================
-func _transition():
-	hitam.modulate.a = 0.0
-	hitam.visible = true
-	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
-	await tween.finished
-	_transition2()
 
 # ===============================
 # TRANSITION2
@@ -228,10 +220,12 @@ func _transition2():
 	amin.position = amin_spawn2
 	an.position = an_spawn2
 
+	ampong.can_move = false
+	amin.stop_follow()
+
 	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
 	amin.get_node("AnimatedSprite2D").play("Idle_Down")
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
-
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -245,6 +239,7 @@ func _transition2():
 # DIALOG LAMPION
 # ===============================
 func start_dialog_lampion():
+	phase = Phase.CUTSCENE
 	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 1, "text": "Lampion merah melambangkan keberuntungan dan kebahagiaan. Kami menuliskan harapan di kertas dan..."},
 		{"name": "An", "emotion": 1, "text": "......"},
@@ -299,9 +294,9 @@ func _on_writing_done(text: String):
 
 	start_dialog_ending()
 
-# ===============================
-# ENDING
-# ===============================
+	# ===============================
+	# ENDING
+	# ===============================
 func start_dialog_ending():
 	dialogue_ui.start_dialogue([
 		{"name": "Kertas Ampong", "text": "[i]Semoga kita bertiga teman selamanya![/i]"},

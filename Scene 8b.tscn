@@ -17,6 +17,9 @@
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_atcbr"]
 [ext_resource type="Texture2D" uid="uid://by65vf11ekp3s" path="res://Nenek Ampong.png" id="16_sa4x7"]
 [ext_resource type="Script" uid="uid://d1q8kdkhtsjbt" path="res://continue_scene.gd" id="17_ot5gu"]
+[ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="18_11mu1"]
+[ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="19_4ythr"]
+[ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="20_4ythr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_ot5gu")
@@ -760,6 +763,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2kpu5"]
 size = Vector2(0.05451159, 0.0035655024)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lylqo"]
+
 [node name="Scene 8" type="Node2D" unique_id=1286635990]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=12529876]
@@ -785,7 +790,7 @@ editor_draw_limits = true
 script = ExtResource("2_r5bqt")
 ampong_path = NodePath("../Ampong")
 
-[node name="Ampong" type="CharacterBody2D" parent="." unique_id=2037309194]
+[node name="Ampong" type="CharacterBody2D" parent="." unique_id=2037309194 groups=["player"]]
 top_level = true
 z_index = 2
 y_sort_enabled = true
@@ -859,6 +864,8 @@ quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
 confirm_ui_path = NodePath("../confirm_ui")
 continue_scene_path = NodePath("../ContinueScene")
+item_food_ui_path = NodePath("../Item_food_ui")
+manok_pansoh_path = NodePath("../Manok_pansoh")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_w5qpo")]
 
@@ -941,5 +948,50 @@ cutscene_manager_8b_path = NodePath("../CutsceneManager_8b")
 position = Vector2(-0.78260976, -0.003071124)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_2kpu5")
+
+[node name="Item_food_ui" type="CanvasLayer" parent="." unique_id=358965139]
+script = ExtResource("18_11mu1")
+
+[node name="Panel" type="Panel" parent="Item_food_ui" unique_id=941781520]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 200.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=1029843809]
+layout_mode = 0
+offset_right = 110.0
+offset_bottom = 53.0
+
+[node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=412163850]
+layout_mode = 2
+texture = ExtResource("20_4ythr")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=746252631]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=2124623695]
+layout_mode = 2
+text = "bro
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=177442524]
+layout_mode = 2
+text = "idk testing"
+
+[node name="Manok_pansoh" type="Area2D" parent="." unique_id=311670260]
+script = ExtResource("19_4ythr")
+item_texture = ExtResource("20_4ythr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Manok_pansoh" unique_id=382875303]
+position = Vector2(108, 39)
+shape = SubResource("CircleShape2D_lylqo")
 
 [connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]
