@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_m4kqh"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_atcbr"]
 [ext_resource type="Texture2D" uid="uid://by65vf11ekp3s" path="res://Nenek Ampong.png" id="16_sa4x7"]
+[ext_resource type="Script" uid="uid://d1q8kdkhtsjbt" path="res://continue_scene.gd" id="17_ot5gu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_ot5gu")
@@ -586,7 +587,7 @@ animations = [{
 radius = 7.07
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ljshc"]
-radius = 9.0
+radius = 11.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_860xo"]
 atlas = ExtResource("16_sa4x7")
@@ -756,6 +757,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kpu5"]
+size = Vector2(0.05451159, 0.0035655024)
+
 [node name="Scene 8" type="Node2D" unique_id=1286635990]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=12529876]
@@ -783,6 +787,7 @@ ampong_path = NodePath("../Ampong")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=2037309194]
 top_level = true
+z_index = 2
 y_sort_enabled = true
 position = Vector2(-146, 35)
 safe_margin = 0.2
@@ -800,13 +805,13 @@ shape = SubResource("CircleShape2D_jb4tx")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1585613075]
 top_level = true
+z_index = 1
 y_sort_enabled = true
 position = Vector2(-186, 51)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("6_11mu1")
 player_path = NodePath("../Ampong")
-stop_distance = 10
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1624135900]
 texture_filter = 1
@@ -824,9 +829,7 @@ position = Vector2(-222, 34)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("8_lylqo")
-player_path = NodePath("../Ampong")
-speed = 60
-stop_distance = 20
+player_path = NodePath("../Aminn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=2114271703]
 texture_filter = 1
@@ -839,6 +842,7 @@ shape = SubResource("CircleShape2D_caun1")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=281212499]
 top_level = true
+z_index = 3
 texture_filter = 1
 position = Vector2(-2, -186)
 texture = ExtResource("10_m068p")
@@ -853,6 +857,8 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+confirm_ui_path = NodePath("../confirm_ui")
+continue_scene_path = NodePath("../ContinueScene")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_w5qpo")]
 
@@ -890,3 +896,50 @@ shape = SubResource("CircleShape2D_ljshc")
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_ot5gu")
 animation = &"Walk_Up"
+
+[node name="confirm_ui" type="CanvasLayer" parent="." unique_id=951725451]
+layer = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="confirm_ui" unique_id=1490120697]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.0
+offset_top = -29.0
+offset_right = 123.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="confirm_ui/PanelContainer" unique_id=1772685021]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="confirm_ui/PanelContainer/VBoxContainer" unique_id=1482587630]
+layout_mode = 2
+text = "Are you sure you want to leave?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="confirm_ui/PanelContainer/VBoxContainer" unique_id=1823324405]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="confirm_ui/PanelContainer/VBoxContainer/HBoxContainer" unique_id=2136025192]
+layout_mode = 2
+text = "Yes"
+
+[node name="No" type="Button" parent="confirm_ui/PanelContainer/VBoxContainer/HBoxContainer" unique_id=393215585]
+layout_mode = 2
+text = "No"
+
+[node name="ContinueScene" type="Area2D" parent="." unique_id=719297197]
+position = Vector2(246.99997, 165.99998)
+scale = Vector2(315.61063, 20839.27)
+script = ExtResource("17_ot5gu")
+cutscene_manager_8b_path = NodePath("../CutsceneManager_8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContinueScene" unique_id=884241499]
+position = Vector2(-0.78260976, -0.003071124)
+scale = Vector2(3.0808973, 1.0182723)
+shape = SubResource("RectangleShape2D_2kpu5")
+
+[connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]

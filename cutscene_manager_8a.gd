@@ -134,7 +134,8 @@ func start_dialog_selesai():
 	dialogue_ui.start_dialogue([
 		{"name": "Ampong", "emotion": 0, "text": "Yang ini dulu, kemudian ini…"},
 		{"name": "Amin", "emotion": 2, "text": "Jangan terlalu lama, nanti gosong!"},
-		{"name": "Ampong", "emotion": 1, "text": "Iya ini udah di keluarin..! Yes! Udah jadi, ayo bawa ke nenek!"},
+		{"name": "Ampong", "emotion": 1, "text": "Iya ini udah di keluarin..! Yes! Udah jadi, ayo bawa ke nenek!",
+		"popup": preload("res://Ampong Picture 2.png")}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_selesai_finished, CONNECT_ONE_SHOT)
 

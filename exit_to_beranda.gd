@@ -9,3 +9,6 @@ func _on_body_entered(body):
 	if body.name == "Ampong" and not triggered:
 		triggered = true  # ← langsung kunci
 		cutscene_manager_10.go_to_scene11()
+
+func reset_trigger():
+	triggered = false

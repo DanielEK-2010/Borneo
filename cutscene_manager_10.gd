@@ -9,6 +9,7 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 @export var exit_to_beranda_path : NodePath
+@export var confirm_ui_path: NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 144)
 @export var ampong_target : Vector2 = Vector2(0, 107)
@@ -39,6 +40,9 @@ var phase: Phase = Phase.CUTSCENE
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
 @onready var exit_to_beranda = get_node(exit_to_beranda_path)
+@onready var confirm_ui = get_node(confirm_ui_path)
+@onready var yes_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/Yes")
+@onready var no_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/No")
 
 # ===============================
 #READY
@@ -47,10 +51,22 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	confirm_ui.visible = false
+
+	print("yes_button: ", yes_button)  # ← add
+	print("no_button: ", no_button)    # ← add
+
+	yes_button.pressed.connect(_on_confirm_yes)
+	no_button.pressed.connect(_on_confirm_no)
+
+	print("buttons connected!")      
+
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
 	an.position = an_spawn
 	ibu_amin.position = ibu_amin_start
+
+	an.switch_costume(false)
 
 	cam.position = Vector2.ZERO
 
@@ -163,7 +179,8 @@ func start_dialog_nangis_kah():
 		{"name": "Ibu Amin", "text": "..."},
 		{"name": "Ibu Amin", "text": "Ibu juga ada hadiah untuk kamu."},
 		{"name": "An", "emotion": 3, "text": "Ha... hadiah? Untuk... aku?"},
-		{"name": "Ibu Amin", "text": "Ini baju kurung. Ibu buat sendiri untuk kamu. Ibu harap... kamu mau pakai."},
+		{"name": "Ibu Amin", "text": "Ini baju kurung. Ibu buat sendiri untuk kamu. Ibu harap... kamu mau pakai.",
+		"popup": preload("res://Ampong Picture 2.png")},
 		{"name": "An", "emotion": 3, "text": "Ke... kenapa... Ibu baik sekali... pada aku? Padahal... kita baru kenal..."},
 		{"name": "Ibu Amin", "text": "Karena kamu spesial, An. Dan... teman Amin adalah keluarga kami. Coba kamu pakai dulu. Sini Ibu bawa ke ruang ganti"}
 	])
@@ -206,6 +223,8 @@ func minigame_transition():
 # MINIGAME TRANSITION2
 # ===============================
 func minigame_transition2():
+	an.switch_costume(true)
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -221,14 +240,14 @@ func minigame_transition2():
 
 	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
-	an.get_node("AnimatedSprite2D").play("Walk_Down")
+	an.get_node("AnimatedSprite2D").play("Walk_Down_2")
 
 	var tween2 = create_tween()
 	tween2.tween_property(an, "position", an_target4, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
 
-	an.get_node("AnimatedSprite2D").play("Idle_Down")
+	an.get_node("AnimatedSprite2D").play("Idle_Down_2")
 
 	await get_tree().create_timer(0.5).timeout
 	start_dialog_wow()
@@ -262,7 +281,21 @@ func _on_wow_finished():
 # TRIGGER - dipanggil dari ExitToKitchen.gd
 # ===============================
 func go_to_scene11():
+	if phase != Phase.PLAYER_CONTROL:
+		return  # Don't trigger during cutscene
+
 	ampong.can_move = false
+# Disable mouse on ALL possible blocking UIs
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
+
+	confirm_ui.visible = true
+
+func _on_confirm_yes():
+	print("YES CLICKED")   # ← add this
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	confirm_ui.visible = false
 	quest_ui.hide_quest()
 
 	hitam.modulate.a = 0.0
@@ -272,3 +305,11 @@ func go_to_scene11():
 	await tween.finished
 
 	get_tree().change_scene_to_file("res://Scene 11.tscn")
+
+func _on_confirm_no():
+	print("NO CLICKED")
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	confirm_ui.visible = false
+	ampong.can_move = true
+	exit_to_beranda.reset_trigger()
