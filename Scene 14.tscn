@@ -9,8 +9,8 @@
 [ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="8_061p8"]
 [ext_resource type="Texture2D" uid="uid://csffd1ivg5chy" path="res://yaxisscene14.png" id="9_6xf58"]
 [ext_resource type="Texture2D" uid="uid://mjhg2wihk7eu" path="res://Amin Imlek.png" id="9_rvodc"]
-[ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="10_yic1q"]
 [ext_resource type="Texture2D" uid="uid://cerxifkyskmm3" path="res://An Imlek.png" id="11_061p8"]
+[ext_resource type="Script" uid="uid://nuibeuyoid3h" path="res://an_14.gd" id="11_h5vh1"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="12_5f5ko"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="13_prd3k"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="14_oxo0p"]
@@ -591,6 +591,9 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvodc"]
+radius = 21.377558
+
 [node name="Node2D" type="Node2D" unique_id=770890173]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001079260]
@@ -643,6 +646,7 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+confirm_ui_path = NodePath("../confirm_ui")
 writing_scene = ExtResource("16_h5vh1")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243]
@@ -682,11 +686,10 @@ animation = &"Idle_Down"
 [node name="An" type="CharacterBody2D" parent="." unique_id=1387906388]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-100, 95)
+position = Vector2(81, 213)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("10_yic1q")
-player_path = NodePath("../Aminn")
+script = ExtResource("11_h5vh1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=910874195]
 shape = SubResource("CircleShape2D_vgpkj")
@@ -695,6 +698,12 @@ shape = SubResource("CircleShape2D_vgpkj")
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_prd3k")
 animation = &"Walk_Up"
+
+[node name="InteractArea" type="Area2D" parent="An" unique_id=167511204]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="An/InteractArea" unique_id=739671200]
+shape = SubResource("CircleShape2D_rvodc")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("12_5f5ko")]
 
@@ -724,3 +733,40 @@ size_flags_vertical = 6
 
 [node name="MinigameWriting" parent="." unique_id=824226200 instance=ExtResource("16_h5vh1")]
 visible = false
+
+[node name="confirm_ui" type="CanvasLayer" parent="." unique_id=1755402280]
+layer = 100
+
+[node name="PanelContainer" type="PanelContainer" parent="confirm_ui" unique_id=1006688963]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -123.0
+offset_top = -29.0
+offset_right = 123.0
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="confirm_ui/PanelContainer" unique_id=386898927]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="confirm_ui/PanelContainer/VBoxContainer" unique_id=14118551]
+layout_mode = 2
+text = "Are you sure you want to continue?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="confirm_ui/PanelContainer/VBoxContainer" unique_id=697430938]
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="confirm_ui/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1801961887]
+layout_mode = 2
+text = "Yes"
+
+[node name="No" type="Button" parent="confirm_ui/PanelContainer/VBoxContainer/HBoxContainer" unique_id=1750637140]
+layout_mode = 2
+text = "No"
+
+[connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
+[connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]

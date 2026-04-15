@@ -7,6 +7,7 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var confirm_ui_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 255)
 @export var ampong_target : Vector2 = Vector2(0, 219)
@@ -31,6 +32,10 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var confirm_ui = get_node(confirm_ui_path)
+@onready var yes_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/Yes")
+@onready var no_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/No")
+
 @export var writing_scene : PackedScene
 
 # ===============================
@@ -39,6 +44,15 @@ var phase: Phase = Phase.CUTSCENE
 func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
+	confirm_ui.visible = false
+
+	print("yes_button: ", yes_button)  # ← add
+	print("no_button: ", no_button)    # ← add
+
+	yes_button.pressed.connect(_on_confirm_yes)
+	no_button.pressed.connect(_on_confirm_no)
+
+	print("buttons connected!")      
 
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
@@ -147,12 +161,53 @@ func start_dialog_makan_makan():
 		{"name": "An", "emotion": 1, "text": "Dan ini... dumplings! Bentuknya seperti emas kuno, jadi melambangkan kemakmuran!"},
 		{"name": "Ampong", "emotion": 1, "text": "Enak! Lembut!"},
 		{"name": "An", "emotion": 1, "text": "Makanlah yang banyak! Akan kuceritakan yang lain"},
+		{"name": "An", "emotion": 1, "text": "Kalian kalau mau lihat-lihat rumahku juga boleh!"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makan_makan_finished, CONNECT_ONE_SHOT)
 
+# ===============================
+# PLAYER CONTROL
+# ===============================
 func _on_makan_makan_finished():
-	await get_tree().create_timer(0.5).timeout
+	phase = Phase.PLAYER_CONTROL
+	ampong.can_move = true
+	amin.start_follow()
+	quest_ui.show_quest("Jelajahi rumah An. Bicaralah kepada An jika sudah selesai")
+
+# ===============================
+# INTERACTION
+# ===============================
+func on_an_interacted():
+	if phase != Phase.PLAYER_CONTROL:
+		return
+	ampong.can_move = false
+	quest_ui.hide_quest()
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
+
+	confirm_ui.visible = true
+
+func _on_confirm_yes():
+	print("YES CLICKED")   # ← add this
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	confirm_ui.visible = false
+	quest_ui.hide_quest()
+
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	await tween.finished
 	_transition()
+
+func _on_confirm_no():
+	print("NO CLICKED")
+	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
+	confirm_ui.visible = false
+	ampong.can_move = true
+
 
 # ===============================
 # TRANSITION

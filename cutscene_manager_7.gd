@@ -195,7 +195,7 @@ func start_dialog_makanan():
 		{"name": "Nenek Ampong", "text": "Ini makanan khas kami. Hari ini Nenek masak Manok Pansoh dan Tumpi"},
 		{"name": "Amin", "emotion": 0, "text": "Manok Pansoh itu apa nek?"},
 		{"name": "Nenek Ampong", "text": "Manok pansoh itu Ayam yang dimasukkan kedalam bambu, kemudian dibakar… Sangat enak loh…",
-			"popup": preload("res://Ampong Picture 2.png")},
+			"popup": preload("res://Manok Pansoh.jpg")},
 		{"name": "An", "emotion": 1, "text": "Enak... hangat... rasanya... seperti... pelukan..."},
 		{"name": "Nenek Ampong", "text": "Karena dibuat dengan cinta, cucu"},
 		{"name": "Ampong", "emotion": 0, "text": "Nek! Tumpinya sepertinya kurang, sudah habis!"},
