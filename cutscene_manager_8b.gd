@@ -50,7 +50,6 @@ func _ready():
 	print("buttons connected!")
 
 	var item = get_node(manok_pansoh_path)  # use export path
-	item.item_interacted.connect(_on_item_interacted)
 
 	ampong.position = ampong_start
 	amin.position = amin_start
@@ -61,10 +60,6 @@ func _ready():
 
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
-
-func _on_item_interacted(item_name, description, texture):
-	item_food_ui.show_item(item_name, description, texture)
-	ampong.can_move = false
 
 # ===============================
 #OPENING - fade in langsung tanpa narasi
@@ -99,11 +94,11 @@ func start_dialog_tumpi():
 		{"name": "An", "emotion": 0, "text": "Maaf nek… Naik dango itu untuk apa?"},
 		{"name": "Nenek Ampong", "text": "Ah, nenek senang sekali ada yang bertanya."},
 		{"name": "Nenek Ampong", "text": "Naik dango itu adalah ritual yang kami lakukan untuk menunjukkan syukur atas hasil panen yang berlimpah…",
-		"popup": preload("res://Ampong Picture 2.png")},
+		"popup": preload("res://Naik Dango1.jpg")},
 		{"name": "Nenek Ampong", "text": "Acaranya sangat meriah, ada berbagai lomba, tarian, sangat menyenangkan…",
-		"popup": preload("res://Ampong Picture 2.png")},
+		"popup": preload("res://Naik Dango3.jpg")},
 		{"name": "Nenek Ampong", "text": "Biasanya saat naik dango itu, kami akan membawa hasil bumi yang paling baik, seperti ketan harum, dan ayam yang gemuk",
-		"popup": preload("res://Ampong Picture 2.png")},
+		"popup": preload("res://Naik Dango2.jpeg")},
 		{"name": "Ampong", "emotion": 1, "text": "Biasanya kami melempar seikat padi hasil panen ke dalam dango itu. Seru deh pokoknya!"},
 		{"name": "An", "emotion": 1, "text": "Iya, kedengarannya seru…"},
 		{"name": "Ampong", "emotion": 1, "text": "Nah, An! Kamu sudah belajar budaya Dayak! Besok kita ke rumah Amin ya!"},
@@ -120,8 +115,21 @@ func _on_tumpi_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Bawa tumpi kembali kepada nenek")
+	quest_ui.show_quest("Jelajahi rumah Radank")
 
+	item.item_interacted.connect(_on_item_interacted)
+
+func _on_item_interacted():
+	if phase != Phase.PLAYER_CONTROL:
+		return
+	item_food_ui.show_item()
+	ampong.can_move = false
+
+	item.item_closed.connect(_on_item_closed)
+
+func _on_item_closed():
+	item_food_ui.visible = false
+	ampong.can_move = true
 # ===============================
 # TRIGGER - dipanggil dari ContinueScene.gd
 # ===============================

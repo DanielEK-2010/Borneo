@@ -22,9 +22,14 @@ func _on_body_exited(body):
 	if body == get_tree().get_first_node_in_group("player"):
 		player_nearby = false
 
+var is_open: bool = false
+signal item_closed
+
 func _unhandled_input(event):
 	if event.is_action_pressed("Interact"):
-		print("E pressed! player_nearby: ", player_nearby)
-	if player_nearby and event.is_action_pressed("Interact"):
-		print("emitting signal!")
-		emit_signal("item_interacted", item_name, item_description, item_texture)
+		if is_open:
+			emit_signal("item_closed")
+			is_open = false
+		elif player_nearby:
+			emit_signal("item_interacted", item_name, item_description, item_texture)
+			is_open = true

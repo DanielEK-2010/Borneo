@@ -866,8 +866,13 @@ confirm_ui_path = NodePath("../confirm_ui")
 continue_scene_path = NodePath("../ContinueScene")
 item_food_ui_path = NodePath("../Item_food_ui")
 manok_pansoh_path = NodePath("../Manok_pansoh")
+ampong_start = null
+amin_start = null
+an_start = null
+nenek_ampong_start = null
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_w5qpo")]
+visible = false
 
 [node name="QuestUI2" parent="." unique_id=1151423946 instance=ExtResource("12_m3ook")]
 
@@ -949,7 +954,16 @@ position = Vector2(-0.78260976, -0.003071124)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_2kpu5")
 
+[node name="Manok_pansoh" type="Area2D" parent="." unique_id=311670260]
+script = ExtResource("19_4ythr")
+item_texture = ExtResource("20_4ythr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Manok_pansoh" unique_id=382875303]
+position = Vector2(108, 39)
+shape = SubResource("CircleShape2D_lylqo")
+
 [node name="Item_food_ui" type="CanvasLayer" parent="." unique_id=358965139]
+layer = 100
 script = ExtResource("18_11mu1")
 
 [node name="Panel" type="Panel" parent="Item_food_ui" unique_id=941781520]
@@ -958,16 +972,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_right = 200.0
-offset_bottom = 50.0
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=1029843809]
 layout_mode = 0
-offset_right = 110.0
-offset_bottom = 53.0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 491.0
+offset_bottom = 175.0
 
 [node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=412163850]
 layout_mode = 2
@@ -975,6 +992,7 @@ texture = ExtResource("20_4ythr")
 expand_mode = 3
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=746252631]
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=2124623695]
@@ -984,14 +1002,7 @@ text = "bro
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=177442524]
 layout_mode = 2
-text = "idk testing"
-
-[node name="Manok_pansoh" type="Area2D" parent="." unique_id=311670260]
-script = ExtResource("19_4ythr")
-item_texture = ExtResource("20_4ythr")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Manok_pansoh" unique_id=382875303]
-position = Vector2(108, 39)
-shape = SubResource("CircleShape2D_lylqo")
+text = "verry yummy pls try "
+fit_content = true
 
 [connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]

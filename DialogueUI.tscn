@@ -4,6 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://bxtvn8ideuia8" path="res://Ampong Picture 2.png" id="2_v6amk"]
 [ext_resource type="AudioStream" uid="uid://b37jf4ucu4adp" path="res://creatorshome-video-game-speak-358238.mp3" id="3_v6amk"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="4_ph2hy"]
+[ext_resource type="Texture2D" uid="uid://b45wspjlbv4iv" path="res://Tumpi.webp" id="5_doy4d"]
+[ext_resource type="Texture2D" uid="uid://db46s0tw81p0r" path="res://Naik Dango1.jpg" id="6_gdjiv"]
+[ext_resource type="Texture2D" uid="uid://b6wrme7d66miu" path="res://Naik Dango3.jpg" id="7_g7fqi"]
+[ext_resource type="Texture2D" uid="uid://bwn24rfma0hsr" path="res://Naik Dango2.jpeg" id="8_2ehe5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0sfr"]
 bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0.5882353)
@@ -61,13 +65,59 @@ position = Vector2(125, -203)
 stream = ExtResource("3_v6amk")
 
 [node name="Popup_Image" type="TextureRect" parent="Panel" unique_id=875168172]
+visible = false
 custom_minimum_size = Vector2(300, 200)
 layout_mode = 0
-offset_left = 400.0
-offset_top = -300.0
-offset_right = 700.0
-offset_bottom = -3.0
+offset_left = 325.0
+offset_top = -325.0
+offset_right = 771.1972
+offset_bottom = -28.0
 texture = ExtResource("4_ph2hy")
+expand_mode = 3
+
+[node name="Popup_Image2" type="TextureRect" parent="Panel" unique_id=15664091]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_left = 325.0
+offset_top = -325.0
+offset_right = 771.1972
+offset_bottom = -28.0
+texture = ExtResource("5_doy4d")
+expand_mode = 3
+
+[node name="Popup_Image3" type="TextureRect" parent="Panel" unique_id=2008844888]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_left = 325.0
+offset_top = -325.0
+offset_right = 771.1972
+offset_bottom = -28.0
+texture = ExtResource("6_gdjiv")
+expand_mode = 3
+
+[node name="Popup_Image4" type="TextureRect" parent="Panel" unique_id=929943761]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_left = 325.0
+offset_top = -325.0
+offset_right = 771.1972
+offset_bottom = -28.0
+texture = ExtResource("7_g7fqi")
+expand_mode = 3
+
+[node name="Popup_Image5" type="TextureRect" parent="Panel" unique_id=1351839938]
+visible = false
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 0
+offset_left = 325.0
+offset_top = -325.0
+offset_right = 771.1972
+offset_bottom = -28.0
+texture = ExtResource("8_2ehe5")
+expand_mode = 3
 
 [node name="Timer" type="Timer" parent="." unique_id=907624875]
 wait_time = 0.05
