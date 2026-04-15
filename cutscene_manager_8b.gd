@@ -10,6 +10,8 @@ extends Node
 @export var hitam_path : NodePath
 @export var confirm_ui_path : NodePath
 @export var continue_scene_path : NodePath
+@export var item_food_ui_path : NodePath
+@export var manok_pansoh_path : NodePath
 
 @export var ampong_start : Vector2 = Vector2(-146, 35)
 @export var amin_start : Vector2 = Vector2(-186, 51)
@@ -31,6 +33,7 @@ var phase: Phase = Phase.CUTSCENE
 @onready var continue_scene = get_node(continue_scene_path)
 @onready var yes_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/Yes")
 @onready var no_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/No")
+@onready var item_food_ui = get_node(item_food_ui_path)
 
 
 # ===============================
@@ -42,13 +45,12 @@ func _ready():
 	hitam.modulate.a = 1.0
 	confirm_ui.visible = false
 
-	print("yes_button: ", yes_button)  # ← add
-	print("no_button: ", no_button)    # ← add
-
 	yes_button.pressed.connect(_on_confirm_yes)
 	no_button.pressed.connect(_on_confirm_no)
+	print("buttons connected!")
 
-	print("buttons connected!")      
+	var item = get_node(manok_pansoh_path)  # use export path
+	item.item_interacted.connect(_on_item_interacted)
 
 	ampong.position = ampong_start
 	amin.position = amin_start
@@ -59,6 +61,10 @@ func _ready():
 
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
+
+func _on_item_interacted(item_name, description, texture):
+	item_food_ui.show_item(item_name, description, texture)
+	ampong.can_move = false
 
 # ===============================
 #OPENING - fade in langsung tanpa narasi

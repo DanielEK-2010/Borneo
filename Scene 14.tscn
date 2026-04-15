@@ -592,7 +592,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rvodc"]
-radius = 21.377558
+radius = 14.035668
 
 [node name="Node2D" type="Node2D" unique_id=770890173]
 
@@ -732,6 +732,7 @@ size_flags_horizontal = 6
 size_flags_vertical = 6
 
 [node name="MinigameWriting" parent="." unique_id=824226200 instance=ExtResource("16_h5vh1")]
+layer = 101
 visible = false
 
 [node name="confirm_ui" type="CanvasLayer" parent="." unique_id=1755402280]
