@@ -20,7 +20,6 @@ corner_radius_bottom_left = 10
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=1713225047]
 layer = 10
-visible = false
 script = ExtResource("1_2x5cq")
 
 [node name="Panel" type="Panel" parent="." unique_id=903280675]
