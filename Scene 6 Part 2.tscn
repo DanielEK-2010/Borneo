@@ -1,20 +1,21 @@
 [gd_scene format=3 uid="uid://e5vo44ui730q"]
 
 [ext_resource type="Texture2D" uid="uid://c4eyl2d84lpy0" path="res://Map 6 - 8 (2).png" id="1_3g6vj"]
-[ext_resource type="Script" uid="uid://1cilcqyoowbo" path="res://CutsceneManager_6.gd" id="1_a5a42"]
+[ext_resource type="Script" uid="uid://b2tg3uyfq47gj" path="res://cutscene_manager_67.gd" id="1_v2r8r"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="2_3v1hg"]
-[ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="2_h47er"]
+[ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="2_v2r8r"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="3_2t1pi"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_3v1hg"]
-[ext_resource type="Script" uid="uid://doyvexpc4167d" path="res://Camera2d_6.gd" id="4_a5a42"]
-[ext_resource type="Script" uid="uid://dqeht2r2oghfi" path="res://Aminn_2.gd" id="5_a5a42"]
+[ext_resource type="Script" uid="uid://dw64xx10kc1lx" path="res://camera_7.gd" id="5_syh2o"]
+[ext_resource type="Script" uid="uid://ccsutt17fc286" path="res://Ampong_7.gd" id="6_7cu7m"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_yrbyw"]
-[ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="7_fjiid"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="9_l4erg"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="11_5r7ty"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_05s2a"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="13_m2c5r"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_p5ria"]
 [ext_resource type="Texture2D" uid="uid://osj43olyfh1d" path="res://yaxisscene6.png" id="15_syh2o"]
+[ext_resource type="Script" uid="uid://dv2kbemiad1nb" path="res://enter_rumah_panjang.gd" id="16_7cu7m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("2_3v1hg")
@@ -185,7 +186,13 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yrbyw"]
-radius = 7.07
+radius = 9.486833
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2r8r"]
+size = Vector2(18, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7cu7m"]
+size = Vector2(21, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_2t1pi")
@@ -411,7 +418,6 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5r7ty"]
-radius = 7.071068
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3f77f"]
 atlas = ExtResource("6_yrbyw")
@@ -582,37 +588,38 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m2c5r"]
-radius = 7.07
+radius = 10.440307
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4erg"]
+size = Vector2(0.101299524, 0.002442504)
 
 [node name="Scene6" type="Node2D" unique_id=2068975585]
 
 [node name="CutsceneManager_6" type="Node" parent="." unique_id=795510504]
-script = ExtResource("1_a5a42")
+script = ExtResource("1_v2r8r")
 ampong_path = NodePath("../Ampong")
 amin_path = NodePath("../Aminn")
 an_path = NodePath("../An")
 camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
-narration_ui_path = NodePath("../NarrationUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=838830463]
 top_level = true
 y_sort_enabled = true
-position = Vector2(275, -83)
+position = Vector2(-21, 194)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("7_fjiid")
+script = ExtResource("2_v2r8r")
+player_path = NodePath("../Aminn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="An" unique_id=673643557]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_a5a42")
 animation = &"Idle_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="An" unique_id=1470557898]
-position = Vector2(-81, 29)
 shape = SubResource("CircleShape2D_yrbyw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1281065796]
@@ -623,59 +630,103 @@ texture = ExtResource("1_3g6vj")
 [node name="StaticBody2D" type="StaticBody2D" parent="Sprite2D" unique_id=720810183]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=10186683]
-polygon = PackedVector2Array(-256, -197, 1, -197, 1, -86, 5, -86, 5, -156, 6, -208, 1, -208, -256, -208)
+polygon = PackedVector2Array(-256, -197, 1, -197, 1, -86, 2, -86, 2, -208, 1, -208, -256, -208)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=501002901]
 position = Vector2(0, -1)
-polygon = PackedVector2Array(21, -85, 25, -85, 25, -196, 256, -196, 292, -196, 293, -284, -290, -281, -291, -189, -256, -197, -256, -256, 256, -255, 256, -207, 20, -207)
+polygon = PackedVector2Array(24, -85, 25, -85, 25, -196, 256, -196, 292, -196, 293, -284, -290, -281, -291, -189, -256, -197, -256, -256, 256, -255, 256, -207, 24, -207)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Sprite2D/StaticBody2D" unique_id=888341779]
 polygon = PackedVector2Array(-256, -198, -256, 145, 256, 145, 256, -197, 392, -195, 391, 254, -360, 255, -357, -178)
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1652344702]
+position = Vector2(-36, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1461082087]
+position = Vector2(-79, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1215577028]
+position = Vector2(-119, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=710466195]
+position = Vector2(147, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=961909466]
+position = Vector2(106, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=914985057]
+position = Vector2(64, -136)
+shape = SubResource("RectangleShape2D_v2r8r")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=537423605]
+position = Vector2(42.5, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1632911082]
+position = Vector2(147, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=963943230]
+position = Vector2(246, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1857980849]
+position = Vector2(-246, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=224813464]
+position = Vector2(-129, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="Sprite2D/StaticBody2D" unique_id=1003408886]
+position = Vector2(-16, -166)
+shape = SubResource("RectangleShape2D_7cu7m")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=844655027]
+zoom = Vector2(4, 4)
 limit_left = -265
 limit_top = -254
 limit_right = 246
 limit_bottom = 147
 editor_draw_limits = true
-script = ExtResource("4_a5a42")
+script = ExtResource("5_syh2o")
+ampong_path = NodePath("../Ampong")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1823752737]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-205, -45)
+position = Vector2(2, -73)
 safe_margin = 0.2
-script = ExtResource("2_h47er")
-speed = 40
+script = ExtResource("6_7cu7m")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=203985973]
 texture_filter = 1
-position = Vector2(-21, -28)
 sprite_frames = SubResource("SpriteFrames_qxxtq")
 animation = &"Walk_Down"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=38518954]
-position = Vector2(-21, -9)
 shape = SubResource("CircleShape2D_5r7ty")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1042302543]
 top_level = true
 y_sort_enabled = true
-position = Vector2(-166, -83)
+position = Vector2(25, 194)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("5_a5a42")
+script = ExtResource("9_l4erg")
 player_path = NodePath("../Ampong")
-speed = 40
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1626754831]
 texture_filter = 1
-position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_05s2a")
 animation = &"Walk_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1425106145]
-position = Vector2(-81, 29)
 shape = SubResource("CircleShape2D_m2c5r")
 
 [node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("11_5r7ty")]
@@ -710,3 +761,16 @@ y_sort_enabled = true
 texture_filter = 1
 position = Vector2(-10, 2)
 texture = ExtResource("15_syh2o")
+
+[node name="EnterRumahPanjang" type="Area2D" parent="." unique_id=1792862512]
+position = Vector2(-40, 110)
+scale = Vector2(315.61063, 20839.27)
+script = ExtResource("16_7cu7m")
+cutscene_manager_67_path = NodePath("../CutsceneManager_6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterRumahPanjang" unique_id=1109623145]
+position = Vector2(0.14574924, -0.017994871)
+scale = Vector2(3.0808973, 1.0182723)
+shape = SubResource("RectangleShape2D_l4erg")
+
+[connection signal="body_entered" from="EnterRumahPanjang" to="EnterRumahPanjang" method="_on_body_entered"]

@@ -3,11 +3,11 @@
 [ext_resource type="Script" uid="uid://1cilcqyoowbo" path="res://CutsceneManager_6.gd" id="1_llw12"]
 [ext_resource type="Script" uid="uid://b30mirgridk26" path="res://An_2.gd" id="2_1tf2u"]
 [ext_resource type="Texture2D" uid="uid://cxhldpidqcxc0" path="res://Shiraishi.png" id="3_4nxhj"]
-[ext_resource type="Script" uid="uid://doyvexpc4167d" path="res://Camera2d_6.gd" id="4_nx0tv"]
+[ext_resource type="Script" uid="uid://dw64xx10kc1lx" path="res://camera_7.gd" id="4_1tf2u"]
 [ext_resource type="Script" uid="uid://bdlybq3xm6nc" path="res://Ampong_2.gd" id="5_ceohy"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="6_xnkw2"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="7_6vevl"]
-[ext_resource type="Script" uid="uid://dqeht2r2oghfi" path="res://Aminn_2.gd" id="8_pcns4"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="8_1tf2u"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="9_suh4q"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="10_6y2nq"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="11_p3y42"]
@@ -620,12 +620,13 @@ animation = &"Idle_Right"
 shape = SubResource("CircleShape2D_yrbyw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=844655027]
-limit_left = -265
+zoom = Vector2(4, 4)
+limit_left = -256
 limit_top = -254
-limit_right = 246
+limit_right = 257
 limit_bottom = 147
 editor_draw_limits = true
-script = ExtResource("4_nx0tv")
+script = ExtResource("4_1tf2u")
 ampong_path = NodePath("../Ampong")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1823752737]
@@ -650,9 +651,7 @@ y_sort_enabled = true
 position = Vector2(0, 16)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("8_pcns4")
-player_path = NodePath("../Ampong")
-speed = 40
+script = ExtResource("8_1tf2u")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1626754831]
 texture_filter = 1

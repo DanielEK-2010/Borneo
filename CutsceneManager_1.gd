@@ -44,6 +44,9 @@ func _ready():
 # OPENING — fade in
 # ===============================
 func start_opening():
+	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
+	amin.get_node("AnimatedSprite2D").play("Idle_Up")
+
 	var tween_in = create_tween()
 	tween_in.tween_property(hitam, "modulate:a", 0.0, 1.5)
 	await tween_in.finished
@@ -105,7 +108,7 @@ func _smooth_to_ampong():
 
 	await get_tree().process_frame
 	var tween2 = create_tween()
-	tween2.tween_property(cam, "position", Vector2.ZERO, 0.3)\
+	tween2.tween_property(cam, "position", Vector2.ZERO, 3.0)\
 		  .set_trans(Tween.TRANS_SINE)
 	await tween2.finished
 
@@ -117,10 +120,10 @@ func _smooth_to_ampong():
 func start_dialog_intro():
 	phase = Phase.DIALOG
 	dialogue_ui.start_dialogue([
-		{"name": "Amin",   "text": "Indah sekali pagi ini ya, Pong."},
-		{"name": "Ampong", "text": "Iya, suasananya tenang sekali."},
-		{"name": "Amin",   "text": "Eh, ayo ke jembatan Kapuas! Sudah lama kita tidak ke sana."},
-		{"name": "Ampong", "text": "Boleh! Ayo!"},
+		{"name": "Amin",   "emotion": 1, "text": "Indah sekali pagi ini ya, Pong."},
+		{"name": "Ampong", "emotion": 1, "text": "Iya, suasananya tenang sekali."},
+		{"name": "Amin", "emotion": 1,   "text": "Eh, ayo ke jembatan Kapuas! Sudah lama kita tidak ke sana."},
+		{"name": "Ampong", "emotion": 1, "text": "Boleh! Ayo!"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_dialogue_finished, CONNECT_ONE_SHOT)
 

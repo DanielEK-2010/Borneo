@@ -600,6 +600,10 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+ampong_start = null
+amin_start = null
+an_spawn = null
+an_target = null
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=719237354]
 top_level = true

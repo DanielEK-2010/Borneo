@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://c32rbmda1ina5" path="res://Ampong_1.gd" id="6_hpdh7"]
 [ext_resource type="Texture2D" uid="uid://cg8sl4hmyisof" path="res://Ampong final.png" id="8_ibt8b"]
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="9_0gon3"]
-[ext_resource type="Script" uid="uid://cq81gj8bwvws2" path="res://Aminn_1.gd" id="9_18mi4"]
+[ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="10_0gon3"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="11_ryq7f"]
 [ext_resource type="Script" uid="uid://c37e8bsnye4y8" path="res://Transition_1.gd" id="11_uhspm"]
 [ext_resource type="Script" uid="uid://dx6gtypdify8t" path="res://Camera2d_1.gd" id="12_0gon3"]
@@ -240,7 +240,6 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dwbse"]
-radius = 7.071068
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cn7gr"]
 atlas = ExtResource("11_ryq7f")
@@ -411,7 +410,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pkg7o"]
-radius = 7.07
+radius = 10.049875
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jbu08"]
 size = Vector2(0.144, 0.006)
@@ -443,40 +442,38 @@ script = ExtResource("6_11nrn")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=2006280069]
 top_level = true
-position = Vector2(59, -60)
+z_index = 1
+position = Vector2(36, -86)
 safe_margin = 0.2
 script = ExtResource("6_hpdh7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ampong" unique_id=280096390]
 texture_filter = 1
-position = Vector2(-21, -28)
 sprite_frames = SubResource("SpriteFrames_bh8nc")
 animation = &"Walk_Up"
 frame = 2
 frame_progress = 0.7587275
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ampong" unique_id=531494243]
-position = Vector2(-21, -27)
 shape = SubResource("CircleShape2D_dwbse")
 
 [node name="Aminn" type="CharacterBody2D" parent="." unique_id=1093098323]
 top_level = true
+visibility_layer = 3
 y_sort_enabled = true
-position = Vector2(135, -98)
+position = Vector2(61, -85)
 collision_layer = 2
 safe_margin = 1.0
-script = ExtResource("9_18mi4")
+script = ExtResource("10_0gon3")
 player_path = NodePath("../Ampong")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Aminn" unique_id=1003950108]
 texture_filter = 1
-position = Vector2(-80, 11)
 sprite_frames = SubResource("SpriteFrames_1ew0l")
 animation = &"Walk_Up"
 frame_progress = 0.122630835
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aminn" unique_id=1912796546]
-position = Vector2(-80, 11)
 shape = SubResource("CircleShape2D_pkg7o")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=106888514]
@@ -543,13 +540,14 @@ shape = SubResource("RectangleShape2D_ryq7f")
 polygon = PackedVector2Array(-450, -21, -205, -21, -205, -137, 52, -137, 52, 67, -450, 68, -450, -19, -536, -12, -529, 235, 140, 243, 125, -315, -428, -316)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1114394835]
-polygon = PackedVector2Array(-147, -53, -147, -57, 50, -57, 50, -53)
+polygon = PackedVector2Array(-147, -49, -147, -57, -141.83777, -57.000004, -142, -68, -89, -68, -76, -68, -23, -68, -10, -68, 43, -68, 43, -57, 50, -57, 51, -49)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=207127128]
 polygon = PackedVector2Array(45, -63, 45, -66, 94, -66, 94, -63)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=987959622]
 top_level = true
+z_index = 2
 y_sort_enabled = true
 texture_filter = 1
 texture = ExtResource("15_0gon3")

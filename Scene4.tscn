@@ -412,6 +412,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nfbki"]
+
 [node name="Scene4" type="Node2D" unique_id=561409677]
 
 [node name="CutsceneManager_4" type="Node" parent="." unique_id=449143956]
@@ -423,7 +425,6 @@ dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
 walk_target = Vector2(0, -60)
-an_position = Vector2(80, 40)
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1901012365]
 top_level = true
@@ -440,7 +441,7 @@ shape = SubResource("CircleShape2D_ivemq")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=1474513226]
 top_level = true
-position = Vector2(80, 60)
+position = Vector2(243, 53)
 collision_layer = 2
 safe_margin = 1.0
 script = ExtResource("5_ff78r")
@@ -461,6 +462,12 @@ texture_filter = 1
 position = Vector2(-81, 9)
 sprite_frames = SubResource("SpriteFrames_nfbki")
 animation = &"Idle_Down"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="An" unique_id=1865668839]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="An/StaticBody2D" unique_id=19497414]
+position = Vector2(-81, 8)
+shape = SubResource("CircleShape2D_nfbki")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990731006]
 zoom = Vector2(3, 3)
