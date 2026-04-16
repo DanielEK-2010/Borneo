@@ -49,8 +49,6 @@ func _ready():
 	no_button.pressed.connect(_on_confirm_no)
 	print("buttons connected!")
 
-	var item = get_node(manok_pansoh_path)  # use export path
-
 	ampong.position = ampong_start
 	amin.position = amin_start
 	an.position = an_start
@@ -60,7 +58,6 @@ func _ready():
 
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
-
 # ===============================
 #OPENING - fade in langsung tanpa narasi
 # ===============================
@@ -117,18 +114,17 @@ func _on_tumpi_finished():
 	an.start_follow()
 	quest_ui.show_quest("Jelajahi rumah Radank")
 
+	var item = get_node(manok_pansoh_path)
 	item.item_interacted.connect(_on_item_interacted)
+	item_food_ui.panel_closed.connect(_on_panel_closed)
 
-func _on_item_interacted():
+func _on_item_interacted(item_name, description, texture):
 	if phase != Phase.PLAYER_CONTROL:
 		return
-	item_food_ui.show_item()
+	item_food_ui.show_item(item_name, description, texture)
 	ampong.can_move = false
 
-	item.item_closed.connect(_on_item_closed)
-
-func _on_item_closed():
-	item_food_ui.visible = false
+func _on_panel_closed():
 	ampong.can_move = true
 # ===============================
 # TRIGGER - dipanggil dari ContinueScene.gd
