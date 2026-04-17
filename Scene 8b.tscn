@@ -20,6 +20,8 @@
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="18_11mu1"]
 [ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="19_4ythr"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="20_4ythr"]
+[ext_resource type="Texture2D" uid="uid://0u5g85ckr0is" path="res://dayak king baba.png" id="21_s4n5c"]
+[ext_resource type="Texture2D" uid="uid://dkbqomqqwnp0m" path="res://king bibinge.png" id="22_m068p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_ot5gu")
@@ -765,6 +767,99 @@ size = Vector2(0.05451159, 0.0035655024)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lylqo"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5qpo"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m3ook"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4kqh"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_atcbr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w5qpo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m3ook")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4kqh")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3erue"]
+radius = 12.0415945
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb4tx"]
+atlas = ExtResource("22_m068p")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s365h"]
+atlas = ExtResource("22_m068p")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsbg8"]
+atlas = ExtResource("22_m068p")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_caun1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jb4tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s365h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wsbg8")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx7p0"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljshc"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jo04"]
+atlas = ExtResource("21_s4n5c")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_37kkg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx7p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljshc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jo04")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_krfa0"]
+radius = 12.0
+
 [node name="Scene 8" type="Node2D" unique_id=1286635990]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=12529876]
@@ -866,10 +961,6 @@ confirm_ui_path = NodePath("../confirm_ui")
 continue_scene_path = NodePath("../ContinueScene")
 item_food_ui_path = NodePath("../Item_food_ui")
 manok_pansoh_path = NodePath("../Manok_pansoh")
-ampong_start = null
-amin_start = null
-an_start = null
-nenek_ampong_start = null
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_w5qpo")]
 visible = false
@@ -1004,5 +1095,39 @@ text = "bro
 layout_mode = 2
 text = "verry yummy pls try "
 fit_content = true
+
+[node name="NPC_KingBaba" type="CharacterBody2D" parent="." unique_id=1681628492]
+position = Vector2(-85, -38)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_KingBaba" unique_id=1932157821]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_atcbr")
+animation = &"Idle_Down"
+frame_progress = 0.34115186
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBaba" unique_id=1919513131]
+shape = SubResource("CircleShape2D_3erue")
+
+[node name="NPC_KingBibinge" type="CharacterBody2D" parent="." unique_id=504418559]
+position = Vector2(2, -38)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_KingBibinge" unique_id=1202659832]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_caun1")
+animation = &"Idle_Down"
+frame_progress = 0.14057314
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBibinge" unique_id=1526289555]
+shape = SubResource("CircleShape2D_3erue")
+
+[node name="NPC_KingBaba2" type="CharacterBody2D" parent="." unique_id=1777521059]
+position = Vector2(68, 52)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_KingBaba2" unique_id=974308993]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_37kkg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBaba2" unique_id=601034370]
+shape = SubResource("CircleShape2D_krfa0")
 
 [connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]

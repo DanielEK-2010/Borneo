@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cw13ujhq1i5me"]
 
 [ext_resource type="Script" uid="uid://c4re4n6nsortx" path="res://minigame_dress_up.gd" id="1_612jc"]
+[ext_resource type="Texture2D" uid="uid://c8s46n23l26kg" path="res://AN DRESS UP! BGBGBG.png" id="2_1r14b"]
 
 [node name="DressUpScene" type="Node2D" unique_id=2031791509]
 script = ExtResource("1_612jc")
@@ -85,6 +86,10 @@ offset_bottom = 8.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="AnDressUp!Bgbgbg" type="Sprite2D" parent="." unique_id=1310062415]
+position = Vector2(967, 970)
+texture = ExtResource("2_1r14b")
 
 [connection signal="pressed" from="UI/VBoxContainer/TopSelector/TopLeft" to="." method="_on_top_left_pressed"]
 [connection signal="pressed" from="UI/VBoxContainer/TopSelector/TopRight" to="." method="_on_top_right_pressed"]
