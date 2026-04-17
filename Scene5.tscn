@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="13_tyu72"]
 [ext_resource type="Texture2D" uid="uid://cc3ojmjp8t3ui" path="res://Map 5.png" id="14_5dr5i"]
 [ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="15_mwr5c"]
+[ext_resource type="Texture2D" uid="uid://dkwflrdg3giti" path="res://ILLUSTRATION TRES.png" id="17_vvnwh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_xeb2q")
@@ -600,10 +601,7 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
-ampong_start = null
-amin_start = null
-an_spawn = null
-an_target = null
+illustration_path = NodePath("../Illustration/TextureRect")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=719237354]
 top_level = true
@@ -725,3 +723,18 @@ shape = SubResource("RectangleShape2D_mwr5c")
 top_level = true
 texture_filter = 1
 texture = ExtResource("15_mwr5c")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=710148380]
+
+[node name="Illustration" type="CanvasLayer" parent="." unique_id=1292762854]
+layer = 5
+
+[node name="TextureRect" type="TextureRect" parent="Illustration" unique_id=1708356543]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_vvnwh")
+expand_mode = 3

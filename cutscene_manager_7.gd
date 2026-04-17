@@ -8,6 +8,14 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var king_bibinge2_path : NodePath
+@export var king_bibinge3_path : NodePath
+@export var npc_kingbibinge2_path : NodePath
+@export var king_bibinge4_path : NodePath
+@export var king_baba2_path : NodePath
+@export var king_baba3_path : NodePath
+@export var king_baba4_path : NodePath
+@export var npc_kingbaba2_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 140)
 @export var ampong_target : Vector2 = Vector2(0, 23)
@@ -33,6 +41,14 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var king_bibinge2 = get_node(king_bibinge2_path)
+@onready var king_bibinge3 = get_node(king_bibinge3_path)
+@onready var npc_kingbibinge2 = get_node(npc_kingbibinge2_path)
+@onready var king_bibinge4 = get_node(king_bibinge4_path)
+@onready var king_baba2 = get_node(king_baba2_path)
+@onready var king_baba3 = get_node(king_baba3_path)
+@onready var king_baba4 = get_node(king_baba4_path)
+@onready var npc_kingbaba2 = get_node(npc_kingbaba2_path)
 
 # ===============================
 #READY
@@ -55,6 +71,23 @@ func _ready():
 #OPENING - fade in langsung tanpa narasi
 # ===============================
 func start_opening():
+	nenek_ampong.get_node("AnimatedSprite2D").play("Idle_Down")
+	npc_kingbaba2.get_node("AnimatedSprite2D").play("default")
+	npc_kingbibinge2.get_node("AnimatedSprite2D").play("Idle_Down")
+
+	king_bibinge2.get_node("AnimatedSprite2D").flip_h = true
+	king_bibinge2.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	king_bibinge3.get_node("AnimatedSprite2D").play("Idle_Right")
+	king_bibinge4.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	king_baba2.get_node("AnimatedSprite2D").flip_h = true
+	king_baba2.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	king_baba3.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	king_baba4.get_node("AnimatedSprite2D").flip_h = true
+	king_baba4.get_node("AnimatedSprite2D").play("Idle_Right")
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -87,8 +120,6 @@ func start_opening():
 	await tween3.finished
 
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
-	
-	nenek_ampong.get_node("AnimatedSprite2D").play("Idle_Down")
 
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_rumah_panjang1()
@@ -216,7 +247,7 @@ func _on_makanan_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Pergi ke sebelah kanan untuk menuju dapur dan memasak lebih banyak tumpi")
+	quest_ui.show_quest("Pergi ke dapur di sebelah kanan")
 
 # ===============================
 # TRIGGER - dipanggil dari ExitToKitchen.gd

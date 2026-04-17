@@ -63,3 +63,6 @@ func play_idle():
 	else:
 		sprite.flip_h = false
 		sprite.play("Idle_" + last_direction.capitalize())
+
+func stop_follow():
+	follow_mode = false

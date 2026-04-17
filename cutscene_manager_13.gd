@@ -9,9 +9,18 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var npc1_path : NodePath
+@export var npc2_path : NodePath
+@export var npc3_path : NodePath
+@export var npc4_path : NodePath
+@export var npc5_path : NodePath
+@export var npc1a_path : NodePath
+@export var npc1a2_path : NodePath
+@export var npc1a3_path : NodePath
+@export var npc1a4_path : NodePath
 
 @export var cam_target : Vector2 = Vector2(87, -85)
-@export var ampong_spawn : Vector2 = Vector2(0, 141)
+@export var ampong_spawn : Vector2 = Vector2(0, 160)
 @export var ampong_target : Vector2 = Vector2(0, -7)
 @export var amin_spawn : Vector2 = Vector2(0, 160)
 @export var amin_target : Vector2 = Vector2(17, -1)
@@ -34,6 +43,15 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var npc1 = get_node(npc1_path)
+@onready var npc2 = get_node(npc2_path)
+@onready var npc3 = get_node(npc3_path)
+@onready var npc4 = get_node(npc4_path)
+@onready var npc5 = get_node(npc5_path)
+@onready var npc1a = get_node(npc1a_path)
+@onready var npc1a2 = get_node(npc1a2_path)
+@onready var npc1a3 = get_node(npc1a3_path)
+@onready var npc1a4 = get_node(npc1a4_path)
 
 # ===============================
 #READY
@@ -57,6 +75,16 @@ func _ready():
 #OPENING - fade in langsung tanpa narasi
 # ===============================
 func start_opening():
+	npc1.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc2.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc3.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc4.get_node("AnimatedSprite2D").play("Idle_Up")
+	npc5.get_node("AnimatedSprite2D").play("Idle_Down")
+	npc1a.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc1a2.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc1a3.get_node("AnimatedSprite2D").play("Idle_Down")
+	npc1a4.get_node("AnimatedSprite2D").play("Idle_Up")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)

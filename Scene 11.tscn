@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="13_lj273"]
 [ext_resource type="Texture2D" uid="uid://dso3s2ftshihx" path="res://An Baju Kurung.png" id="15_akcx1"]
 [ext_resource type="Texture2D" uid="uid://croj3fs2avnww" path="res://Ibu Amin.png" id="16_akcx1"]
+[ext_resource type="Texture2D" uid="uid://bmqsbfgp3w2pr" path="res://IllustrationsTWOS.png" id="17_bv6lp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_v8511")
@@ -792,6 +793,7 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+illustration_path = NodePath("../Illustration/TextureRect")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("4_a0gx2")]
 
@@ -801,7 +803,7 @@ hitam_path = NodePath("../CanvasLayer/Hitam")
 script = ExtResource("7_d7iio")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=95953429]
-layer = 10
+layer = 30
 
 [node name="Hitam" type="ColorRect" parent="CanvasLayer" unique_id=1489915550]
 visible = false
@@ -886,3 +888,16 @@ shape = SubResource("CircleShape2D_4flyy")
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_bv6lp")
 animation = &"Walk_Up"
+
+[node name="Illustration" type="CanvasLayer" parent="." unique_id=263164554]
+layer = 5
+
+[node name="TextureRect" type="TextureRect" parent="Illustration" unique_id=98304218]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("17_bv6lp")
+expand_mode = 3

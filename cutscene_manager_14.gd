@@ -8,6 +8,12 @@ extends Node
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
 @export var confirm_ui_path : NodePath
+@export var illustration_path : NodePath
+@export var ibu_an_path : NodePath
+@export var ayah_an_path : NodePath
+@export var npc1_path : NodePath
+@export var npc1a_path : NodePath
+@export var npc1a2_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 255)
 @export var ampong_target : Vector2 = Vector2(0, 219)
@@ -35,6 +41,12 @@ var phase: Phase = Phase.CUTSCENE
 @onready var confirm_ui = get_node(confirm_ui_path)
 @onready var yes_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/Yes")
 @onready var no_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/No")
+@onready var illustration = get_node(illustration_path)
+@onready var ibu_an = get_node(ibu_an_path)
+@onready var ayah_an = get_node(ayah_an_path)
+@onready var npc1 = get_node(npc1_path)
+@onready var npc1a = get_node(npc1a_path)
+@onready var npc1a2 = get_node(npc1a2_path)
 
 @export var writing_scene : PackedScene
 
@@ -68,6 +80,15 @@ func _ready():
 #OPENING - fade in langsung tanpa narasi
 # ===============================
 func start_opening():
+	ibu_an.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	npc1.get_node("AnimatedSprite2D").flip_h = true
+	npc1.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	ayah_an.get_node("AnimatedSprite2D").play("Idle_Down")
+	npc1a.get_node("AnimatedSprite2D").play("Idle_Up")
+	npc1a2.get_node("AnimatedSprite2D").play("Idle_Right")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -156,13 +177,17 @@ func _comeherefood():
 # ===============================
 func start_dialog_makan_makan():
 	dialogue_ui.start_dialogue([
-		{"name": "An", "emotion": 1, "text": "Ini kue keranjang, melambangkan peningkatan kehidupan."},
-		{"name": "An", "emotion": 1, "text": "Ini kue bulan untuk kebersamaan."},
-		{"name": "An", "emotion": 1, "text": "Ini lek tau suan yang terbuat dari kacang hijau yang telah dikupas."},
-		{"name": "An", "emotion": 1, "text": "Dan ini... dumplings! Bentuknya seperti emas kuno, jadi melambangkan kemakmuran!"},
+		{"name": "An", "emotion": 1, "text": "Ini kue keranjang, melambangkan peningkatan kehidupan.",
+		"popup": preload("res://Kue Keranjang.webp")},
+		{"name": "An", "emotion": 1, "text": "Ini kue bulan untuk kebersamaan.",
+		"popup": preload("res://Kue Bulan Ponti.webp")},
+		{"name": "An", "emotion": 1, "text": "Ini lek tau suan yang terbuat dari kacang hijau yang telah dikupas.",
+		"popup": preload("res://Lek Tau Suan.jpg")},
+		{"name": "An", "emotion": 1, "text": "Dan ini... choi pan! Yang berasal dari bahasa Hakka yang artinya [i]kue berisi sayuran[/i]",
+		"popup": preload("res://Choi Pan2.webp")},
 		{"name": "Ampong", "emotion": 1, "text": "Enak! Lembut!"},
 		{"name": "An", "emotion": 1, "text": "Makanlah yang banyak! Akan kuceritakan yang lain"},
-		{"name": "An", "emotion": 1, "text": "Kalian kalau mau lihat-lihat rumahku juga boleh!"}
+		{"name": "An", "emotion": 1, "text": "Kalau mau, kalian juga boleh lihat-lihat rumahku!"}
 	])
 	dialogue_ui.dialogue_finished.connect(_on_makan_makan_finished, CONNECT_ONE_SHOT)
 
@@ -262,13 +287,6 @@ func _on_lampion_finished():
 	start_minigame_writing()  # ← langsung ke minigame, bukan transition dulu
 
 func start_minigame_writing():
-	# Fade ke hitam transparan dulu
-	hitam.modulate.a = 0.0
-	hitam.visible = true
-	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 0.6, 1.0)  # ← 0.6 bukan 1.0, supaya scene keliatan di belakang
-	await tween.finished
-
 	# Instantiate minigame di atas scene
 	var writing = writing_scene.instantiate()
 	get_tree().current_scene.add_child(writing)
@@ -285,12 +303,6 @@ func _on_writing_done(text: String):
 	
 	# Simpan teks kalau perlu
 	print("Harapan ditulis: ", text)
-	
-	# Fade hitam hilang lalu lanjut
-	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 0.0, 1.0)
-	await tween.finished
-	hitam.visible = false
 
 	start_dialog_ending()
 
@@ -322,6 +334,26 @@ func start_dialog_ending2():
 	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 1, "text": "Ampong, Amin... aku ingin bilang sesuatu..."},
 		{"name": "Ampong dan Amin", "text": "Apa, An?"},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_ending2_finished, CONNECT_ONE_SHOT)
+
+# ===============================
+# ENDING
+# ===============================
+func start_ending():
+	illustration.modulate.a = 0.0
+	illustration.visible = true
+	var tween = create_tween()
+	tween.tween_property(illustration, "modulate:a", 1.0, 1.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	start_dialog_ending3()
+
+# ===============================
+# ENDING
+# ===============================
+func start_dialog_ending3():
+	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 3, "text": "Terima kasih... sudah mengajariku... bahwa berbeda itu bukan salah."},
 		{"name": "An", "emotion": 3, "text": "Terima kasih... sudah menjadi keluargaku."},
 		{"name": "An", "emotion": 1, "text": "Kalian... menyelamatkan hidupku."},

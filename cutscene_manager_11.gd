@@ -8,6 +8,7 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var illustration_path : NodePath
 
 @export var ampong_start : Vector2 = Vector2(-61, 29)
 @export var ampong_start2 : Vector2 = Vector2(-64, 39)
@@ -30,6 +31,7 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var illustration = get_node(illustration_path)
 
 # ===============================
 #READY
@@ -87,9 +89,11 @@ func start_dialog_openingg():
 		{"name": "Ibu Amin", "text": "Karena setiap budaya punya cara sendiri untuk menunjukkan cinta, An… "},
 		{"name": "Ibu Amin", "text": "Oh iya Amin, selagi kita semua disini, ceritakan lah tentang Robo-Robo"},
 		{"name": "Ampong", "emotion": 0, "text": "Robo-robo? Apa itu?"},
-		{"name": "Amin", "emotion": 0, "text": "Robo-robo itu adalah doa tolak bala, terus kami makan saprahan"},
+		{"name": "Amin", "emotion": 0, "text": "Robo-robo itu adalah doa tolak bala, terus kami makan saprahan",
+		"popup": preload("res://Robo robo.jpg")},
 		{"name": "An", "emotion": 0, "text": "Saprahan..? Apa itu?"},
-		{"name": "Amin", "emotion": 0, "text": "Saprahan itu makan bersama di luar rumah, saling berbicara dengan satu sama lain… mempererat hubungan dengan keluarga deh. Banyak lomba-lomba dan penampilan juga!"},
+		{"name": "Amin", "emotion": 0, "text": "Saprahan itu makan bersama di luar rumah, saling berbicara dengan satu sama lain… mempererat hubungan dengan keluarga deh. Banyak lomba-lomba dan penampilan juga!",
+		"popup": preload("res://Saprahan.jpg")},
 		{"name": "Ampong", "emotion": 1, "text": "Wih! Mirip Naik Dango dong, haha!"},
 		{"name": "Ibu Amin", "text": " Baiklah, ibu masuk dulu ya, kalian disini saja."},
 		{"name": "Amin", "emotion": 1, "text": "Baik bu"},
@@ -141,14 +145,38 @@ func start_dialog_wellwellwell():
 	dialogue_ui.start_dialogue([
 		{"name": "Amin", "emotion": 3, "text": "An... kamu bahagia?"},
 		{"name": "An", "emotion": 0, "text": "..."},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_wellwellwell_finished, CONNECT_ONE_SHOT)
+
+func _on_wellwellwell_finished():
+	await get_tree().create_timer(0.5).timeout
+	_bro()
+
+# ===============================
+# BRO
+# ===============================
+func _bro():
+	illustration.modulate.a = 0.0
+	illustration.visible = true
+	var tween = create_tween()
+	tween.tween_property(illustration, "modulate:a", 1.0, 1.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	_bro2()
+
+# ===============================
+# BRO
+# ===============================
+func _bro2():
+	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 1, "text": "Iya... untuk pertama kalinya... aku merasa... bahagia."},
 		{"name": "An", "emotion": 1, "text": "Terima kasih... terima kasih sudah... menerima aku..."},
 		{"name": "Ampong", "emotion": 1, "text": "Kamu bagian dari kami sekarang, An!"},
 		{"name": "Amin", "emotion": 1, "text": "Selamanya."},
 	])
-	dialogue_ui.dialogue_finished.connect(_on_wellwellwell_finished, CONNECT_ONE_SHOT)
+	dialogue_ui.dialogue_finished.connect(_on_bro2_finished, CONNECT_ONE_SHOT)
 
-func _on_wellwellwell_finished():
+func _on_bro2_finished():
 	await get_tree().create_timer(0.5).timeout
 	_transition_closing()
 
@@ -159,7 +187,7 @@ func _transition_closing():
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
+	tween.tween_property(hitam, "modulate:a", 1.0, 3.0)
 	await tween.finished
 
 	get_tree().change_scene_to_file("res://Scene 12.tscn")

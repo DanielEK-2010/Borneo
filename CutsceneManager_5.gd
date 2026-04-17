@@ -7,6 +7,7 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var illustration_path : NodePath
 
 @export var ampong_start : Vector2 = Vector2(-20, 30)
 @export var amin_start : Vector2 = Vector2(20, 25)
@@ -20,6 +21,7 @@ extends Node
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var illustration = get_node(illustration_path)
 
 # ===============================
 # READY
@@ -133,6 +135,28 @@ func start_dialog_mancing():
 		{"name": "Amin",   "text": "Iya deh, lain kali ajarin ya."},
 		{"name": "Ampong", "text": "An nggak dapat apa-apa juga ya? Gimana, tadi seru ga?"},
 		{"name": "An",     "text": "Iya… Seru."},
+	])
+	dialogue_ui.dialogue_finished.connect(_on_mancing_finished, CONNECT_ONE_SHOT)
+
+func _on_mancing_finished():
+	await get_tree().create_timer(0.5).timeout
+	_mancing_illustration()
+# ===============================
+# DIALOG MANCING ILLUSTRATION — dipanggil setelah balik dari minigame
+# ===============================
+func _mancing_illustration():
+	illustration.modulate.a = 0.0
+	illustration.visible = true
+	var tween = create_tween()
+	tween.tween_property(illustration, "modulate:a", 1.0, 1.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	_mancing_illustration2()
+# ===============================
+# DIALOG MANCING ILLUSTRATION — dipanggil setelah balik dari minigame
+# ===============================
+func _mancing_illustration2():
+	dialogue_ui.start_dialogue([
 		{"name": "Ampong", "text": "Karena kamu ikut hari ini, ikan ini untuk kamu aja!"},
 		{"name": "An",     "text": "Serius? Nggak perlu… Aku juga hanya melihat kalian, tidak membantu…"},
 		{"name": "Ampong", "text": "Tidak apa-apa, ini hadiah kamu ikut main sama kami!"},
@@ -141,9 +165,21 @@ func start_dialog_mancing():
 		{"name": "Ampong", "text": "Besok main lagi ya! Ketemuan di sini lagi!"},
 		{"name": "An",     "text": "… Baiklah… Terima kasih."},
 	])
-	dialogue_ui.dialogue_finished.connect(_on_mancing_finished, CONNECT_ONE_SHOT)
+	dialogue_ui.dialogue_finished.connect(_on_mancing_illustration2_finished, CONNECT_ONE_SHOT)
 
-func _on_mancing_finished():
+func _on_mancing_illustration2_finished():
+	await get_tree().create_timer(0.5).timeout
+	_mancing_illustration3()
+
+# ===============================
+# DIALOG MANCING ILLUSTRATION — dipanggil setelah balik dari minigame
+# ===============================
+func _mancing_illustration3():
+	var tween = create_tween()
+	tween.tween_property(illustration, "modulate:a", 0.0, 1.0)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	illustration.visible = false
 	_an_pulang()
 
 # ===============================

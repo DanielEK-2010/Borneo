@@ -13,6 +13,7 @@ func _ready():
 	ui_root.modulate.a = 0
 	var tween = create_tween()
 	tween.tween_property(ui_root, "modulate:a", 1.0, 0.5)
+	button.pressed.connect(_on_start_pressed)
 
 func _on_start_pressed() -> void:
 	var isi = text_edit.text.strip_edges()
@@ -21,5 +22,10 @@ func _on_start_pressed() -> void:
 		print("Belum isi!")
 		return
 
+	var tween = create_tween()
+	tween.tween_property(ui_root, "modulate:a", 0.0, 0.5)\
+		.set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	
 	emit_signal("done", isi)
 	queue_free()

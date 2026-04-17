@@ -48,7 +48,7 @@ func start_opening():
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	var tween = create_tween()
-	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
+	tween.tween_property(hitam, "modulate:a", 0.0, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
 	hitam.visible = false

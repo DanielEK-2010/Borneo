@@ -17,6 +17,9 @@
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_860xo"]
 [ext_resource type="Script" uid="uid://dbyxs6j0t37ej" path="res://exit_to_kitchen.gd" id="16_u0cis"]
 [ext_resource type="Texture2D" uid="uid://by65vf11ekp3s" path="res://Nenek Ampong.png" id="16_w2yap"]
+[ext_resource type="Script" uid="uid://ibika0ig04kb" path="res://king_bibinge_2.gd" id="18_k3pon"]
+[ext_resource type="Texture2D" uid="uid://dkbqomqqwnp0m" path="res://king bibinge.png" id="19_fiagc"]
+[ext_resource type="Texture2D" uid="uid://0u5g85ckr0is" path="res://dayak king baba.png" id="20_4xk6l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -759,6 +762,131 @@ radius = 10.049875
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w2yap"]
 size = Vector2(0.144, 0.006)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_atcbr"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3erue"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5x65"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kx2h4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_atcbr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3erue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5x65")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bqi80"]
+radius = 13.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jb4tx"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s365h"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsbg8"]
+atlas = ExtResource("19_fiagc")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r64n5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jb4tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s365h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wsbg8")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p1c44"]
+radius = 14.035668
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_caun1"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37kkg"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krfa0"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_si5ko"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_caun1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37kkg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krfa0")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx7p0"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljshc"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7jo04"]
+atlas = ExtResource("20_4xk6l")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k3pon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx7p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljshc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7jo04")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fiagc"]
+radius = 12.0
+
 [node name="Node2D" type="Node2D" unique_id=1807420953]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417485188]
@@ -854,6 +982,14 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+king_bibinge2_path = NodePath("../King_bibinge2")
+king_bibinge3_path = NodePath("../King_bibinge3")
+npc_kingbibinge2_path = NodePath("../NPC_KingBibinge2")
+king_bibinge4_path = NodePath("../King_bibinge4")
+king_baba2_path = NodePath("../King_baba2")
+king_baba3_path = NodePath("../King_baba3")
+king_baba4_path = NodePath("../King_baba4")
+npc_kingbaba2_path = NodePath("../NPC_KingBaba2")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_y7dix")]
 
@@ -904,5 +1040,96 @@ cutscene_manager_7_path = NodePath("../CutsceneManager_7")
 position = Vector2(0.15842319, -0.0073419064)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_w2yap")
+
+[node name="King_bibinge2" type="CharacterBody2D" parent="." unique_id=1785887893]
+position = Vector2(236, 54)
+script = ExtResource("18_k3pon")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_bibinge2" unique_id=981669870]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_kx2h4")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_bibinge2" unique_id=1636365843]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="King_bibinge3" type="CharacterBody2D" parent="." unique_id=591600536]
+position = Vector2(188, 54)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_bibinge3" unique_id=1356063761]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_kx2h4")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_bibinge3" unique_id=1006667233]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="NPC_KingBibinge2" type="CharacterBody2D" parent="." unique_id=1128930132]
+position = Vector2(212, 34)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_KingBibinge2" unique_id=1848854650]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_r64n5")
+animation = &"Idle_Down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBibinge2" unique_id=2067965520]
+shape = SubResource("CircleShape2D_p1c44")
+
+[node name="King_bibinge4" type="CharacterBody2D" parent="." unique_id=747539150]
+position = Vector2(-216, -29)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_bibinge4" unique_id=2026185788]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_kx2h4")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_bibinge4" unique_id=717062476]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="King_baba2" type="CharacterBody2D" parent="." unique_id=1779785830]
+position = Vector2(-192, -29)
+script = ExtResource("18_k3pon")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_baba2" unique_id=2098074030]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_si5ko")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_baba2" unique_id=1523302361]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="King_baba3" type="CharacterBody2D" parent="." unique_id=2105013556]
+position = Vector2(-97, 52)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_baba3" unique_id=652463589]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_si5ko")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_baba3" unique_id=1989050860]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="King_baba4" type="CharacterBody2D" parent="." unique_id=826514794]
+position = Vector2(-70, 52)
+script = ExtResource("18_k3pon")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="King_baba4" unique_id=125168476]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_si5ko")
+animation = &"Idle_Right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="King_baba4" unique_id=238510828]
+shape = SubResource("CircleShape2D_bqi80")
+
+[node name="NPC_KingBaba2" type="CharacterBody2D" parent="." unique_id=843751010]
+z_index = 7
+position = Vector2(68, 52)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC_KingBaba2" unique_id=218562925]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_k3pon")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBaba2" unique_id=1430571997]
+shape = SubResource("CircleShape2D_fiagc")
 
 [connection signal="body_entered" from="ExitToKitchen" to="ExitToKitchen" method="_on_body_entered"]
