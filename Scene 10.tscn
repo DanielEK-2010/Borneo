@@ -17,6 +17,16 @@
 [ext_resource type="Script" uid="uid://dhgf1j112m86b" path="res://an_10.gd" id="14_4qfap"]
 [ext_resource type="Script" uid="uid://dw5x5gxmbwi2e" path="res://exit_to_beranda.gd" id="15_86unm"]
 [ext_resource type="Texture2D" uid="uid://dso3s2ftshihx" path="res://An Baju Kurung.png" id="16_4qfap"]
+[ext_resource type="Texture2D" uid="uid://op7ek5pkrf6w" path="res://MEKAYU PURPLE GUYYYY.png" id="18_r6ua1"]
+[ext_resource type="Script" uid="uid://ibika0ig04kb" path="res://king_bibinge_2.gd" id="19_5lmkg"]
+[ext_resource type="Texture2D" uid="uid://c0y5alixnp4f2" path="res://melayu marron guy updated.png" id="20_m5vob"]
+[ext_resource type="Texture2D" uid="uid://bddmaqvjk7jg4" path="res://MELAYU ORANGWW GIRL .png" id="21_byk77"]
+[ext_resource type="Texture2D" uid="uid://bcihvd37hbmk4" path="res://random guy green.png" id="22_062mo"]
+[ext_resource type="Texture2D" uid="uid://bahxqempgk6df" path="res://! .png" id="23_5lmkg"]
+[ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="24_m5vob"]
+[ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="25_4sxyy"]
+[ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="26_jejys"]
+[ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="27_uwq1f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_solty"]
 size = Vector2(48, 28)
@@ -930,6 +940,341 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_33x8o"]
 size = Vector2(0.06273371, 0.002442504)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wlkij"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5h3h"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2dfu"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k26dk"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0d41k"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gd1n7"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8dyg"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(40, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7k0v"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(160, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sr0bd"]
+atlas = ExtResource("18_r6ua1")
+region = Rect2(180, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rx42r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wlkij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5h3h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2dfu")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k26dk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0d41k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gd1n7")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8dyg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7k0v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sr0bd")
+}],
+"loop": true,
+"name": &"Idle_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_63q82"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2u5w"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0xjr"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ut3an"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mnl26"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1s27"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xv5g"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tdl0y"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(40, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8d5td"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(160, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akpqy"]
+atlas = ExtResource("20_m5vob")
+region = Rect2(180, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_unnvj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s2u5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0xjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ut3an")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mnl26")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1s27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xv5g")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tdl0y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8d5td")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akpqy")
+}],
+"loop": true,
+"name": &"Idle_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4xgo1"]
+atlas = ExtResource("21_byk77")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rl1oe"]
+atlas = ExtResource("21_byk77")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8emr"]
+atlas = ExtResource("21_byk77")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqdj0"]
+atlas = ExtResource("21_byk77")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ih5y0"]
+atlas = ExtResource("21_byk77")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23l2t"]
+atlas = ExtResource("21_byk77")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwvv7"]
+atlas = ExtResource("21_byk77")
+region = Rect2(40, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8qej"]
+atlas = ExtResource("21_byk77")
+region = Rect2(160, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1kyx"]
+atlas = ExtResource("21_byk77")
+region = Rect2(180, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uenh3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4xgo1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rl1oe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8emr")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqdj0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ih5y0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23l2t")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwvv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8qej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1kyx")
+}],
+"loop": true,
+"name": &"Idle_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25rgj"]
+atlas = ExtResource("22_062mo")
+region = Rect2(0, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xai4f"]
+atlas = ExtResource("22_062mo")
+region = Rect2(80, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb2bt"]
+atlas = ExtResource("22_062mo")
+region = Rect2(100, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slc53"]
+atlas = ExtResource("22_062mo")
+region = Rect2(20, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_phf4u"]
+atlas = ExtResource("22_062mo")
+region = Rect2(120, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqndl"]
+atlas = ExtResource("22_062mo")
+region = Rect2(140, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt5aj"]
+atlas = ExtResource("22_062mo")
+region = Rect2(40, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnqfh"]
+atlas = ExtResource("22_062mo")
+region = Rect2(160, 0, 20, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y2ukb"]
+atlas = ExtResource("22_062mo")
+region = Rect2(180, 0, 20, 22)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2kb5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25rgj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xai4f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb2bt")
+}],
+"loop": true,
+"name": &"Idle_Down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slc53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_phf4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqndl")
+}],
+"loop": true,
+"name": &"Idle_Right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt5aj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnqfh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y2ukb")
+}],
+"loop": true,
+"name": &"Idle_Up",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ap50o"]
+radius = 26.172504
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4sxyy"]
+radius = 26.172504
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jejys"]
+radius = 10.198039
+
 [node name="Node2D" type="Node2D" unique_id=1719060514]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1314138918]
@@ -987,6 +1332,20 @@ quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
 exit_to_beranda_path = NodePath("../ExitToBeranda")
 confirm_ui_path = NodePath("../confirm_ui")
+npc1m_path = NodePath("../NPC1m")
+npc1m2_path = NodePath("../NPC1m2")
+npc1mm_path = NodePath("../NPC1mm")
+npc1mm2_path = NodePath("../NPC1mm2")
+npc1mmm_path = NodePath("../NPC1mmm")
+npc1f_path = NodePath("../NPC1f")
+here_path = NodePath("../Here")
+here2_path = NodePath("../Here2")
+here3_path = NodePath("../Here3")
+item_food_ui_path = NodePath("../Item_food_ui")
+baju_kurung_path = NodePath("../Baju_kurung")
+baju_idk_path = NodePath("../Baju_idk")
+bubur_pedas_path = NodePath("../Bubur_pedas")
+asam_pedas_path = NodePath("../Asam_pedas")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("4_uaxrh")]
 
@@ -1014,7 +1373,7 @@ scale = Vector2(311.09064, 20839.27)
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1836753879]
+[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1836753879 groups=["player"]]
 top_level = true
 z_index = 2
 y_sort_enabled = true
@@ -1110,5 +1469,172 @@ text = "Yes"
 [node name="No" type="Button" parent="confirm_ui/PanelContainer/VBoxContainer/HBoxContainer" unique_id=589513203]
 layout_mode = 2
 text = "No"
+
+[node name="NPC1m" type="CharacterBody2D" parent="." unique_id=1809697165]
+position = Vector2(56, -62)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1m" unique_id=1694342248]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rx42r")
+animation = &"Idle_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1m" unique_id=1950060699]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="NPC1mm" type="CharacterBody2D" parent="." unique_id=1957441036]
+position = Vector2(80, -63)
+script = ExtResource("19_5lmkg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1mm" unique_id=2069942587]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_unnvj")
+animation = &"Idle_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1mm" unique_id=170758740]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="NPC1f" type="CharacterBody2D" parent="." unique_id=2003996062]
+position = Vector2(-107, -64)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1f" unique_id=1240990671]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_uenh3")
+animation = &"Idle_Down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1f" unique_id=653274582]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="NPC1mmm" type="CharacterBody2D" parent="." unique_id=1903104799]
+position = Vector2(106, 83)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1mmm" unique_id=2058822803]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_2kb5l")
+animation = &"Idle_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1mmm" unique_id=285507972]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="NPC1mm2" type="CharacterBody2D" parent="." unique_id=474766159]
+position = Vector2(106, 107)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1mm2" unique_id=639121959]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_unnvj")
+animation = &"Idle_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1mm2" unique_id=2028180319]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="NPC1m2" type="CharacterBody2D" parent="." unique_id=1222072573]
+position = Vector2(82, 95)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NPC1m2" unique_id=1729184177]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rx42r")
+animation = &"Idle_Up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1m2" unique_id=58092450]
+shape = SubResource("CircleShape2D_63q82")
+
+[node name="Here" type="Sprite2D" parent="." unique_id=225307080]
+z_index = 10
+texture_filter = 1
+texture = ExtResource("23_5lmkg")
+
+[node name="Here2" type="Sprite2D" parent="." unique_id=1932121821]
+z_index = 10
+texture_filter = 1
+position = Vector2(-107, -78)
+texture = ExtResource("24_m5vob")
+
+[node name="Here3" type="Sprite2D" parent="." unique_id=1879632627]
+z_index = 10
+texture_filter = 1
+position = Vector2(81, 81)
+texture = ExtResource("24_m5vob")
+
+[node name="Baju_kurung" type="Area2D" parent="." unique_id=218731352]
+position = Vector2(-107, -64)
+script = ExtResource("25_4sxyy")
+item_name = "Baju Kurung"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Baju_kurung" unique_id=256886476]
+shape = SubResource("CircleShape2D_ap50o")
+
+[node name="Item_food_ui" type="CanvasLayer" parent="." unique_id=1780284198]
+layer = 100
+script = ExtResource("26_jejys")
+
+[node name="Panel" type="Panel" parent="Item_food_ui" unique_id=1495346044]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=386083439]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 491.0
+offset_bottom = 175.0
+
+[node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=1936858267]
+layout_mode = 2
+texture = ExtResource("27_uwq1f")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=1774030776]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=329527624]
+layout_mode = 2
+text = "bro
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=637114279]
+layout_mode = 2
+text = "verry yummy pls try "
+fit_content = true
+
+[node name="Baju_idk" type="Area2D" parent="." unique_id=2086755850]
+position = Vector2(82, 95)
+script = ExtResource("25_4sxyy")
+item_name = "Baju Kurung"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Baju_idk" unique_id=999518313]
+shape = SubResource("CircleShape2D_4sxyy")
+
+[node name="Bubur_pedas" type="Area2D" parent="." unique_id=479006168]
+position = Vector2(-89, 51)
+script = ExtResource("25_4sxyy")
+item_name = "Bubur pedas"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bubur_pedas" unique_id=985629152]
+shape = SubResource("CircleShape2D_jejys")
+
+[node name="Asam_pedas" type="Area2D" parent="." unique_id=119529963]
+position = Vector2(-89, 74)
+script = ExtResource("25_4sxyy")
+item_name = "Asam pedas"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Asam_pedas" unique_id=899635881]
+shape = SubResource("CircleShape2D_jejys")
 
 [connection signal="body_entered" from="ExitToBeranda" to="ExitToBeranda" method="_on_body_entered"]

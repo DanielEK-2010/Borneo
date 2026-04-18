@@ -22,6 +22,11 @@
 [ext_resource type="Texture2D" uid="uid://dnc6c148yassb" path="res://Ibu An.png" id="20_v072w"]
 [ext_resource type="Script" uid="uid://ibika0ig04kb" path="res://king_bibinge_2.gd" id="21_5orut"]
 [ext_resource type="Texture2D" uid="uid://dclnhasci4kus" path="res://PINK AUNTIE TIONKOK.png" id="22_6gt34"]
+[ext_resource type="Texture2D" uid="uid://dh7rd7u22srck" path="res://!!! .png" id="23_5orut"]
+[ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="24_6gt34"]
+[ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="25_vgpkj"]
+[ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="26_vgpkj"]
+[ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="27_fy3p0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -1106,6 +1111,15 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_visyk"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_bcor7"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gafra"]
+radius = 23.021729
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0ia73"]
+radius = 11.0
+
 [node name="Node2D" type="Node2D" unique_id=770890173]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2001079260]
@@ -1165,9 +1179,22 @@ ayah_an_path = NodePath("../Ayah An")
 npc1_path = NodePath("../NPC1")
 npc1a_path = NodePath("../NPC1a")
 npc1a2_path = NodePath("../NPC1a2")
+here_path = NodePath("../Here")
+here2_path = NodePath("../Here2")
+here3_path = NodePath("../Here3")
+here4_path = NodePath("../Here4")
+here5_path = NodePath("../Here5")
+here6_path = NodePath("../Here6")
+chongsam_path = NodePath("../Chongsam")
+zhongsan_path = NodePath("../Zhongsan")
+kue_keranjang_path = NodePath("../Kue_keranjang")
+choi_pan_path = NodePath("../Choi_pan")
+lek_tau_suan_path = NodePath("../Lek_tau_suan")
+kue_bulan_path = NodePath("../Kue_bulan")
+item_food_ui_path = NodePath("../Item_food_ui")
 writing_scene = ExtResource("16_h5vh1")
 
-[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243]
+[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243 groups=["player"]]
 top_level = true
 z_index = 3
 y_sort_enabled = true
@@ -1356,6 +1383,139 @@ animation = &"Idle_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1" unique_id=67116354]
 shape = SubResource("CircleShape2D_visyk")
+
+[node name="Here" type="Sprite2D" parent="." unique_id=364359776]
+texture_filter = 1
+position = Vector2(17, 182)
+texture = ExtResource("23_5orut")
+
+[node name="Here2" type="Sprite2D" parent="." unique_id=21421503]
+texture_filter = 1
+position = Vector2(40, 163)
+texture = ExtResource("23_5orut")
+
+[node name="Here3" type="Sprite2D" parent="." unique_id=915164744]
+texture_filter = 1
+position = Vector2(69, 163)
+texture = ExtResource("23_5orut")
+
+[node name="Here4" type="Sprite2D" parent="." unique_id=427203691]
+texture_filter = 1
+position = Vector2(94, 182)
+texture = ExtResource("23_5orut")
+
+[node name="Here5" type="Sprite2D" parent="." unique_id=2017176251]
+texture_filter = 1
+position = Vector2(17, 40)
+texture = ExtResource("24_6gt34")
+
+[node name="Here6" type="Sprite2D" parent="." unique_id=1959275294]
+texture_filter = 1
+position = Vector2(-69, 170)
+texture = ExtResource("23_5orut")
+
+[node name="Chongsam" type="Area2D" parent="." unique_id=1995805468]
+position = Vector2(17, 57)
+script = ExtResource("25_vgpkj")
+item_name = "Chongsam"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chongsam" unique_id=1392769824]
+shape = SubResource("CircleShape2D_bcor7")
+
+[node name="Zhongsan" type="Area2D" parent="." unique_id=572071014]
+position = Vector2(-70, 183)
+script = ExtResource("25_vgpkj")
+item_name = "Zhongsan"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zhongsan" unique_id=1515210020]
+shape = SubResource("CircleShape2D_gafra")
+
+[node name="Kue_keranjang" type="Area2D" parent="." unique_id=356250630]
+position = Vector2(16, 184)
+script = ExtResource("25_vgpkj")
+item_name = "Kue keranjang"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kue_keranjang" unique_id=1017050722]
+shape = SubResource("CircleShape2D_0ia73")
+
+[node name="Choi_pan" type="Area2D" parent="." unique_id=498844443]
+position = Vector2(39, 164)
+script = ExtResource("25_vgpkj")
+item_name = "Choi pan"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Choi_pan" unique_id=758164842]
+shape = SubResource("CircleShape2D_0ia73")
+
+[node name="Lek_tau_suan" type="Area2D" parent="." unique_id=671807139]
+position = Vector2(70, 163)
+script = ExtResource("25_vgpkj")
+item_name = "Lek tau suan"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Lek_tau_suan" unique_id=883183114]
+shape = SubResource("CircleShape2D_0ia73")
+
+[node name="Kue_bulan" type="Area2D" parent="." unique_id=194811744]
+position = Vector2(94, 183)
+script = ExtResource("25_vgpkj")
+item_name = "Kue bulan"
+item_description = "Wow"
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Kue_bulan" unique_id=1678138278]
+shape = SubResource("CircleShape2D_0ia73")
+
+[node name="Item_food_ui" type="CanvasLayer" parent="." unique_id=1068365430]
+layer = 100
+script = ExtResource("26_vgpkj")
+
+[node name="Panel" type="Panel" parent="Item_food_ui" unique_id=1680449811]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=994973545]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 491.0
+offset_bottom = 175.0
+
+[node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=2059197920]
+layout_mode = 2
+texture = ExtResource("27_fy3p0")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=224596072]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=1257440990]
+layout_mode = 2
+text = "bro
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=1423311066]
+layout_mode = 2
+text = "verry yummy pls try "
+fit_content = true
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]

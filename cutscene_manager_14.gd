@@ -14,6 +14,19 @@ extends Node
 @export var npc1_path : NodePath
 @export var npc1a_path : NodePath
 @export var npc1a2_path : NodePath
+@export var here_path : NodePath
+@export var here2_path : NodePath
+@export var here3_path : NodePath
+@export var here4_path : NodePath
+@export var here5_path : NodePath
+@export var here6_path : NodePath
+@export var chongsam_path : NodePath
+@export var zhongsan_path : NodePath
+@export var kue_keranjang_path : NodePath
+@export var choi_pan_path : NodePath
+@export var lek_tau_suan_path : NodePath
+@export var kue_bulan_path : NodePath
+@export var item_food_ui_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 255)
 @export var ampong_target : Vector2 = Vector2(0, 219)
@@ -47,6 +60,17 @@ var phase: Phase = Phase.CUTSCENE
 @onready var npc1 = get_node(npc1_path)
 @onready var npc1a = get_node(npc1a_path)
 @onready var npc1a2 = get_node(npc1a2_path)
+@onready var here = get_node(here_path)
+@onready var here2 = get_node(here2_path)
+@onready var here3 = get_node(here3_path)
+@onready var here4 = get_node(here4_path)
+@onready var here5 = get_node(here5_path)
+@onready var here6 = get_node(here6_path)
+@onready var kue_keranjang = get_node(kue_keranjang_path)
+@onready var choi_pan = get_node(choi_pan_path)
+@onready var lek_tau_suan = get_node(lek_tau_suan_path)
+@onready var kue_bulan = get_node(kue_bulan_path)
+@onready var item_food_ui = get_node(item_food_ui_path)
 
 @export var writing_scene : PackedScene
 
@@ -66,6 +90,13 @@ func _ready():
 	print("buttons connected!")   
 	var an_area = an.get_node("InteractArea")  # adjust path to your actual Area2D node
 	an_area.body_entered.connect(_on_an_area_entered)   
+
+	here.visible = false
+	here2.visible = false
+	here3.visible = false
+	here4.visible = false
+	here5.visible = false
+	here6.visible = false
 
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
@@ -199,7 +230,47 @@ func _on_makan_makan_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	quest_ui.show_quest("Jelajahi rumah An. Bicaralah kepada An jika sudah selesai")
+	
+	here.visible = true
+	here2.visible = true
+	here3.visible = true
+	here4.visible = true
+	here5.visible = true
+	here6.visible = true
 
+	item_food_ui.panel_closed.connect(_on_panel_closed)
+
+	var item1 = get_node(chongsam_path)
+	item1.item_interacted.connect(_on_item_interacted)
+
+	var item2 = get_node(zhongsan_path)
+	item2.item_interacted.connect(_on_item_interacted)
+
+	var item3 = get_node(kue_keranjang_path)
+	item3.item_interacted.connect(_on_item_interacted)
+
+	var item4 = get_node(choi_pan_path)
+	item4.item_interacted.connect(_on_item_interacted)
+
+	var item5 = get_node(lek_tau_suan_path)
+	item5.item_interacted.connect(_on_item_interacted)
+
+	var item6 = get_node(kue_bulan_path)
+	item6.item_interacted.connect(_on_item_interacted)
+
+
+func _on_item_interacted(item_name, description, texture):
+	print("_on_item_interacted called! ", item_name)
+	if phase != Phase.PLAYER_CONTROL:
+		print("returning early! phase is: ", phase)
+		return
+	print("item_food_ui is: ", item_food_ui)
+	print("calling show_item")
+	item_food_ui.show_item(item_name, description, texture)
+	ampong.can_move = false
+
+func _on_panel_closed():
+	ampong.can_move = true
 # ===============================
 # INTERACTION
 # ===============================

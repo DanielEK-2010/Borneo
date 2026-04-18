@@ -10,6 +10,20 @@ extends Node
 @export var hitam_path : NodePath
 @export var exit_to_beranda_path : NodePath
 @export var confirm_ui_path: NodePath
+@export var npc1m_path : NodePath
+@export var npc1m2_path : NodePath
+@export var npc1mm_path : NodePath
+@export var npc1mm2_path : NodePath
+@export var npc1mmm_path : NodePath
+@export var npc1f_path : NodePath
+@export var here_path : NodePath
+@export var here2_path : NodePath
+@export var here3_path : NodePath
+@export var item_food_ui_path : NodePath
+@export var baju_kurung_path : NodePath
+@export var baju_idk_path : NodePath
+@export var bubur_pedas_path : NodePath
+@export var asam_pedas_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 144)
 @export var ampong_target : Vector2 = Vector2(0, 107)
@@ -43,6 +57,20 @@ var phase: Phase = Phase.CUTSCENE
 @onready var confirm_ui = get_node(confirm_ui_path)
 @onready var yes_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/Yes")
 @onready var no_button = confirm_ui.get_node("PanelContainer/VBoxContainer/HBoxContainer/No")
+@onready var npc1m = get_node(npc1m_path)
+@onready var npc1m2 = get_node(npc1m2_path)
+@onready var npc1mm = get_node(npc1mm_path)
+@onready var npc1mm2 = get_node(npc1mm2_path)
+@onready var npc1mmm = get_node(npc1mmm_path)
+@onready var npc1f = get_node(npc1f_path)
+@onready var here = get_node(here_path)
+@onready var here2 = get_node(here2_path)
+@onready var here3 = get_node(here3_path)
+@onready var item_food_ui = get_node(item_food_ui_path)
+@onready var baju_kurung = get_node(baju_kurung_path)
+@onready var baju_idk = get_node(baju_idk_path)
+@onready var bubur_pedas = get_node(bubur_pedas_path)
+@onready var asam_pedas = get_node(asam_pedas_path)
 
 # ===============================
 #READY
@@ -60,6 +88,10 @@ func _ready():
 	no_button.pressed.connect(_on_confirm_no)
 
 	print("buttons connected!")      
+
+	here.visible = false
+	here2.visible = false
+	here3.visible = false
 
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
@@ -79,6 +111,16 @@ func _ready():
 #OPENING - fade in langsung tanpa narasi
 # ===============================
 func start_opening():
+	npc1m.get_node("AnimatedSprite2D").play("Idle_Right")
+	npc1m2.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	npc1mm.get_node("AnimatedSprite2D").flip_h = true
+	npc1mm.get_node("AnimatedSprite2D").play("Idle_Right")
+
+	npc1mm2.get_node("AnimatedSprite2D").play("Idle_Up")
+	npc1mmm.get_node("AnimatedSprite2D").play("Idle_Down")
+	npc1f.get_node("AnimatedSprite2D").play("Idle_Down")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -277,6 +319,38 @@ func _on_wow_finished():
 	an.start_follow()
 	quest_ui.show_quest("Pergi ke beranda")
 	exit_to_beranda.get_node("CollisionShape2D").disabled = false
+	here.visible = true
+	here2.visible = true
+	here3.visible = true
+
+
+	item_food_ui.panel_closed.connect(_on_panel_closed)
+
+	var item1 = get_node(baju_kurung_path)
+	item1.item_interacted.connect(_on_item_interacted)
+
+	var item2 = get_node(baju_idk_path)
+	item2.item_interacted.connect(_on_item_interacted)
+
+	var item3 = get_node(bubur_pedas_path)
+	item3.item_interacted.connect(_on_item_interacted)
+
+	var item4 = get_node(asam_pedas_path)
+	item4.item_interacted.connect(_on_item_interacted)
+
+
+func _on_item_interacted(item_name, description, texture):
+	print("_on_item_interacted called! ", item_name)
+	if phase != Phase.PLAYER_CONTROL:
+		print("returning early! phase is: ", phase)
+		return
+	print("item_food_ui is: ", item_food_ui)
+	print("calling show_item")
+	item_food_ui.show_item(item_name, description, texture)
+	ampong.can_move = false
+
+func _on_panel_closed():
+	ampong.can_move = true
 # ===============================
 # TRIGGER - dipanggil dari ExitToKitchen.gd
 # ===============================
