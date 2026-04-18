@@ -25,8 +25,12 @@
 [ext_resource type="Texture2D" uid="uid://bahxqempgk6df" path="res://! .png" id="23_5lmkg"]
 [ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="24_m5vob"]
 [ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="25_4sxyy"]
+[ext_resource type="Texture2D" uid="uid://byvk486b8uspb" path="res://Baju kurung.jpg" id="26_44naw"]
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="26_jejys"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="27_uwq1f"]
+[ext_resource type="Texture2D" uid="uid://morfrdcmeqhc" path="res://Cekak musang.jpg" id="29_ui2uv"]
+[ext_resource type="Texture2D" uid="uid://dhfs5jnvl8f3d" path="res://Bubur pedas.jpeg" id="30_wu5nk"]
+[ext_resource type="Texture2D" uid="uid://conu5tqencsbs" path="res://Asam pedas tempoyak.jpg" id="31_kaxki"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_solty"]
 size = Vector2(48, 28)
@@ -1558,7 +1562,8 @@ texture = ExtResource("24_m5vob")
 position = Vector2(-107, -64)
 script = ExtResource("25_4sxyy")
 item_name = "Baju Kurung"
-item_description = "Wow"
+item_description = "Baju kurung khas Melayu Kalimantan Barat yang hadir dalam dua model: lengan pendek (Kuurung Sapek Tangan) dan lengan panjang (Kurung Langke Tangan), berbahan kain tenun atau songket bermotif khas berwarna cerah. Dilengkapi selendang, kain bawahan, serta aksesori emas seperti kalung, gelang, dan pending, pakaian ini melambangkan kesopanan dan keanggunan dalam upacara pernikahan dan acara adat."
+item_texture = ExtResource("26_44naw")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Baju_kurung" unique_id=256886476]
@@ -1569,6 +1574,7 @@ layer = 100
 script = ExtResource("26_jejys")
 
 [node name="Panel" type="Panel" parent="Item_food_ui" unique_id=1495346044]
+clip_contents = true
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -1576,22 +1582,25 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -300.0
 offset_top = -100.0
-offset_right = 300.0
-offset_bottom = 100.0
+offset_right = 400.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=386083439]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 25.0
-offset_right = 491.0
-offset_bottom = 175.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=1936858267]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("27_uwq1f")
 expand_mode = 3
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=1774030776]
 custom_minimum_size = Vector2(350, 0)
@@ -1603,15 +1612,19 @@ text = "bro
 "
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=637114279]
+texture_filter = 1
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
+autowrap_mode = 2
 
 [node name="Baju_idk" type="Area2D" parent="." unique_id=2086755850]
 position = Vector2(82, 95)
 script = ExtResource("25_4sxyy")
-item_name = "Baju Kurung"
-item_description = "Wow"
+item_name = "Cekak Musang"
+item_description = "Pakaian adat laki-laki Melayu Pontianak dengan ciri khas kerah Cekak Musang yang berdiri dan berkancing di depan, dipadukan dengan kain sarung songket dan songkok. Terbuat dari kain tenun atau sutra berkualitas tinggi, pakaian ini melambangkan kewibawaan dan martabat lelaki Melayu dalam acara pernikahan dan perayaan keagamaan."
+item_texture = ExtResource("29_ui2uv")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Baju_idk" unique_id=999518313]
@@ -1620,8 +1633,9 @@ shape = SubResource("CircleShape2D_4sxyy")
 [node name="Bubur_pedas" type="Area2D" parent="." unique_id=479006168]
 position = Vector2(-89, 51)
 script = ExtResource("25_4sxyy")
-item_name = "Bubur pedas"
-item_description = "Wow"
+item_name = "Bubur pedas (Bubbor Paddas)"
+item_description = "Bubur berbahan beras yang ditumbuk kasar ini dimasak bersama sayuran dan rempah khas seperti daun kesum, serai, lengkuas, kunyit, dan jahe, sehingga rasanya lebih gurih dan harum daripada pedas. Disajikan dengan taburan ikan goreng, kacang goreng, bawang goreng, dan daun kesum segar. Hidangan wajib saat Ramadan dan kenduri adat ini kini menjadi ikon gastronomi Kalimantan Barat."
+item_texture = ExtResource("30_wu5nk")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bubur_pedas" unique_id=985629152]
@@ -1630,8 +1644,9 @@ shape = SubResource("CircleShape2D_jejys")
 [node name="Asam_pedas" type="Area2D" parent="." unique_id=119529963]
 position = Vector2(-89, 74)
 script = ExtResource("25_4sxyy")
-item_name = "Asam pedas"
-item_description = "Wow"
+item_name = "Asam Pedas Tempoyak"
+item_description = "Masakan berkuah asam pedas berbahan ikan sungai (patin, baung, atau belida) yang dimasak bersama tempoyak (durian fermentasi) dan bumbu seperti cabai, kunyit, serai, dan daun kesum, menghasilkan cita rasa kompleks yang khas Melayu Kalimantan. Selain lauk harian, hidangan ini juga disajikan dalam acara adat sebagai hidangan kehormatan, sekaligus mencerminkan kearifan lokal dalam mengawetkan durian hasil panen."
+item_texture = ExtResource("31_kaxki")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Asam_pedas" unique_id=899635881]

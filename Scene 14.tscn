@@ -25,8 +25,14 @@
 [ext_resource type="Texture2D" uid="uid://dh7rd7u22srck" path="res://!!! .png" id="23_5orut"]
 [ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="24_6gt34"]
 [ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="25_vgpkj"]
+[ext_resource type="Texture2D" uid="uid://deoakjxk2dr1m" path="res://Chongsam.jpeg" id="26_0ia73"]
+[ext_resource type="Texture2D" uid="uid://dsnycofolpuqd" path="res://Lek Tau Suan.jpg" id="26_bcor7"]
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="26_vgpkj"]
+[ext_resource type="Texture2D" uid="uid://qtcuuatow72c" path="res://Kue Bulan Ponti.webp" id="27_1kfyg"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="27_fy3p0"]
+[ext_resource type="Texture2D" uid="uid://cvf8rtv7bnqe2" path="res://zhongshan.webp" id="27_visyk"]
+[ext_resource type="Texture2D" uid="uid://dax8lobgh5dd5" path="res://Kue Keranjang.webp" id="28_8jooc"]
+[ext_resource type="Texture2D" uid="uid://cudldgpc0kqen" path="res://Choi Pan2.webp" id="29_3k5h0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -1418,7 +1424,8 @@ texture = ExtResource("23_5orut")
 position = Vector2(17, 57)
 script = ExtResource("25_vgpkj")
 item_name = "Chongsam"
-item_description = "Wow"
+item_description = "Gaun panjang berpotongan ramping dengan kerah tinggi, kancing samping, dan belahan bawah dari bahan sutra atau brokat bermotif bunga, naga, atau phoenix. Berwarna merah sebagai warna ikoniknya, cheongsam melambangkan keanggunan dan keberuntungan dalam perayaan Imlek dan upacara adat."
+item_texture = ExtResource("26_0ia73")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chongsam" unique_id=1392769824]
@@ -1427,8 +1434,9 @@ shape = SubResource("CircleShape2D_bcor7")
 [node name="Zhongsan" type="Area2D" parent="." unique_id=572071014]
 position = Vector2(-70, 183)
 script = ExtResource("25_vgpkj")
-item_name = "Zhongsan"
-item_description = "Wow"
+item_name = "Zhong Shan"
+item_description = "Setelan tradisional pria berkerah tegak dengan kancing khas Tiongkok, tersedia dalam model formal-nasionalis (Zhong Shan) maupun motif yang lebih beragam (Tang Zhuang). Dikenakan dalam perayaan budaya dan keagamaan sebagai lambang martabat dan penghormatan terhadap leluhur."
+item_texture = ExtResource("27_visyk")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Zhongsan" unique_id=1515210020]
@@ -1439,6 +1447,7 @@ position = Vector2(16, 184)
 script = ExtResource("25_vgpkj")
 item_name = "Kue keranjang"
 item_description = "Wow"
+item_texture = ExtResource("28_8jooc")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kue_keranjang" unique_id=1017050722]
@@ -1448,7 +1457,8 @@ shape = SubResource("CircleShape2D_0ia73")
 position = Vector2(39, 164)
 script = ExtResource("25_vgpkj")
 item_name = "Choi pan"
-item_description = "Wow"
+item_description = "Kue kulit tipis dari tepung beras berbentuk setengah lingkaran berisi bengkuang, kucai, ebi, atau kacang, yang dikukus atau digoreng hingga kulitnya transparan dan isiannya gurih. Selain jajanan sehari-hari, chai kwe juga disajikan saat Imlek sebagai simbol kemakmuran."
+item_texture = ExtResource("29_3k5h0")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Choi_pan" unique_id=758164842]
@@ -1458,7 +1468,8 @@ shape = SubResource("CircleShape2D_0ia73")
 position = Vector2(70, 163)
 script = ExtResource("25_vgpkj")
 item_name = "Lek tau suan"
-item_description = "Wow"
+item_description = "Bubur kacang hijau kupas yang dimasak dengan santan dan gula hingga lembut dan kental, disajikan hangat dengan taburan you tiao (cakwe) yang renyah. Hidangan penutup tradisional ini sering hadir dalam acara keluarga dan perayaan sebagai simbol kebersamaan dan rezeki."
+item_texture = ExtResource("26_bcor7")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Lek_tau_suan" unique_id=883183114]
@@ -1467,8 +1478,9 @@ shape = SubResource("CircleShape2D_0ia73")
 [node name="Kue_bulan" type="Area2D" parent="." unique_id=194811744]
 position = Vector2(94, 183)
 script = ExtResource("25_vgpkj")
-item_name = "Kue bulan"
-item_description = "Wow"
+item_name = "Kue Bulan"
+item_description = ""
+item_texture = ExtResource("27_1kfyg")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Kue_bulan" unique_id=1678138278]
@@ -1486,22 +1498,25 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -300.0
 offset_top = -100.0
-offset_right = 300.0
-offset_bottom = 100.0
+offset_right = 400.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=994973545]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 25.0
-offset_right = 491.0
-offset_bottom = 175.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=2059197920]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("27_fy3p0")
 expand_mode = 3
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=224596072]
 custom_minimum_size = Vector2(350, 0)
@@ -1514,6 +1529,7 @@ text = "bro
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=1423311066]
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
 
