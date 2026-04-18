@@ -23,7 +23,10 @@
 [ext_resource type="Texture2D" uid="uid://0u5g85ckr0is" path="res://dayak king baba.png" id="21_s4n5c"]
 [ext_resource type="Texture2D" uid="uid://dkbqomqqwnp0m" path="res://king bibinge.png" id="22_m068p"]
 [ext_resource type="Script" uid="uid://ibika0ig04kb" path="res://king_bibinge_2.gd" id="24_m3ook"]
+[ext_resource type="Texture2D" uid="uid://cph7h0152ng4h" path="res://King baba.webp" id="24_m4kqh"]
 [ext_resource type="Texture2D" uid="uid://b45wspjlbv4iv" path="res://Tumpi.webp" id="24_w5qpo"]
+[ext_resource type="Texture2D" uid="uid://ea05letk3pil" path="res://king bibinge.webp" id="25_atcbr"]
+[ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="27_atcbr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_ot5gu")
@@ -1045,6 +1048,10 @@ king_bibinge4_path = NodePath("../King_bibinge4")
 king_baba2_path = NodePath("../King_baba2")
 king_baba3_path = NodePath("../King_baba3")
 king_baba4_path = NodePath("../King_baba4")
+here_path = NodePath("../Here")
+here2_path = NodePath("../Here2")
+here3_path = NodePath("../Here3")
+here4_path = NodePath("../Here4")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("11_w5qpo")]
 visible = false
@@ -1131,6 +1138,7 @@ shape = SubResource("RectangleShape2D_2kpu5")
 
 [node name="Manok_pansoh" type="Area2D" parent="." unique_id=311670260]
 script = ExtResource("19_4ythr")
+item_description = "Ayam berbumbu serai, jahe, dan rempah hutan yang dimasak di dalam bambu muda, ditutup daun pisang, lalu dibakar selama 1–2 jam hingga daging empuk dan beraroma bambu khas. Hidangan utama dalam upacara Gawai dan penyambutan tamu ini melambangkan kearifan lokal Dayak dalam memanfaatkan alam sebagai alat masak sekaligus wadah saji."
 item_texture = ExtResource("20_4ythr")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Manok_pansoh" unique_id=382875303]
@@ -1149,22 +1157,25 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -300.0
 offset_top = -100.0
-offset_right = 300.0
-offset_bottom = 100.0
+offset_right = 400.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=1029843809]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 25.0
-offset_right = 491.0
-offset_bottom = 175.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=412163850]
+texture_filter = 1
 layout_mode = 2
 texture = ExtResource("20_4ythr")
 expand_mode = 3
+stretch_mode = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=746252631]
 custom_minimum_size = Vector2(350, 0)
@@ -1177,6 +1188,7 @@ text = "bro
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=177442524]
 layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
 
@@ -1218,6 +1230,7 @@ shape = SubResource("CircleShape2D_krfa0")
 position = Vector2(26, 15)
 script = ExtResource("19_4ythr")
 item_name = "Tumpi"
+item_description = ""
 item_texture = ExtResource("24_w5qpo")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
@@ -1229,7 +1242,8 @@ shape = SubResource("CircleShape2D_m3ook")
 position = Vector2(-85, -38)
 script = ExtResource("19_4ythr")
 item_name = "King Baba"
-item_description = "Wow"
+item_description = "Pakaian laki-laki berupa rompi dan celana pendek dari kulit kayu atau kain tenun, dilengkapi penutup kepala bulu burung Enggang, manik-manik, dan mandau, melambangkan keberanian dan jiwa ksatria."
+item_texture = ExtResource("24_m4kqh")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="King_baba" unique_id=950091589]
@@ -1239,7 +1253,8 @@ shape = SubResource("CircleShape2D_w5qpo")
 position = Vector2(2, -38)
 script = ExtResource("19_4ythr")
 item_name = "King Bibinge"
-item_description = "Wow"
+item_description = "Pakaian perempuan berupa rompi dan rok tenun bermotif flora-fauna berhiasan manik-manik warna-warni dengan warna dominan merah, hitam, dan kuning emas, melambangkan keindahan dan hubungan spiritual dengan alam dan leluhur."
+item_texture = ExtResource("25_atcbr")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="King_bibinge" unique_id=243464486]
@@ -1325,5 +1340,25 @@ animation = &"Idle_Right"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="King_baba4" unique_id=1717055815]
 shape = SubResource("CircleShape2D_7jo04")
+
+[node name="Here" type="Sprite2D" parent="." unique_id=1929010124]
+texture_filter = 1
+position = Vector2(-85, -56)
+texture = ExtResource("27_atcbr")
+
+[node name="Here2" type="Sprite2D" parent="." unique_id=149690042]
+texture_filter = 1
+position = Vector2(1, -56)
+texture = ExtResource("27_atcbr")
+
+[node name="Here3" type="Sprite2D" parent="." unique_id=882992012]
+texture_filter = 1
+position = Vector2(108, 31)
+texture = ExtResource("27_atcbr")
+
+[node name="Here4" type="Sprite2D" parent="." unique_id=2028212019]
+texture_filter = 1
+position = Vector2(156, 31)
+texture = ExtResource("27_atcbr")
 
 [connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]

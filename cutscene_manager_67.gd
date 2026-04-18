@@ -111,7 +111,7 @@ func _on_openingg_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Masuk ke dalam Rumah Radank")
+	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press [i]e[/i] to interact")
 
 # ===============================
 # TRIGGER - dipanggil dari ExitKitchen.gd

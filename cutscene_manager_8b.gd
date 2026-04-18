@@ -25,6 +25,10 @@ extends Node
 @export var king_baba2_path : NodePath
 @export var king_baba3_path : NodePath
 @export var king_baba4_path : NodePath
+@export var here_path : NodePath
+@export var here2_path : NodePath
+@export var here3_path : NodePath
+@export var here4_path : NodePath
 
 @export var ampong_start : Vector2 = Vector2(-146, 35)
 @export var amin_start : Vector2 = Vector2(-186, 51)
@@ -57,6 +61,10 @@ var phase: Phase = Phase.CUTSCENE
 @onready var king_baba2 = get_node(king_baba2_path)
 @onready var king_baba3 = get_node(king_baba3_path)
 @onready var king_baba4 = get_node(king_baba4_path)
+@onready var here = get_node(here_path)
+@onready var here2 = get_node(here2_path)
+@onready var here3 = get_node(here3_path)
+@onready var here4 = get_node(here4_path)
 
 
 # ===============================
@@ -116,6 +124,10 @@ func start_opening():
 	hitam.visible = false
 
 	confirm_ui.visible = false
+	here.visible = false
+	here2.visible = false
+	here3.visible = false
+	here4.visible = false
 
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_tumpi()
@@ -155,7 +167,12 @@ func _on_tumpi_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Jelajahi rumah Radank")
+	quest_ui.show_quest("Jelajahi rumah Radank, Press [i]e[/i] to interact")
+
+	here.visible = true
+	here2.visible = true
+	here3.visible = true
+	here4.visible = true
 
 	item_food_ui.panel_closed.connect(_on_panel_closed)
 

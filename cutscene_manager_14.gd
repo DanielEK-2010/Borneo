@@ -337,6 +337,23 @@ func _transition2():
 func start_dialog_lampion():
 	phase = Phase.CUTSCENE
 	dialogue_ui.start_dialogue([
+		{"name": "An", "emotion": 1, "text": "Kami juga ada upacara adat yang bernama Bakar Wangkang"},
+		{"name": "Ampong", "emotion": 2, "text": "Bakar? Wow pakai api dong!"},
+		{"name": "Amin", "emotion": 2, "text": "Ya iya, kalau pakai air namanya bukan bakar, namanya rendam.. Jadi bakar wangkang itu bakar apa An?"},
+		{"name": "An", "emotion": 1, "text": "Bakar Wangkang itu adalah tradisi membakar replika kapal Wangkang sebagai bentuk penghormatan dan doa supaya arwah-arwah terlantar dapat kembali ke alam baka.",
+		"popup": preload("res://Bakar wangkang.jpeg")},
+		{"name": "Ampong", "emotion": 3, "text": "Ihh, seram!"},
+		{"name": "An", "emotion": 1, "text": "Tradisi ini jadi simbol pengantar arwah. Tapi..."},
+		{"name": "An", "emotion": 2, "text": "Ada yang lebih seram lagi loh! Namanya tatung"},
+		{"name": "An", "emotion": 0, "text": "Jadi nanti akan ada pawai para tatung yang menjadi medium roh",
+		"popup": preload("res://Tatung2.jpg")},
+		{"name": "An", "emotion": 0, "text": "Mereka akan kerasukan roh dewa atau leluhur dan akan menusukkan benda tajam ke tubuh!",
+		"popup": preload("res://Tatung3.jpg")},
+		{"name": "Ampong", "emotion": 3, "text": "Amin!! Seram!"},
+		{"name": "Amin", "emotion": 3, "text": "Udahlah Ampong, namanya juga tradisi"},
+		{"name": "An", "emotion": 2, "text": "Tapi mereka tidak akan terluka, dan pawai ini dilakukan untuk mengusir roh jahat serta memohon perlindungan dewa",
+		"popup": preload("res://Tatung4.jpg")},
+		{"name": "An", "emotion": 1, "text": "Yaudah kita bahas yang lain aja.."},
 		{"name": "An", "emotion": 1, "text": "Lampion merah melambangkan keberuntungan dan kebahagiaan. Kami menuliskan harapan di kertas dan..."},
 		{"name": "An", "emotion": 1, "text": "......"},
 		{"name": "Amin", "emotion": 3, "text": "An? Kamu kenapa?"},

@@ -457,7 +457,7 @@ shape = SubResource("CircleShape2D_bqgqp")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=990731006]
 zoom = Vector2(3, 3)
 limit_left = -161
-limit_top = -179
+limit_top = -178
 limit_right = 352
 limit_bottom = 222
 editor_draw_limits = true

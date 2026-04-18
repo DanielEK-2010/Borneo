@@ -773,4 +773,6 @@ position = Vector2(0.14574924, -0.017994871)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_l4erg")
 
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1326764657]
+
 [connection signal="body_entered" from="EnterRumahPanjang" to="EnterRumahPanjang" method="_on_body_entered"]
