@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://5fjyc5t73fd4" path="res://Ampong kiri final.png" id="4_t66sb"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="4_uaxrh"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="5_86unm"]
+[ext_resource type="PackedScene" uid="uid://cw13ujhq1i5me" path="res://Minigame Dress Up.tscn" id="5_jejys"]
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="6_33x8o"]
 [ext_resource type="Texture2D" uid="uid://dkccby84i3twa" path="res://Amin final.png" id="6_eh8tb"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="7_4qfap"]
@@ -1350,6 +1351,7 @@ baju_kurung_path = NodePath("../Baju_kurung")
 baju_idk_path = NodePath("../Baju_idk")
 bubur_pedas_path = NodePath("../Bubur_pedas")
 asam_pedas_path = NodePath("../Asam_pedas")
+dress_up_scene = ExtResource("5_jejys")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("4_uaxrh")]
 

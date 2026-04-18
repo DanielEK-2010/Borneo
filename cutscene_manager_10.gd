@@ -24,6 +24,7 @@ extends Node
 @export var baju_idk_path : NodePath
 @export var bubur_pedas_path : NodePath
 @export var asam_pedas_path : NodePath
+@export var dress_up_scene : PackedScene
 
 @export var ampong_spawn : Vector2 = Vector2(0, 144)
 @export var ampong_target : Vector2 = Vector2(0, 107)
@@ -73,50 +74,35 @@ var phase: Phase = Phase.CUTSCENE
 @onready var asam_pedas = get_node(asam_pedas_path)
 
 # ===============================
-#READY
+# READY
 # ===============================
 func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
-
 	confirm_ui.visible = false
-
-	print("yes_button: ", yes_button)  # ← add
-	print("no_button: ", no_button)    # ← add
-
 	yes_button.pressed.connect(_on_confirm_yes)
 	no_button.pressed.connect(_on_confirm_no)
-
-	print("buttons connected!")      
-
 	here.visible = false
 	here2.visible = false
 	here3.visible = false
-
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
 	an.position = an_spawn
 	ibu_amin.position = ibu_amin_start
-
 	an.switch_costume(false)
-
 	cam.position = Vector2.ZERO
-
 	exit_to_beranda.get_node("CollisionShape2D").disabled = true
-
 	await get_tree().create_timer(0.3).timeout
 	start_opening()
 
 # ===============================
-#OPENING - fade in langsung tanpa narasi
+# OPENING
 # ===============================
 func start_opening():
 	npc1m.get_node("AnimatedSprite2D").play("Idle_Right")
 	npc1m2.get_node("AnimatedSprite2D").play("Idle_Right")
-
 	npc1mm.get_node("AnimatedSprite2D").flip_h = true
 	npc1mm.get_node("AnimatedSprite2D").play("Idle_Right")
-
 	npc1mm2.get_node("AnimatedSprite2D").play("Idle_Up")
 	npc1mmm.get_node("AnimatedSprite2D").play("Idle_Down")
 	npc1f.get_node("AnimatedSprite2D").play("Idle_Down")
@@ -128,39 +114,32 @@ func start_opening():
 	hitam.visible = false
 
 	ampong.get_node("AnimatedSprite2D").play("Walk_Up")
-
 	var tween1 = create_tween()
 	tween1.tween_property(ampong, "position", ampong_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
-
 	ampong.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	amin.get_node("AnimatedSprite2D").play("Walk_Up")
-
 	var tween2 = create_tween()
 	tween2.tween_property(amin, "position", amin_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
-
 	amin.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	an.get_node("AnimatedSprite2D").play("Walk_Up")
-
 	var tween3 = create_tween()
 	tween3.tween_property(an, "position", an_target, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween3.finished
-
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
-	
-	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
+	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Down")
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_openingg()
 
 # ===============================
-# DIALOG OPENINGG
+# DIALOG OPENING
 # ===============================
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
@@ -174,23 +153,20 @@ func _on_openingg_finished():
 	_ibu_amin_datang()
 
 # ===============================
-# NENEK AMPONG BERJALAN MENDEKATI AN
+# IBU AMIN DATANG
 # ===============================
 func _ibu_amin_datang():
 	ibu_amin.get_node("AnimatedSprite2D").play("Walk_Down")
-
 	var tween = create_tween()
 	tween.tween_property(ibu_amin, "position", ibu_amin_target, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween.finished
-
 	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Down")
-
 	await get_tree().create_timer(0.5).timeout
 	start_dialog_startup()
 
 # ===============================
-# DIALOG RUMAH PANJANG 2
+# DIALOG STARTUP
 # ===============================
 func start_dialog_startup():
 	dialogue_ui.start_dialogue([
@@ -211,7 +187,7 @@ func _on_startup_finished():
 	start_dialog_nangis_kah()
 
 # ===============================
-# JALAN JALAN
+# DIALOG NANGIS
 # ===============================
 func start_dialog_nangis_kah():
 	dialogue_ui.start_dialogue([
@@ -237,28 +213,53 @@ func _on_nangis_kah_finished():
 # ===============================
 func minigame_transition():
 	ibu_amin.get_node("AnimatedSprite2D").play("Walk_Up")
-
 	var tween1 = create_tween()
 	tween1.tween_property(ibu_amin, "position", ibu_amin_target3, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
-
 	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Up")
 
 	an.get_node("AnimatedSprite2D").play("Walk_Up")
-
 	var tween2 = create_tween()
 	tween2.tween_property(an, "position", an_target3, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
-
 	an.get_node("AnimatedSprite2D").play("Idle_Up")
 
+	# Fade ke hitam penuh
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
+
+	# Langsung munculkan minigame
+	_start_dress_up()
+
+# ===============================
+# MINIGAME DRESS UP
+# ===============================
+func _start_dress_up():
+	var mg = dress_up_scene.instantiate()
+	get_tree().current_scene.add_child(mg)
+	mg.process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().paused = true
+
+	# Fade hitam ke 0.5 supaya scene keliatan samar di belakang
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.5, 0.8)
+	await tween.finished
+
+	mg.dress_up_finished.connect(_on_dress_up_done, CONNECT_ONE_SHOT)
+
+func _on_dress_up_done(_chosen_outfit: int):
+	get_tree().paused = false
+
+	# Fade hitam penuh dulu
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 0.5)
+	await tween.finished
+
 	minigame_transition2()
 
 # ===============================
@@ -274,21 +275,17 @@ func minigame_transition2():
 	hitam.visible = false
 
 	ibu_amin.get_node("AnimatedSprite2D").play("Walk_Down")
-
 	var tween1 = create_tween()
 	tween1.tween_property(ibu_amin, "position", ibu_amin_target4, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween1.finished
-
 	ibu_amin.get_node("AnimatedSprite2D").play("Idle_Down")
 
 	an.get_node("AnimatedSprite2D").play("Walk_Down_2")
-
 	var tween2 = create_tween()
 	tween2.tween_property(an, "position", an_target4, 3.0)\
 		.set_trans(Tween.TRANS_SINE)
 	await tween2.finished
-
 	an.get_node("AnimatedSprite2D").play("Idle_Down_2")
 
 	await get_tree().create_timer(0.5).timeout
@@ -310,7 +307,7 @@ func start_dialog_wow():
 	dialogue_ui.dialogue_finished.connect(_on_wow_finished, CONNECT_ONE_SHOT)
 
 # ===============================
-# SETELAH DIALOG
+# SETELAH DIALOG WOW
 # ===============================
 func _on_wow_finished():
 	phase = Phase.PLAYER_CONTROL
@@ -322,7 +319,6 @@ func _on_wow_finished():
 	here.visible = true
 	here2.visible = true
 	here3.visible = true
-
 
 	item_food_ui.panel_closed.connect(_on_panel_closed)
 
@@ -338,50 +334,39 @@ func _on_wow_finished():
 	var item4 = get_node(asam_pedas_path)
 	item4.item_interacted.connect(_on_item_interacted)
 
-
 func _on_item_interacted(item_name, description, texture):
-	print("_on_item_interacted called! ", item_name)
 	if phase != Phase.PLAYER_CONTROL:
-		print("returning early! phase is: ", phase)
 		return
-	print("item_food_ui is: ", item_food_ui)
-	print("calling show_item")
 	item_food_ui.show_item(item_name, description, texture)
 	ampong.can_move = false
 
 func _on_panel_closed():
 	ampong.can_move = true
+
 # ===============================
-# TRIGGER - dipanggil dari ExitToKitchen.gd
+# TRIGGER - go to scene 11
 # ===============================
 func go_to_scene11():
 	if phase != Phase.PLAYER_CONTROL:
-		return  # Don't trigger during cutscene
-
+		return
 	ampong.can_move = false
-# Disable mouse on ALL possible blocking UIs
 	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
 	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_DISABLED
-
 	confirm_ui.visible = true
 
 func _on_confirm_yes():
-	print("YES CLICKED")   # ← add this
 	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
 	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
 	confirm_ui.visible = false
 	quest_ui.hide_quest()
-
 	hitam.modulate.a = 0.0
 	hitam.visible = true
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
-
 	get_tree().change_scene_to_file("res://Scene 11.tscn")
 
 func _on_confirm_no():
-	print("NO CLICKED")
 	get_node(dialogue_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
 	get_node(quest_ui_path).process_mode = Node.PROCESS_MODE_INHERIT
 	confirm_ui.visible = false
