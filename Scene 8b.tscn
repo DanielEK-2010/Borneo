@@ -1230,7 +1230,7 @@ shape = SubResource("CircleShape2D_krfa0")
 position = Vector2(26, 15)
 script = ExtResource("19_4ythr")
 item_name = "Tumpi"
-item_description = ""
+item_description = "Kue berbahan dasar tepung beras, tepung ketan, santan, dan gula merah yang dicampur dan digoreng hingga keemasan. Dengan rasa manis legit dan tekstur kenyal, kue satu ini sering ditemui di acara-acara adat Dayak."
 item_texture = ExtResource("24_w5qpo")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
