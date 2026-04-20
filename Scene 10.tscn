@@ -1354,6 +1354,7 @@ asam_pedas_path = NodePath("../Asam_pedas")
 dress_up_scene = ExtResource("5_jejys")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("4_uaxrh")]
+layer = 30
 
 [node name="QuestUI2" parent="." unique_id=1151423946 instance=ExtResource("5_86unm")]
 

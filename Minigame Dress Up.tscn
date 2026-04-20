@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://c4re4n6nsortx" path="res://minigame_dress_up.gd" id="1_612jc"]
 [ext_resource type="Texture2D" uid="uid://c8s46n23l26kg" path="res://AN DRESS UP! BGBGBG.png" id="2_1r14b"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="2_j2m80"]
-[ext_resource type="Texture2D" uid="uid://cw48bbpuscjff" path="res://an NOT naked.png" id="4_nyuf6"]
 [ext_resource type="Texture2D" uid="uid://dpj74uji5e1j" path="res://AN DRESS UP! JAWA fit.png" id="5_nyuf6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8mr1y"]
@@ -12,45 +11,70 @@ bg_color = Color(0, 0, 0, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ilg1f"]
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j2m80"]
+bg_color = Color(0.4048163, 0.21451595, 0.04943861, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbrsk"]
 bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lxetr"]
 bg_color = Color(1, 1, 1, 1)
 
-[node name="DressUpScene" type="Node2D" unique_id=2031791509]
+[node name="DressUpScene" type="Node2D" unique_id=91811639]
 script = ExtResource("1_612jc")
 
-[node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("2_j2m80")]
-
-[node name="AnDressUp!Bgbgbg" type="Sprite2D" parent="." unique_id=1310062415]
-position = Vector2(1012, 1025)
-texture = ExtResource("2_1r14b")
-
-[node name="AnNotNaked" type="Sprite2D" parent="." unique_id=751196449]
-position = Vector2(1012, 1025)
-texture = ExtResource("4_nyuf6")
-
-[node name="An_Clothes" type="Sprite2D" parent="." unique_id=1264468555]
-position = Vector2(1011, 1023)
-texture = ExtResource("5_nyuf6")
-
-[node name="UI" type="Control" parent="." unique_id=1159216779]
-layout_mode = 3
+[node name="Hitam" type="ColorRect" parent="." unique_id=361081953]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -830.0
-offset_top = -181.0
+offset_left = -88.0
+offset_top = -105.0
+offset_right = 1198.0
+offset_bottom = 692.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0, 0, 0, 0.46666667)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=958163066]
+position = Vector2(276, 13)
+scale = Vector2(0.3, 0.3)
+
+[node name="AnDressUp!Bgbgbg" type="Sprite2D" parent="Sprite2D" unique_id=1310062415]
+position = Vector2(1012, 1025)
+texture = ExtResource("2_1r14b")
+
+[node name="An_Clothes" type="Sprite2D" parent="Sprite2D" unique_id=1264468555]
+position = Vector2(1011, 1023)
+texture = ExtResource("5_nyuf6")
+
+[node name="UI" type="Control" parent="." unique_id=1158349950]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 276.0
+offset_top = 13.0
+offset_right = 276.0
+offset_bottom = 13.0
+scale = Vector2(0.3, 0.3)
 
 [node name="FinishButton" type="Button" parent="UI" unique_id=1467856415]
 layout_mode = 0
-offset_left = 2225.0
-offset_top = 2005.0
-offset_right = 2562.0
-offset_bottom = 2101.0
+offset_left = 1393.3331
+offset_top = 1826.6666
+offset_right = 1730.3331
+offset_bottom = 1922.6666
+focus_mode = 0
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_8mr1y")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ilg1f")
@@ -58,17 +82,23 @@ text = "Finish"
 
 [node name="DialogueLabel" type="Label" parent="UI" unique_id=963561433]
 layout_mode = 0
-offset_left = 1960.0
-offset_top = 1788.0
-offset_right = 2793.0
-offset_bottom = 1981.0
+offset_left = 1169.9999
+offset_top = 130.0
+offset_right = 1903.3334
+offset_bottom = 323.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_j2m80")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Right" type="Button" parent="UI" unique_id=1954710910]
 layout_mode = 0
-offset_left = 2660.0
-offset_top = 1244.0
-offset_right = 2763.0
-offset_bottom = 1496.0
+offset_left = 1854.0
+offset_top = 903.0
+offset_right = 1957.0
+offset_bottom = 1155.0
+focus_mode = 0
 theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = SubResource("StyleBoxFlat_lbrsk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lxetr")
@@ -76,11 +106,15 @@ text = ">"
 
 [node name="Left" type="Button" parent="UI" unique_id=818110212]
 layout_mode = 0
-offset_left = 1984.0
-offset_top = 1241.0
-offset_right = 2087.0
-offset_bottom = 1493.0
+offset_left = 1126.0
+offset_top = 899.0
+offset_right = 1229.0
+offset_bottom = 1151.0
+focus_mode = 0
 theme_override_font_sizes/font_size = 100
 theme_override_styles/normal = SubResource("StyleBoxFlat_lbrsk")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_lxetr")
 text = "<"
+
+[node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("2_j2m80")]
+layer = 30

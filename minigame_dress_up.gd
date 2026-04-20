@@ -2,11 +2,10 @@ extends Node2D
 
 signal dress_up_finished(chosen_outfit: int)
 
-# ===== DATA BAJU =====
 var outfits = [
 	{
 		"name": "Baju Bali",
-		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP!  BALI fit.png"),  # ganti path sesuai asset
+		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP!  BALI fit.png"),
 		"comments": [
 			"Wah, baju ini cantik sekali!",
 			"Warnanya indah, cocok untukmu!",
@@ -15,16 +14,16 @@ var outfits = [
 	},
 	{
 		"name": "Baju Jawa",
-		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! JAWA fit.png"),  # ganti path sesuai asset
+		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! JAWA fit.png"),
 		"comments": [
-			"Hmm, warna biru yang elegan...",
+			"Hmm, baju ini elegan sekali...",
 			"Seperti langit sore hari!",
 			"Cocok juga nih!"
 		]
 	},
 	{
 		"name": "Baju Melayu",
-		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! melayu fit.png"),  # ganti path sesuai asset
+		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! melayu fit.png"),
 		"comments": [
 			"Wah, segar sekali warnanya!",
 			"Seperti daun yang baru tumbuh!",
@@ -35,7 +34,7 @@ var outfits = [
 
 var current_index = 0
 
-@onready var an_clothes = $An_Clothes
+@onready var an_clothes = $Sprite2D/An_Clothes
 @onready var right_btn = $UI/Right
 @onready var left_btn = $UI/Left
 @onready var finish_btn = $UI/FinishButton
@@ -43,9 +42,18 @@ var current_index = 0
 @onready var dialogue_ui = $DialogueUI
 
 func _ready():
+	right_btn.focus_mode = Control.FOCUS_NONE
+	left_btn.focus_mode = Control.FOCUS_NONE
+	finish_btn.focus_mode = Control.FOCUS_NONE
+
 	right_btn.pressed.connect(_on_right)
 	left_btn.pressed.connect(_on_left)
 	finish_btn.pressed.connect(_on_finish)
+
+	# HAPUS baris Camera2D — tidak dipakai lagi
+	# $Camera2D.zoom = Vector2(0.576, 0.576)
+	# $Camera2D.make_current()
+
 	_update_display()
 
 func _on_right():
@@ -61,6 +69,7 @@ func _on_left():
 func _update_display():
 	an_clothes.texture = outfits[current_index]["texture"]
 	name_label.text = outfits[current_index]["name"]
+	name_label.z_index = 30
 
 func _show_comment():
 	var comments = outfits[current_index]["comments"]
