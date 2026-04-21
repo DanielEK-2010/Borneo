@@ -336,6 +336,13 @@ func _transition2():
 # ===============================
 func start_dialog_lampion():
 	phase = Phase.CUTSCENE
+	here.visible = false
+	here2.visible = false
+	here3.visible = false
+	here4.visible = false
+	here5.visible = false
+	here6.visible = false
+
 	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 1, "text": "Kami juga ada upacara adat yang bernama Bakar Wangkang"},
 		{"name": "Ampong", "emotion": 2, "text": "Bakar? Wow pakai api dong!"},

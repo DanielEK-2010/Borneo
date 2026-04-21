@@ -1446,7 +1446,7 @@ shape = SubResource("CircleShape2D_gafra")
 position = Vector2(16, 184)
 script = ExtResource("25_vgpkj")
 item_name = "Kue keranjang"
-item_description = "Wow"
+item_description = "Kue berbahan dasar tepung ketan, gula, dan air dengan rasa manis dan tekstur kenyal serta lengket. Kue keranjang ini seringkali menyimbolkan keberuntungan di tahun baru yang semakin meningkat dan hubungan keluarga yang erat atau kebersamaan. Kue ini seringkali disajikan dan dibagikan kepada anggota keluarga pada saat imlek."
 item_texture = ExtResource("28_8jooc")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
@@ -1479,7 +1479,7 @@ shape = SubResource("CircleShape2D_0ia73")
 position = Vector2(94, 183)
 script = ExtResource("25_vgpkj")
 item_name = "Kue Bulan"
-item_description = ""
+item_description = "Kue bundar berwarna keemasan dengan kulit tebal dan berbagai isi, termasuk telur asin dan kacang hijau, antara lain. Kue ini sering disajikan dalam acara penting Tionghua, seperti festival kue bulan, karena rasanya yang beragam dan teksturnya yang lembut."
 item_texture = ExtResource("27_1kfyg")
 food_panel_ui_path = NodePath("../Item_food_ui")
 

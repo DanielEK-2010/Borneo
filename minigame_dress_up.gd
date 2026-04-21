@@ -4,7 +4,6 @@ signal dress_up_finished(chosen_outfit: int)
 
 var outfits = [
 	{
-		"name": "Baju Bali",
 		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP!  BALI fit.png"),
 		"comments": [
 			"Wah, baju ini cantik sekali!",
@@ -13,7 +12,6 @@ var outfits = [
 		]
 	},
 	{
-		"name": "Baju Jawa",
 		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! JAWA fit.png"),
 		"comments": [
 			"Hmm, baju ini elegan sekali...",
@@ -22,7 +20,6 @@ var outfits = [
 		]
 	},
 	{
-		"name": "Baju Melayu",
 		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP! melayu fit.png"),
 		"comments": [
 			"Wah, segar sekali warnanya!",
@@ -68,8 +65,6 @@ func _on_left():
 
 func _update_display():
 	an_clothes.texture = outfits[current_index]["texture"]
-	name_label.text = outfits[current_index]["name"]
-	name_label.z_index = 30
 
 func _show_comment():
 	var comments = outfits[current_index]["comments"]
