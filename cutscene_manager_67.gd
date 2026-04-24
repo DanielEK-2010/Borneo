@@ -7,6 +7,8 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var item_food_ui_path : NodePath
+@export var rumah_radakng_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(2, 300)
 @export var ampong_target : Vector2 = Vector2(2, 108)
@@ -25,6 +27,8 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var item_food_ui = get_node(item_food_ui_path)
+@onready var rumah_radakng = get_node(rumah_radakng_path)
 
 # ===============================
 #READY
@@ -111,7 +115,25 @@ func _on_openingg_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press [i]e[/i] to interact")
+	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press e to interact on !")
+
+	item_food_ui.panel_closed.connect(_on_panel_closed)
+
+	var item1 = get_node(rumah_radakng_path)
+	item1.item_interacted.connect(_on_item_interacted)
+
+func _on_item_interacted(item_name, description, texture):
+	print("_on_item_interacted called! ", item_name)
+	if phase != Phase.PLAYER_CONTROL:
+		print("returning early! phase is: ", phase)
+		return
+	print("item_food_ui is: ", item_food_ui)
+	print("calling show_item")
+	item_food_ui.show_item(item_name, description, texture)
+	ampong.can_move = false
+
+func _on_panel_closed():
+	ampong.can_move = true
 
 # ===============================
 # TRIGGER - dipanggil dari ExitKitchen.gd

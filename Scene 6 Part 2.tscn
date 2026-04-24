@@ -16,6 +16,10 @@
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="14_p5ria"]
 [ext_resource type="Texture2D" uid="uid://osj43olyfh1d" path="res://yaxisscene6.png" id="15_syh2o"]
 [ext_resource type="Script" uid="uid://dv2kbemiad1nb" path="res://enter_rumah_panjang.gd" id="16_7cu7m"]
+[ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="17_ucite"]
+[ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="18_w5ta4"]
+[ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="19_xh5cp"]
+[ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="20_aiaav"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("2_3v1hg")
@@ -593,6 +597,9 @@ radius = 10.440307
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l4erg"]
 size = Vector2(0.101299524, 0.002442504)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_4duxg"]
+radius = 30.413813
+
 [node name="Scene6" type="Node2D" unique_id=2068975585]
 
 [node name="CutsceneManager_6" type="Node" parent="." unique_id=795510504]
@@ -604,6 +611,8 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI")
 quest_ui_path = NodePath("../QuestUI")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+item_food_ui_path = NodePath("../Item_food_ui")
+rumah_radakng_path = NodePath("../Rumah_radakng")
 
 [node name="An" type="CharacterBody2D" parent="." unique_id=838830463]
 top_level = true
@@ -697,7 +706,7 @@ editor_draw_limits = true
 script = ExtResource("5_syh2o")
 ampong_path = NodePath("../Ampong")
 
-[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1823752737]
+[node name="Ampong" type="CharacterBody2D" parent="." unique_id=1823752737 groups=["player"]]
 top_level = true
 y_sort_enabled = true
 position = Vector2(2, -73)
@@ -774,5 +783,68 @@ scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_l4erg")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1326764657]
+
+[node name="Rumah_radakng" type="Area2D" parent="." unique_id=756067643]
+position = Vector2(-46, -134)
+script = ExtResource("17_ucite")
+item_name = "Rumah Radakng (Rumah Panjang)"
+item_description = ""
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rumah_radakng" unique_id=1503348019]
+shape = SubResource("CircleShape2D_4duxg")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=819621978]
+z_index = 7
+texture_filter = 1
+position = Vector2(-46, -144)
+texture = ExtResource("19_xh5cp")
+
+[node name="Item_food_ui" type="CanvasLayer" parent="." unique_id=1708542222]
+layer = 100
+script = ExtResource("20_aiaav")
+
+[node name="Panel" type="Panel" parent="Item_food_ui" unique_id=1982142078]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 400.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Item_food_ui/Panel" unique_id=592690384]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Item_food_ui/Panel/HBoxContainer" unique_id=1167653529]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("18_w5ta4")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Item_food_ui/Panel/HBoxContainer" unique_id=929612154]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=1490871762]
+layout_mode = 2
+text = "bro
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Item_food_ui/Panel/HBoxContainer/VBoxContainer" unique_id=1961704508]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 14
+text = "verry yummy pls try "
+fit_content = true
 
 [connection signal="body_entered" from="EnterRumahPanjang" to="EnterRumahPanjang" method="_on_body_entered"]
