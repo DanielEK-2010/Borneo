@@ -7,6 +7,9 @@ extends Node
 @export var dialogue_ui_path : NodePath
 @export var quest_ui_path : NodePath
 @export var hitam_path : NodePath
+@export var rumah_melayu_path : NodePath
+@export var here_path : NodePath
+@export var item_food_ui_path : NodePath
 
 @export var ampong_start : Vector2 = Vector2(3, 115)
 @export var amin_start : Vector2 = Vector2(21, 115)
@@ -22,6 +25,9 @@ var phase: Phase = Phase.CUTSCENE
 @onready var dialogue_ui = get_node(dialogue_ui_path)
 @onready var quest_ui = get_node(quest_ui_path)
 @onready var hitam = get_node(hitam_path)
+@onready var rumah_melayu = get_node(rumah_melayu_path)
+@onready var here = get_node(here_path)
+@onready var item_food_ui = get_node(item_food_ui_path)
 
 # ===============================
 #READY
@@ -53,6 +59,8 @@ func start_opening():
 	await tween.finished
 	hitam.visible = false
 
+	here.visible = false
+
 	await get_tree().create_timer(0.3).timeout
 	start_dialog_opening()
 
@@ -71,10 +79,32 @@ func start_dialog_opening():
 # ===============================
 func _on_opening_finished():
 	phase = Phase.PLAYER_CONTROL
+
+	here.visible = true
+
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Masuk ke dalam Rumah Panggung")
+	quest_ui.show_quest("Masuk ke dalam Rumah Panggung, Press e to interact with !")
+	
+	item_food_ui.panel_closed.connect(_on_panel_closed)
+
+	var item1 = get_node(rumah_melayu_path)
+	item1.item_interacted.connect(_on_item_interacted)
+
+
+func _on_item_interacted(item_name, description, texture):
+	print("_on_item_interacted called! ", item_name)
+	if phase != Phase.PLAYER_CONTROL:
+		print("returning early! phase is: ", phase)
+		return
+	print("item_food_ui is: ", item_food_ui)
+	print("calling show_item")
+	item_food_ui.show_item(item_name, description, texture)
+	ampong.can_move = false
+
+func _on_panel_closed():
+	ampong.can_move = true
 
 # ===============================
 # TRIGGER - dipanggil dari EnterHouse.gd

@@ -18,6 +18,7 @@
 [ext_resource type="Script" uid="uid://dv2kbemiad1nb" path="res://enter_rumah_panjang.gd" id="16_7cu7m"]
 [ext_resource type="Script" uid="uid://d3o28twsh5tp1" path="res://manok_pansoh.gd" id="17_ucite"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="18_w5ta4"]
+[ext_resource type="Texture2D" uid="uid://cr5ofhuf0bmfo" path="res://Rumah radakng.jpg" id="18_xh5cp"]
 [ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="19_xh5cp"]
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="20_aiaav"]
 
@@ -788,7 +789,8 @@ shape = SubResource("RectangleShape2D_l4erg")
 position = Vector2(-46, -134)
 script = ExtResource("17_ucite")
 item_name = "Rumah Radakng (Rumah Panjang)"
-item_description = ""
+item_description = "Rumah Panjang atau Rumah Betang khas Dayak Kanayatn di Pontianak ini berbentuk panggung dari kayu dengan lantai setinggi 2 meter dari tanah untuk menghindari binatang buas dan musuh, serta dilengkapi bilik-bilik untuk tiap keluarga. Dahulu digunakan sebagai tempat tinggal sekaligus pusat kegiatan tradisional masyarakat Dayak Kanayatn."
+item_texture = ExtResource("18_xh5cp")
 food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rumah_radakng" unique_id=1503348019]

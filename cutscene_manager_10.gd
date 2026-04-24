@@ -265,7 +265,7 @@ func _on_wow_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Pergi ke beranda")
+	quest_ui.show_quest("Pergi ke beranda, Press e to interact with !")
 	exit_to_beranda.get_node("CollisionShape2D").disabled = false
 	get_node(here_path).visible = true
 	get_node(here2_path).visible = true

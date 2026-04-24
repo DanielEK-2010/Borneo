@@ -115,7 +115,7 @@ func _on_openingg_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press e to interact on !")
+	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press e to interact with !")
 
 	item_food_ui.panel_closed.connect(_on_panel_closed)
 

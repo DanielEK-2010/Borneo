@@ -167,7 +167,7 @@ func _on_tumpi_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Jelajahi rumah Radank, Press [i]e[/i] to interact")
+	quest_ui.show_quest("Jelajahi rumah Radank, Press e to interact with !")
 
 	here.visible = true
 	here2.visible = true
