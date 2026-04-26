@@ -1140,6 +1140,7 @@ shape = SubResource("RectangleShape2D_2kpu5")
 script = ExtResource("19_4ythr")
 item_description = "Ayam berbumbu serai, jahe, dan rempah hutan yang dimasak di dalam bambu muda, ditutup daun pisang, lalu dibakar selama 1–2 jam hingga daging empuk dan beraroma bambu khas. Hidangan utama dalam upacara Gawai dan penyambutan tamu ini melambangkan kearifan lokal Dayak dalam memanfaatkan alam sebagai alat masak sekaligus wadah saji."
 item_texture = ExtResource("20_4ythr")
+food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Manok_pansoh" unique_id=382875303]
 position = Vector2(108, 39)

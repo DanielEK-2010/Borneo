@@ -20,6 +20,7 @@ extends Node
 @export var here4_path : NodePath
 @export var here5_path : NodePath
 @export var here6_path : NodePath
+@export var here7_path : NodePath
 @export var chongsam_path : NodePath
 @export var zhongsan_path : NodePath
 @export var kue_keranjang_path : NodePath
@@ -27,6 +28,7 @@ extends Node
 @export var lek_tau_suan_path : NodePath
 @export var kue_bulan_path : NodePath
 @export var item_food_ui_path : NodePath
+@export var rumah_tulou_path : NodePath
 
 @export var ampong_spawn : Vector2 = Vector2(0, 255)
 @export var ampong_target : Vector2 = Vector2(0, 219)
@@ -66,11 +68,13 @@ var phase: Phase = Phase.CUTSCENE
 @onready var here4 = get_node(here4_path)
 @onready var here5 = get_node(here5_path)
 @onready var here6 = get_node(here6_path)
+@onready var here7 = get_node(here7_path)
 @onready var kue_keranjang = get_node(kue_keranjang_path)
 @onready var choi_pan = get_node(choi_pan_path)
 @onready var lek_tau_suan = get_node(lek_tau_suan_path)
 @onready var kue_bulan = get_node(kue_bulan_path)
 @onready var item_food_ui = get_node(item_food_ui_path)
+@onready var rumah_tulou = get_node(rumah_tulou_path)
 
 @export var writing_scene : PackedScene
 
@@ -97,6 +101,7 @@ func _ready():
 	here4.visible = false
 	here5.visible = false
 	here6.visible = false
+	here7.visible = false
 
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
@@ -229,7 +234,7 @@ func _on_makan_makan_finished():
 	phase = Phase.PLAYER_CONTROL
 	ampong.can_move = true
 	amin.start_follow()
-	quest_ui.show_quest("Jelajahi rumah An. Bicaralah kepada An jika sudah selesai")
+	quest_ui.show_quest("Jelajahi rumah An. Bicaralah kepada An jika sudah selesai, Press e to interact with !")
 	
 	here.visible = true
 	here2.visible = true
@@ -257,6 +262,9 @@ func _on_makan_makan_finished():
 
 	var item6 = get_node(kue_bulan_path)
 	item6.item_interacted.connect(_on_item_interacted)
+
+	var item7 = get_node(rumah_tulou_path)
+	item7.item_interacted.connect(_on_item_interacted)
 
 
 func _on_item_interacted(item_name, description, texture):

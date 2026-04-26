@@ -33,6 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://cvf8rtv7bnqe2" path="res://zhongshan.webp" id="27_visyk"]
 [ext_resource type="Texture2D" uid="uid://dax8lobgh5dd5" path="res://Kue Keranjang.webp" id="28_8jooc"]
 [ext_resource type="Texture2D" uid="uid://cudldgpc0kqen" path="res://Choi Pan2.webp" id="29_3k5h0"]
+[ext_resource type="Texture2D" uid="uid://brwebtym27qyb" path="res://Rumah tulou.webp" id="34_visyk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -1191,6 +1192,7 @@ here3_path = NodePath("../Here3")
 here4_path = NodePath("../Here4")
 here5_path = NodePath("../Here5")
 here6_path = NodePath("../Here6")
+here7_path = NodePath("../Here7")
 chongsam_path = NodePath("../Chongsam")
 zhongsan_path = NodePath("../Zhongsan")
 kue_keranjang_path = NodePath("../Kue_keranjang")
@@ -1198,6 +1200,7 @@ choi_pan_path = NodePath("../Choi_pan")
 lek_tau_suan_path = NodePath("../Lek_tau_suan")
 kue_bulan_path = NodePath("../Kue_bulan")
 item_food_ui_path = NodePath("../Item_food_ui")
+rumah_tulou_path = NodePath("../Rumah_tulou")
 writing_scene = ExtResource("16_h5vh1")
 
 [node name="Ampong" type="CharacterBody2D" parent="." unique_id=1757955243 groups=["player"]]
@@ -1532,6 +1535,22 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
+
+[node name="Rumah_tulou" type="Area2D" parent="." unique_id=2070503042]
+position = Vector2(77, 81)
+script = ExtResource("25_vgpkj")
+item_name = "Rumah Tulou"
+item_description = "Bangunan bundar atau persegi berlantai banyak mengelilingi halaman tengah, dengan dinding tanah liat setebal 1–2 meter sebagai benteng yang mampu menampung ratusan orang dari satu klan. Di dalamnya terdapat ruang makan bersama, altar leluhur, sumur, dan lumbung. Arsitektur asal Fujian, Tiongkok ini dibawa masyarakat Hakka ke Kalimantan Barat, dan kini beradaptasi menjadi ruko berjejer dan klenteng klan sebagai pusat komunitas."
+item_texture = ExtResource("34_visyk")
+food_panel_ui_path = NodePath("../Item_food_ui")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Rumah_tulou" unique_id=1511236904]
+shape = SubResource("CircleShape2D_bcor7")
+
+[node name="Here7" type="Sprite2D" parent="." unique_id=295751245]
+texture_filter = 1
+position = Vector2(78, 72)
+texture = ExtResource("23_5orut")
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]
