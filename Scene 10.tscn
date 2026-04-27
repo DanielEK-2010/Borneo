@@ -1564,7 +1564,7 @@ texture = ExtResource("24_m5vob")
 [node name="Baju_kurung" type="Area2D" parent="." unique_id=218731352]
 position = Vector2(-107, -64)
 script = ExtResource("25_4sxyy")
-item_name = "Baju Kurung"
+item_name = "Buang Kuureng"
 item_description = "Baju kurung khas Melayu Kalimantan Barat yang hadir dalam dua model: lengan pendek (Kuurung Sapek Tangan) dan lengan panjang (Kurung Langke Tangan), berbahan kain tenun atau songket bermotif khas berwarna cerah. Dilengkapi selendang, kain bawahan, serta aksesori emas seperti kalung, gelang, dan pending, pakaian ini melambangkan kesopanan dan keanggunan dalam upacara pernikahan dan acara adat."
 item_texture = ExtResource("26_44naw")
 food_panel_ui_path = NodePath("../Item_food_ui")
