@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cv0ay342kb1xe"]
 
+[ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_8go5u"]
 [ext_resource type="Script" uid="uid://dve4wigoncvl" path="res://area_2d_2.gd" id="1_g88od"]
 [ext_resource type="Texture2D" uid="uid://bc5soq1pyhn0a" path="res://Aminn Picture 2.png" id="1_gfgqj"]
 [ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="2_gfgqj"]
+[ext_resource type="Texture2D" uid="uid://fdgdrjqbgafj" path="res://BOWL1FLOUR_1.png" id="5_88aof"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gfgqj"]
 radius = 159.24286
@@ -10,6 +12,11 @@ radius = 159.24286
 [sub_resource type="CircleShape2D" id="CircleShape2D_8go5u"]
 
 [node name="Node2D" type="Node2D" unique_id=2034975581]
+
+[node name="Bg1Cooking" type="Sprite2D" parent="." unique_id=407863083]
+position = Vector2(575.99994, 325.00003)
+scale = Vector2(0.578, 0.325)
+texture = ExtResource("1_8go5u")
 
 [node name="Bowl" type="Sprite2D" parent="." unique_id=973482142]
 position = Vector2(186.99998, 86.99999)
@@ -34,5 +41,10 @@ texture = ExtResource("2_gfgqj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1430860464]
 position = Vector2(85, -3)
 shape = SubResource("CircleShape2D_8go5u")
+
+[node name="Bowl1flour1" type="Sprite2D" parent="." unique_id=1423037055]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_88aof")
 
 [connection signal="area_shape_entered" from="Area2D2" to="Area2D2" method="_on_area_shape_entered"]
