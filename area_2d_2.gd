@@ -46,5 +46,5 @@ func add_to_bowl():
 	pass
 
 
-func _on_area_shape_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+func _on_area_shape_entered(_area_rid, _area, _area_shape_index, _local_shape_index):
 	pass # Replace with function body.

@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://cv0ay342kb1xe"]
 
 [ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_8go5u"]
-[ext_resource type="Script" uid="uid://dve4wigoncvl" path="res://area_2d_2.gd" id="1_g88od"]
-[ext_resource type="Texture2D" uid="uid://bc5soq1pyhn0a" path="res://Aminn Picture 2.png" id="1_gfgqj"]
-[ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="2_gfgqj"]
+[ext_resource type="Script" uid="uid://pfaew3aueuqn" path="res://bigbowl.gd" id="4_14sla"]
+[ext_resource type="Script" uid="uid://b1dc081pkh03l" path="res://smallbowl.gd" id="4_bnvlr"]
 [ext_resource type="Texture2D" uid="uid://fdgdrjqbgafj" path="res://BOWL1FLOUR_1.png" id="5_88aof"]
 [ext_resource type="Texture2D" uid="uid://d10h2dyo57pad" path="res://BOWL1FULLMIX2_2.png" id="6_bnvlr"]
 [ext_resource type="Texture2D" uid="uid://dlgcalygri4dy" path="res://BOWL1FULLMIX_2.png" id="7_14sla"]
@@ -17,106 +16,104 @@
 [ext_resource type="Texture2D" uid="uid://c23y3xujm06tu" path="res://BOWL3EMPTY_2.png" id="15_ivrlk"]
 [ext_resource type="Texture2D" uid="uid://6pgr8g2se2pr" path="res://BOWL3FULL_1.png" id="16_gn231"]
 [ext_resource type="Texture2D" uid="uid://cmoa55t1hl3ea" path="res://BOWL3FULL_2.png" id="17_8qiee"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_gfgqj"]
-radius = 159.24286
+[ext_resource type="Texture2D" uid="uid://bnwgwme3lu5po" path="res://BG_2_COOKING.png" id="18_14sla"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8go5u"]
+radius = 149.08386
 
 [node name="Node2D" type="Node2D" unique_id=2034975581]
 
 [node name="Bg1Cooking" type="Sprite2D" parent="." unique_id=407863083]
+texture_filter = 1
 position = Vector2(575.99994, 325.00003)
 scale = Vector2(0.578, 0.325)
 texture = ExtResource("1_8go5u")
 
-[node name="Bowl" type="Sprite2D" parent="." unique_id=973482142]
-position = Vector2(186.99998, 86.99999)
-scale = Vector2(0.15404412, 0.17035715)
-texture = ExtResource("1_gfgqj")
-
-[node name="Bowl_area" type="Area2D" parent="Bowl" unique_id=83741022]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bowl/Bowl_area" unique_id=970012136]
-position = Vector2(-12.983193, 5.870051)
-scale = Vector2(0.99999994, 0.99999994)
-shape = SubResource("CircleShape2D_gfgqj")
-
-[node name="Area2D2" type="Area2D" parent="." unique_id=1842608860]
-script = ExtResource("1_g88od")
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D2" unique_id=1666531742]
-position = Vector2(84, -3.9999998)
-scale = Vector2(0.2109375, 0.34375)
-texture = ExtResource("2_gfgqj")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1430860464]
-position = Vector2(85, -3)
-shape = SubResource("CircleShape2D_8go5u")
-
 [node name="Bowl1flour1" type="Sprite2D" parent="." unique_id=1423037055]
-position = Vector2(950.99994, 586)
+position = Vector2(575, 395)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_88aof")
 
 [node name="Bowl1fullmix2_2" type="Sprite2D" parent="." unique_id=134309497]
-position = Vector2(950.99994, 586)
+position = Vector2(1549.9999, -14.9999695)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("6_bnvlr")
 
 [node name="Bowl1fullmix2" type="Sprite2D" parent="." unique_id=342263296]
-position = Vector2(950.99994, 586)
+position = Vector2(1600, 377.99997)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("7_14sla")
 
 [node name="Bowl1full1" type="Sprite2D" parent="." unique_id=1222141295]
-position = Vector2(950.99994, 590)
+position = Vector2(575, 395)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("8_g8h1h")
 
 [node name="Bowl1thing1" type="Sprite2D" parent="." unique_id=166579489]
-position = Vector2(950.99994, 586)
+position = Vector2(575, 395)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("9_xuu2u")
 
 [node name="Bowl2empty1" type="Sprite2D" parent="." unique_id=567114945]
-position = Vector2(950.99994, 586)
+position = Vector2(1038, 315)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("10_3xp64")
 
 [node name="Bowl2empty2" type="Sprite2D" parent="." unique_id=1069902489]
-position = Vector2(950.99994, 586)
+position = Vector2(525.00006, 398)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("11_7sigh")
 
 [node name="Bowl2full1" type="Sprite2D" parent="." unique_id=240877437]
-position = Vector2(950.99994, 586)
+position = Vector2(1038, 315)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("12_gjnlr")
+script = ExtResource("4_bnvlr")
+full_texture = ExtResource("12_gjnlr")
+empty_texture = ExtResource("10_3xp64")
 
 [node name="Bowl2full2" type="Sprite2D" parent="." unique_id=325187159]
-position = Vector2(950.99994, 586)
+position = Vector2(525, 398)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("13_nvcoc")
 
 [node name="Bowl3empty1" type="Sprite2D" parent="." unique_id=1369269119]
-position = Vector2(950.99994, 586)
+position = Vector2(130, 325)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("14_8fstt")
 
 [node name="Bowl3empty2" type="Sprite2D" parent="." unique_id=881015879]
-position = Vector2(950.99994, 586)
+position = Vector2(635, 415.00003)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("15_ivrlk")
 
 [node name="Bowl3full1" type="Sprite2D" parent="." unique_id=160044681]
-position = Vector2(950.99994, 586)
+position = Vector2(130, 325)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("16_gn231")
 
 [node name="Bowl3full2" type="Sprite2D" parent="." unique_id=858597083]
-position = Vector2(950.99994, 586)
+position = Vector2(635, 415)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("17_8qiee")
 
-[connection signal="area_shape_entered" from="Area2D2" to="Area2D2" method="_on_area_shape_entered"]
+[node name="Bg1Cooking2" type="Sprite2D" parent="." unique_id=308867154]
+z_index = -1
+texture_filter = 1
+position = Vector2(575.99994, 325.00003)
+scale = Vector2(0.578, 0.325)
+texture = ExtResource("18_14sla")
+
+[node name="Bowl area" type="Area2D" parent="." unique_id=1842608860]
+z_index = 1
+position = Vector2(575, 275)
+script = ExtResource("4_14sla")
+skin_empty = ExtResource("9_xuu2u")
+skin_quarter = ExtResource("9_xuu2u")
+skin_half = ExtResource("5_88aof")
+skin_full = ExtResource("5_88aof")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bowl area" unique_id=1430860464]
+shape = SubResource("CircleShape2D_8go5u")
+
+[connection signal="area_shape_entered" from="Bowl area" to="Bowl area" method="_on_area_shape_entered"]
