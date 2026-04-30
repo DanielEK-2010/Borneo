@@ -5,6 +5,18 @@
 [ext_resource type="Texture2D" uid="uid://bc5soq1pyhn0a" path="res://Aminn Picture 2.png" id="1_gfgqj"]
 [ext_resource type="Texture2D" uid="uid://bi5gbf0166r5y" path="res://icon.svg" id="2_gfgqj"]
 [ext_resource type="Texture2D" uid="uid://fdgdrjqbgafj" path="res://BOWL1FLOUR_1.png" id="5_88aof"]
+[ext_resource type="Texture2D" uid="uid://d10h2dyo57pad" path="res://BOWL1FULLMIX2_2.png" id="6_bnvlr"]
+[ext_resource type="Texture2D" uid="uid://dlgcalygri4dy" path="res://BOWL1FULLMIX_2.png" id="7_14sla"]
+[ext_resource type="Texture2D" uid="uid://djbgaemjoc2kd" path="res://bOWL1FULL_1.png" id="8_g8h1h"]
+[ext_resource type="Texture2D" uid="uid://cjo7ekxp01pb7" path="res://BOWL1THING_1.png" id="9_xuu2u"]
+[ext_resource type="Texture2D" uid="uid://4qisj48r7sf4" path="res://BOWL2EMPTY_1.png" id="10_3xp64"]
+[ext_resource type="Texture2D" uid="uid://b8m5dgbwxh0t1" path="res://BOWL2EMPTY_2.png" id="11_7sigh"]
+[ext_resource type="Texture2D" uid="uid://be0nnlnowtqfq" path="res://BOWL2FULL_1.png" id="12_gjnlr"]
+[ext_resource type="Texture2D" uid="uid://b7i5flur473o6" path="res://BOWL2FULL_2.png" id="13_nvcoc"]
+[ext_resource type="Texture2D" uid="uid://5kumuvw0qhx8" path="res://BOWL3EMPTY_1.png" id="14_8fstt"]
+[ext_resource type="Texture2D" uid="uid://c23y3xujm06tu" path="res://BOWL3EMPTY_2.png" id="15_ivrlk"]
+[ext_resource type="Texture2D" uid="uid://6pgr8g2se2pr" path="res://BOWL3FULL_1.png" id="16_gn231"]
+[ext_resource type="Texture2D" uid="uid://cmoa55t1hl3ea" path="res://BOWL3FULL_2.png" id="17_8qiee"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gfgqj"]
 radius = 159.24286
@@ -46,5 +58,65 @@ shape = SubResource("CircleShape2D_8go5u")
 position = Vector2(950.99994, 586)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("5_88aof")
+
+[node name="Bowl1fullmix2_2" type="Sprite2D" parent="." unique_id=134309497]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_bnvlr")
+
+[node name="Bowl1fullmix2" type="Sprite2D" parent="." unique_id=342263296]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("7_14sla")
+
+[node name="Bowl1full1" type="Sprite2D" parent="." unique_id=1222141295]
+position = Vector2(950.99994, 590)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("8_g8h1h")
+
+[node name="Bowl1thing1" type="Sprite2D" parent="." unique_id=166579489]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("9_xuu2u")
+
+[node name="Bowl2empty1" type="Sprite2D" parent="." unique_id=567114945]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("10_3xp64")
+
+[node name="Bowl2empty2" type="Sprite2D" parent="." unique_id=1069902489]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("11_7sigh")
+
+[node name="Bowl2full1" type="Sprite2D" parent="." unique_id=240877437]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("12_gjnlr")
+
+[node name="Bowl2full2" type="Sprite2D" parent="." unique_id=325187159]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("13_nvcoc")
+
+[node name="Bowl3empty1" type="Sprite2D" parent="." unique_id=1369269119]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("14_8fstt")
+
+[node name="Bowl3empty2" type="Sprite2D" parent="." unique_id=881015879]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("15_ivrlk")
+
+[node name="Bowl3full1" type="Sprite2D" parent="." unique_id=160044681]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("16_gn231")
+
+[node name="Bowl3full2" type="Sprite2D" parent="." unique_id=858597083]
+position = Vector2(950.99994, 586)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("17_8qiee")
 
 [connection signal="area_shape_entered" from="Area2D2" to="Area2D2" method="_on_area_shape_entered"]
