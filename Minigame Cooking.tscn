@@ -69,7 +69,6 @@ position = Vector2(1038, 315)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("12_gjnlr")
 script = ExtResource("4_bnvlr")
-full_texture = ExtResource("12_gjnlr")
 empty_texture = ExtResource("10_3xp64")
 
 [node name="Bowl2full2" type="Sprite2D" parent="." unique_id=325187159]

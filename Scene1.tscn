@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://dx6gtypdify8t" path="res://Camera2d_1.gd" id="12_0gon3"]
 [ext_resource type="Texture2D" uid="uid://bvsixqqa87f8p" path="res://Map (3).png" id="14_ibt8b"]
 [ext_resource type="Texture2D" uid="uid://cmguql40wpowt" path="res://Yaxisscene1.png" id="15_0gon3"]
+[ext_resource type="AudioStream" uid="uid://dvwv0msbf1g4n" path="res://__Liquid Flute__.mp3" id="16_hpdh7"]
+[ext_resource type="AudioStream" uid="uid://b21xwsd0xh1c7" path="res://Friendship Backroads.mp3" id="17_isnyj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_isnyj"]
 atlas = ExtResource("8_ibt8b")
@@ -425,6 +427,8 @@ script = ExtResource("1_0wmgr")
 
 [node name="Cutscene_manager" type="Node" parent="." unique_id=27004982]
 script = ExtResource("2_11nrn")
+music_camera_path = NodePath("../Flute")
+music_character_path = NodePath("../Bang bang bang")
 ampong_path = NodePath("../Ampong")
 amin_path = NodePath("../Aminn")
 camera_path = NodePath("../Camera2D")
@@ -551,5 +555,11 @@ z_index = 2
 y_sort_enabled = true
 texture_filter = 1
 texture = ExtResource("15_0gon3")
+
+[node name="Flute" type="AudioStreamPlayer2D" parent="." unique_id=1834362811]
+stream = ExtResource("16_hpdh7")
+
+[node name="Bang bang bang" type="AudioStreamPlayer2D" parent="." unique_id=499704583]
+stream = ExtResource("17_isnyj")
 
 [connection signal="body_entered" from="ExitToKapuas" to="ExitToKapuas" method="_on_body_entered"]

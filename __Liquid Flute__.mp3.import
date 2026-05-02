@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvwv0msbf1g4n"
+path="res://.godot/imported/__Liquid Flute__.mp3-1f3d5430c306ffc0ba381623b4fb729d.mp3str"
+
+[deps]
+
+source_file="res://__Liquid Flute__.mp3"
+dest_files=["res://.godot/imported/__Liquid Flute__.mp3-1f3d5430c306ffc0ba381623b4fb729d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

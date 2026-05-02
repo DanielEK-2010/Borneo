@@ -1,5 +1,11 @@
 extends Node
 
+@export var music_camera_path : NodePath
+@export var music_character_path : NodePath
+
+@onready var music_camera = get_node(music_camera_path)
+@onready var music_character = get_node(music_character_path)
+
 @export var ampong_path : NodePath
 @export var amin_path : NodePath
 @export var camera_path : NodePath
@@ -60,9 +66,12 @@ func start_opening():
 # KAMERA TURUN PELAN KE JEMBATAN
 # ===============================
 func _move_camera_cinematic():
+	music_camera.play() # 🔥 mulai lagu cinematic
+
 	var tween = create_tween()
 	tween.tween_property(cam, "global_position", cam_end, 11.0)\
 		 .set_trans(Tween.TRANS_LINEAR)
+
 	await tween.finished
 	camera_done = true
 	_try_transition()
@@ -101,7 +110,19 @@ func _smooth_to_ampong():
 	tween.parallel().tween_property(cam, "zoom", Vector2(3.5, 3.5), 2.0)
 	await tween.finished
 
-	# Simpan global position sebelum reparent
+	# 🔁 TRANSISI LAGU (fade biar halus)
+	var fade = create_tween()
+	fade.tween_property(music_camera, "volume_db", -40, 1.5)
+	await fade.finished
+	music_camera.stop()
+
+	music_character.volume_db = -40
+	music_character.play()
+
+	var fade_in = create_tween()
+	fade_in.tween_property(music_character, "volume_db", 0, 1.5)
+
+	# lanjut camera
 	var gpos = cam.global_position
 	cam.reparent(ampong)
 	cam.global_position = gpos
