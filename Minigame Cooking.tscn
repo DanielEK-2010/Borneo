@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cv0ay342kb1xe"]
 
 [ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_8go5u"]
+[ext_resource type="Script" uid="uid://dj4llpbccovg8" path="res://minigame_cooking.gd" id="1_14sla"]
 [ext_resource type="Texture2D" uid="uid://c5d53b4t2dl02" path="res://MINIGAMMEEEED COOK.png" id="2_jntj0"]
 [ext_resource type="Script" uid="uid://pfaew3aueuqn" path="res://bigbowl.gd" id="4_14sla"]
 [ext_resource type="Script" uid="uid://b1dc081pkh03l" path="res://smallbowl.gd" id="4_bnvlr"]
@@ -34,6 +35,7 @@ radius = 436.406
 radius = 486.26132
 
 [node name="Node2D" type="Node2D" unique_id=886286636]
+script = ExtResource("1_14sla")
 
 [node name="Bgcooking" type="Sprite2D" parent="." unique_id=309138700]
 position = Vector2(566.99994, 305)

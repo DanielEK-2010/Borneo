@@ -741,6 +741,9 @@ camera_path = NodePath("../Camera2D")
 dialogue_ui_path = NodePath("../DialogueUI2")
 quest_ui_path = NodePath("../QuestUI2")
 hitam_path = NodePath("../CanvasLayer/Hitam")
+rumah_melayu_path = NodePath("../Rumah_melayu")
+here_path = NodePath("../Here")
+item_food_ui_path = NodePath("../Item_food_ui")
 
 [node name="DialogueUI2" parent="." unique_id=1713225047 instance=ExtResource("12_qppvb")]
 

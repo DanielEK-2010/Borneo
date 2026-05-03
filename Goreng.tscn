@@ -1,3 +1,65 @@
 [gd_scene format=3 uid="uid://yiy5umckmn8h"]
 
+[ext_resource type="Script" uid="uid://b4r2w2wui0ofb" path="res://Goreng.gd" id="1_d6i7o"]
+[ext_resource type="Texture2D" uid="uid://cv7skbco4ivoj" path="res://PANEMPTY_3.png" id="2_ay2hn"]
+[ext_resource type="Texture2D" uid="uid://dg30goq0iehui" path="res://PAN1_3.png" id="3_5q15t"]
+[ext_resource type="Texture2D" uid="uid://cwh5f2a8048pf" path="res://PAN2_3.png" id="4_6xr20"]
+[ext_resource type="Texture2D" uid="uid://dqoelmnse3swm" path="res://PAN3_3.png" id="5_shst6"]
+[ext_resource type="Texture2D" uid="uid://vsgi03svrchl" path="res://PANCOOKING_3.png" id="6_0mpav"]
+[ext_resource type="Texture2D" uid="uid://c8o4ni3ef2057" path="res://PANCOOKED_3.png" id="7_2hypb"]
+[ext_resource type="Texture2D" uid="uid://dlgcalygri4dy" path="res://BOWL1FULLMIX_2.png" id="8_n5o01"]
+[ext_resource type="Texture2D" uid="uid://bnwgwme3lu5po" path="res://BG_2_COOKING.png" id="9_wd5sv"]
+[ext_resource type="Script" uid="uid://bor6xpchajfyn" path="res://Transition3.gd" id="10_d6i7o"]
+[ext_resource type="Script" uid="uid://c634cikmpgore" path="res://stepspanel2.gd" id="11_bnvpo"]
+
 [node name="Node2D" type="Node2D" unique_id=593865261]
+script = ExtResource("1_d6i7o")
+pan_empty = ExtResource("2_ay2hn")
+pan_one = ExtResource("3_5q15t")
+pan_two = ExtResource("4_6xr20")
+pan_three = ExtResource("5_shst6")
+pan_half_cooked = ExtResource("6_0mpav")
+pan_cooked = ExtResource("7_2hypb")
+bowl_cursor_texture = ExtResource("8_n5o01")
+cook_time_half = 5.0
+cook_time_full = 10.0
+
+[node name="Bgcooking" type="Sprite2D" parent="." unique_id=1061547999]
+position = Vector2(566.99994, 305)
+scale = Vector2(0.6, 0.35)
+texture = ExtResource("9_wd5sv")
+
+[node name="Mainpan" type="Sprite2D" parent="." unique_id=415238998]
+position = Vector2(575, 250)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_ay2hn")
+
+[node name="SceneTransition" type="CanvasLayer" parent="." unique_id=699193327]
+script = ExtResource("10_d6i7o")
+
+[node name="ColorRect" type="ColorRect" parent="SceneTransition" unique_id=1293636335]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="MouseBowl" type="Sprite2D" parent="." unique_id=1257438452]
+position = Vector2(575, 250)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("8_n5o01")
+
+[node name="Stepspanel" type="Control" parent="." unique_id=245468642]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Stepspanel" unique_id=1526231023]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_bnvpo")
+
+[node name="StepsLabel" type="Label" parent="Stepspanel/PanelContainer" unique_id=1740030956]
+layout_mode = 2
+
+[node name="CookTimer" type="Timer" parent="." unique_id=1286337855]
