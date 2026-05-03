@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://cv0ay342kb1xe"]
+
+[ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_8go5u"]
+[ext_resource type="Texture2D" uid="uid://c5d53b4t2dl02" path="res://MINIGAMMEEEED COOK.png" id="2_jntj0"]
+[ext_resource type="Script" uid="uid://pfaew3aueuqn" path="res://bigbowl.gd" id="4_14sla"]
+[ext_resource type="Script" uid="uid://b1dc081pkh03l" path="res://smallbowl.gd" id="4_bnvlr"]
+[ext_resource type="Texture2D" uid="uid://fdgdrjqbgafj" path="res://BOWL1FLOUR_1.png" id="5_88aof"]
+[ext_resource type="Texture2D" uid="uid://djbgaemjoc2kd" path="res://bOWL1FULL_1.png" id="8_g8h1h"]
+[ext_resource type="Texture2D" uid="uid://cjo7ekxp01pb7" path="res://BOWL1THING_1.png" id="9_xuu2u"]
+[ext_resource type="Texture2D" uid="uid://4qisj48r7sf4" path="res://BOWL2EMPTY_1.png" id="10_3xp64"]
+[ext_resource type="Texture2D" uid="uid://b8m5dgbwxh0t1" path="res://BOWL2EMPTY_2.png" id="11_7sigh"]
+[ext_resource type="Texture2D" uid="uid://be0nnlnowtqfq" path="res://BOWL2FULL_1.png" id="12_gjnlr"]
+[ext_resource type="Texture2D" uid="uid://b7i5flur473o6" path="res://BOWL2FULL_2.png" id="13_nvcoc"]
+[ext_resource type="Texture2D" uid="uid://5kumuvw0qhx8" path="res://BOWL3EMPTY_1.png" id="14_8fstt"]
+[ext_resource type="Texture2D" uid="uid://c23y3xujm06tu" path="res://BOWL3EMPTY_2.png" id="15_ivrlk"]
+[ext_resource type="Texture2D" uid="uid://6pgr8g2se2pr" path="res://BOWL3FULL_1.png" id="16_gn231"]
+[ext_resource type="Texture2D" uid="uid://cmoa55t1hl3ea" path="res://BOWL3FULL_2.png" id="17_8qiee"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tuft1"]
+radius = 165.00304
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bnvlr"]
+radius = 515.0966
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_14sla"]
+radius = 382.7863
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g8h1h"]
+radius = 436.406
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xuu2u"]
+radius = 486.26132
+
+[node name="Node2D" type="Node2D" unique_id=886286636]
+
+[node name="Bgcooking" type="Sprite2D" parent="." unique_id=309138700]
+position = Vector2(566.99994, 305)
+scale = Vector2(0.6, 0.35)
+texture = ExtResource("1_8go5u")
+
+[node name="Mainbowl" type="Sprite2D" parent="." unique_id=1070932005]
+position = Vector2(575, 375)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_jntj0")
+
+[node name="Mainbowlarea" type="Area2D" parent="." unique_id=263859593]
+position = Vector2(578, 264)
+script = ExtResource("4_14sla")
+skin_empty = ExtResource("2_jntj0")
+skin_quarter = ExtResource("9_xuu2u")
+skin_half = ExtResource("5_88aof")
+skin_full = ExtResource("8_g8h1h")
+ingredient_order = Array[String](["Tepung Beras", "Baking Powder & Garam", "Gula Aren", "Air"])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mainbowlarea" unique_id=56794101]
+shape = SubResource("CircleShape2D_tuft1")
+
+[node name="Tepung" type="Area2D" parent="." unique_id=1430742210]
+position = Vector2(921.99994, 347)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Tepung Beras"
+full_texture = ExtResource("12_gjnlr")
+empty_texture = ExtResource("10_3xp64")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tepung" unique_id=2097343148]
+position = Vector2(459.99936, -415.00012)
+texture = ExtResource("12_gjnlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tepung" unique_id=804325739]
+shape = SubResource("CircleShape2D_bnvlr")
+
+[node name="Bakingpowder" type="Area2D" parent="." unique_id=1845921484]
+position = Vector2(738, 509.00003)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Baking Powder & Garam"
+full_texture = ExtResource("16_gn231")
+empty_texture = ExtResource("14_8fstt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bakingpowder" unique_id=2002913495]
+position = Vector2(-484.99963, -324.99982)
+texture = ExtResource("16_gn231")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bakingpowder" unique_id=134295618]
+shape = SubResource("CircleShape2D_14sla")
+
+[node name="Gulaaren" type="Area2D" parent="." unique_id=1358019006]
+position = Vector2(395, 504)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Gula Aren"
+full_texture = ExtResource("13_nvcoc")
+empty_texture = ExtResource("11_7sigh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gulaaren" unique_id=1924205756]
+position = Vector2(520.00024, -534.9998)
+texture = ExtResource("13_nvcoc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gulaaren" unique_id=1446379602]
+shape = SubResource("CircleShape2D_g8h1h")
+
+[node name="Air" type="Area2D" parent="." unique_id=1192763445]
+position = Vector2(230, 345.99997)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Air"
+full_texture = ExtResource("17_8qiee")
+empty_texture = ExtResource("15_ivrlk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Air" unique_id=933877308]
+position = Vector2(-444.9999, -419.9999)
+texture = ExtResource("17_8qiee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Air" unique_id=563865083]
+position = Vector2(-4.999923, -9.999923)
+shape = SubResource("CircleShape2D_xuu2u")

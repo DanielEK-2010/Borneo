@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://cv0ay342kb1xe"]
 
 [ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_8go5u"]
+[ext_resource type="Texture2D" uid="uid://c5d53b4t2dl02" path="res://MINIGAMMEEEED COOK.png" id="2_jntj0"]
 [ext_resource type="Script" uid="uid://pfaew3aueuqn" path="res://bigbowl.gd" id="4_14sla"]
 [ext_resource type="Script" uid="uid://b1dc081pkh03l" path="res://smallbowl.gd" id="4_bnvlr"]
 [ext_resource type="Texture2D" uid="uid://fdgdrjqbgafj" path="res://BOWL1FLOUR_1.png" id="5_88aof"]
-[ext_resource type="Texture2D" uid="uid://d10h2dyo57pad" path="res://BOWL1FULLMIX2_2.png" id="6_bnvlr"]
-[ext_resource type="Texture2D" uid="uid://dlgcalygri4dy" path="res://BOWL1FULLMIX_2.png" id="7_14sla"]
 [ext_resource type="Texture2D" uid="uid://djbgaemjoc2kd" path="res://bOWL1FULL_1.png" id="8_g8h1h"]
 [ext_resource type="Texture2D" uid="uid://cjo7ekxp01pb7" path="res://BOWL1THING_1.png" id="9_xuu2u"]
 [ext_resource type="Texture2D" uid="uid://4qisj48r7sf4" path="res://BOWL2EMPTY_1.png" id="10_3xp64"]
@@ -16,103 +15,103 @@
 [ext_resource type="Texture2D" uid="uid://c23y3xujm06tu" path="res://BOWL3EMPTY_2.png" id="15_ivrlk"]
 [ext_resource type="Texture2D" uid="uid://6pgr8g2se2pr" path="res://BOWL3FULL_1.png" id="16_gn231"]
 [ext_resource type="Texture2D" uid="uid://cmoa55t1hl3ea" path="res://BOWL3FULL_2.png" id="17_8qiee"]
-[ext_resource type="Texture2D" uid="uid://bnwgwme3lu5po" path="res://BG_2_COOKING.png" id="18_14sla"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_8go5u"]
-radius = 149.08386
+[sub_resource type="CircleShape2D" id="CircleShape2D_tuft1"]
+radius = 165.00304
 
-[node name="Node2D" type="Node2D" unique_id=2034975581]
+[sub_resource type="CircleShape2D" id="CircleShape2D_bnvlr"]
+radius = 515.0966
 
-[node name="Bg1Cooking" type="Sprite2D" parent="." unique_id=407863083]
-texture_filter = 1
-position = Vector2(575.99994, 325.00003)
-scale = Vector2(0.578, 0.325)
+[sub_resource type="CircleShape2D" id="CircleShape2D_14sla"]
+radius = 382.7863
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g8h1h"]
+radius = 436.406
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xuu2u"]
+radius = 486.26132
+
+[node name="Node2D" type="Node2D" unique_id=886286636]
+
+[node name="Bgcooking" type="Sprite2D" parent="." unique_id=309138700]
+position = Vector2(566.99994, 305)
+scale = Vector2(0.6, 0.35)
 texture = ExtResource("1_8go5u")
 
-[node name="Bowl1flour1" type="Sprite2D" parent="." unique_id=1423037055]
-position = Vector2(575, 395)
+[node name="Mainbowl" type="Sprite2D" parent="." unique_id=1070932005]
+position = Vector2(575, 375)
 scale = Vector2(0.2, 0.2)
-texture = ExtResource("5_88aof")
+texture = ExtResource("2_jntj0")
 
-[node name="Bowl1fullmix2_2" type="Sprite2D" parent="." unique_id=134309497]
-position = Vector2(1549.9999, -14.9999695)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("6_bnvlr")
-
-[node name="Bowl1fullmix2" type="Sprite2D" parent="." unique_id=342263296]
-position = Vector2(1600, 377.99997)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("7_14sla")
-
-[node name="Bowl1full1" type="Sprite2D" parent="." unique_id=1222141295]
-position = Vector2(575, 395)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("8_g8h1h")
-
-[node name="Bowl1thing1" type="Sprite2D" parent="." unique_id=166579489]
-position = Vector2(575, 395)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("9_xuu2u")
-
-[node name="Bowl2empty1" type="Sprite2D" parent="." unique_id=567114945]
-position = Vector2(1038, 315)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("10_3xp64")
-
-[node name="Bowl2empty2" type="Sprite2D" parent="." unique_id=1069902489]
-position = Vector2(525.00006, 398)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("11_7sigh")
-
-[node name="Bowl2full1" type="Sprite2D" parent="." unique_id=240877437]
-position = Vector2(1038, 315)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("12_gjnlr")
-script = ExtResource("4_bnvlr")
-empty_texture = ExtResource("10_3xp64")
-
-[node name="Bowl2full2" type="Sprite2D" parent="." unique_id=325187159]
-position = Vector2(525, 398)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("13_nvcoc")
-
-[node name="Bowl3empty1" type="Sprite2D" parent="." unique_id=1369269119]
-position = Vector2(130, 325)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("14_8fstt")
-
-[node name="Bowl3empty2" type="Sprite2D" parent="." unique_id=881015879]
-position = Vector2(635, 415.00003)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("15_ivrlk")
-
-[node name="Bowl3full1" type="Sprite2D" parent="." unique_id=160044681]
-position = Vector2(130, 325)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("16_gn231")
-
-[node name="Bowl3full2" type="Sprite2D" parent="." unique_id=858597083]
-position = Vector2(635, 415)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("17_8qiee")
-
-[node name="Bg1Cooking2" type="Sprite2D" parent="." unique_id=308867154]
-z_index = -1
-texture_filter = 1
-position = Vector2(575.99994, 325.00003)
-scale = Vector2(0.578, 0.325)
-texture = ExtResource("18_14sla")
-
-[node name="Bowl area" type="Area2D" parent="." unique_id=1842608860]
-z_index = 1
-position = Vector2(575, 275)
+[node name="Mainbowlarea" type="Area2D" parent="." unique_id=263859593]
+position = Vector2(578, 264)
 script = ExtResource("4_14sla")
-skin_empty = ExtResource("9_xuu2u")
+skin_empty = ExtResource("2_jntj0")
 skin_quarter = ExtResource("9_xuu2u")
 skin_half = ExtResource("5_88aof")
-skin_full = ExtResource("5_88aof")
+skin_full = ExtResource("8_g8h1h")
+ingredient_order = Array[String](["Tepung Beras", "Baking Powder & Garam", "Gula Aren", "Air"])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Bowl area" unique_id=1430860464]
-shape = SubResource("CircleShape2D_8go5u")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mainbowlarea" unique_id=56794101]
+shape = SubResource("CircleShape2D_tuft1")
 
-[connection signal="area_shape_entered" from="Bowl area" to="Bowl area" method="_on_area_shape_entered"]
+[node name="Tepung" type="Area2D" parent="." unique_id=1430742210]
+position = Vector2(921.99994, 347)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Tepung Beras"
+full_texture = ExtResource("12_gjnlr")
+empty_texture = ExtResource("10_3xp64")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tepung" unique_id=2097343148]
+position = Vector2(459.99936, -415.00012)
+texture = ExtResource("12_gjnlr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tepung" unique_id=804325739]
+shape = SubResource("CircleShape2D_bnvlr")
+
+[node name="Bakingpowder" type="Area2D" parent="." unique_id=1845921484]
+position = Vector2(738, 509.00003)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Baking Powder & Garam"
+full_texture = ExtResource("16_gn231")
+empty_texture = ExtResource("14_8fstt")
+
+[node name="Sprite2D" type="Sprite2D" parent="Bakingpowder" unique_id=2002913495]
+position = Vector2(-484.99963, -324.99982)
+texture = ExtResource("16_gn231")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bakingpowder" unique_id=134295618]
+shape = SubResource("CircleShape2D_14sla")
+
+[node name="Gulaaren" type="Area2D" parent="." unique_id=1358019006]
+position = Vector2(395, 504)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Gula Aren"
+full_texture = ExtResource("13_nvcoc")
+empty_texture = ExtResource("11_7sigh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Gulaaren" unique_id=1924205756]
+position = Vector2(520.00024, -534.9998)
+texture = ExtResource("13_nvcoc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gulaaren" unique_id=1446379602]
+shape = SubResource("CircleShape2D_g8h1h")
+
+[node name="Air" type="Area2D" parent="." unique_id=1192763445]
+position = Vector2(230, 345.99997)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("4_bnvlr")
+ingredient_name = "Air"
+full_texture = ExtResource("17_8qiee")
+empty_texture = ExtResource("15_ivrlk")
+
+[node name="Sprite2D" type="Sprite2D" parent="Air" unique_id=933877308]
+position = Vector2(-444.9999, -419.9999)
+texture = ExtResource("17_8qiee")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Air" unique_id=563865083]
+position = Vector2(-4.999923, -9.999923)
+shape = SubResource("CircleShape2D_xuu2u")
