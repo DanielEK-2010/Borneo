@@ -44,7 +44,13 @@ func _ready():
 	exit_kitchen.get_node("CollisionShape2D").disabled = true
 
 	await get_tree().create_timer(0.3).timeout
-	start_opening()
+
+	# Check if returning from minigame
+	if Global2.returning_from_minigame:
+		Global2.returning_from_minigame = false  # reset flag
+		_transition_minigame2()                  # skip opening, go straight to post-minigame
+	else:
+		start_opening()                          # normal first-time opening
 
 # ===============================
 #OPENING - fade in langsung tanpa narasi
@@ -112,12 +118,21 @@ func _transition_minigame():
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
-	_transition_minigame2()
+	get_tree().change_scene_to_file("res://Minigame Cooking.tscn")  # ← go to minigame
 
 # ===============================
 # TRANSITION MINIGAME2
 # ===============================
 func _transition_minigame2():
+	# Move characters to their correct positions first!
+	ampong.position = ampong_target
+	amin.position = amin_target
+	an.position = an_target
+
+	ampong.get_node("AnimatedSprite2D").play("Idle_Right")
+	amin.get_node("AnimatedSprite2D").play("Idle_Right")
+	an.get_node("AnimatedSprite2D").play("Idle_Right")
+
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
 		.set_trans(Tween.TRANS_SINE)
@@ -126,7 +141,6 @@ func _transition_minigame2():
 
 	await get_tree().create_timer(0.5).timeout
 	start_dialog_selesai()
-
 # ===============================
 # DIALOG WELL WELL WELL
 # ===============================

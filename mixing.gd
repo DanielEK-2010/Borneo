@@ -21,6 +21,7 @@ func _ready():
 	base_rotation = bowl.rotation
 
 	var overlay = get_node("SceneTransition/ColorRect")
+	overlay.color = Color(0, 0, 0, 1)
 	var tween = create_tween()
 	tween.tween_property(overlay, "color", Color(0, 0, 0, 0), 0.5)
 
@@ -115,4 +116,4 @@ func _on_mixing_complete():
 
 	var transition = get_tree().get_first_node_in_group("transition")
 	if transition:
-		transition.slide_to_scene("res://YourNextScene.tscn")
+		transition.slide_to_scene("res://Goreng.tscn")
