@@ -14,7 +14,9 @@
 [ext_resource type="Texture2D" uid="uid://5kumuvw0qhx8" path="res://BOWL3EMPTY_1.png" id="14_8fstt"]
 [ext_resource type="Texture2D" uid="uid://c23y3xujm06tu" path="res://BOWL3EMPTY_2.png" id="15_ivrlk"]
 [ext_resource type="Texture2D" uid="uid://6pgr8g2se2pr" path="res://BOWL3FULL_1.png" id="16_gn231"]
+[ext_resource type="Script" uid="uid://1b7ys68kjwxf" path="res://stepspanel.gd" id="16_tuft1"]
 [ext_resource type="Texture2D" uid="uid://cmoa55t1hl3ea" path="res://BOWL3FULL_2.png" id="17_8qiee"]
+[ext_resource type="Script" uid="uid://b8n1w6bvfddaf" path="res://Transition.gd" id="17_bnvlr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tuft1"]
 radius = 165.00304
@@ -115,3 +117,26 @@ texture = ExtResource("17_8qiee")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Air" unique_id=563865083]
 position = Vector2(-4.999923, -9.999923)
 shape = SubResource("CircleShape2D_xuu2u")
+
+[node name="Stepspanel" type="Control" parent="." unique_id=1900630407]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Stepspanel" unique_id=1899536848]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("16_tuft1")
+
+[node name="StepsLabel" type="Label" parent="Stepspanel/PanelContainer" unique_id=280022870]
+layout_mode = 2
+
+[node name="SceneTransition" type="CanvasLayer" parent="." unique_id=325315295]
+script = ExtResource("17_bnvlr")
+
+[node name="ColorRect" type="ColorRect" parent="SceneTransition" unique_id=298708321]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)

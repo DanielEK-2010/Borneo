@@ -39,7 +39,6 @@ func _create_feedback_label():
 	style.content_margin_top = 8
 	style.content_margin_bottom = 8
 	feedback_label.add_theme_stylebox_override("normal", style)
-
 	add_child(feedback_label)
 
 func _show_feedback(message: String):
@@ -72,11 +71,29 @@ func add_ingredient(ingredient_name: String) -> bool:
 	ingredients_added += 1
 	_update_skin()
 	_play_drop_animation()
+	_update_step_label()
 
 	if ingredients_added >= total_ingredients:
 		_on_recipe_complete()
 
 	return true
+
+func _update_step_label():
+	var panel = get_tree().get_first_node_in_group("steps_panel")
+	if panel == null:
+		return
+
+	var steps = [
+		"Langkah 1: Masukkan Tepung Beras ke dalam mangkuk",
+		"Langkah 2: Tambahkan Baking Powder & Garam",
+		"Langkah 3: Masukkan Gula Aren",
+		"Langkah 4: Tuangkan Air",
+		"Selesai! Adonan sudah siap!"
+	]
+
+	var label = panel.get_node("StepsLabel")
+	if label and ingredients_added < steps.size():
+		label.text = steps[ingredients_added]
 
 func _update_skin():
 	if not bowl_sprite:
@@ -99,3 +116,7 @@ func _play_drop_animation():
 
 func _on_recipe_complete():
 	print("Recipe complete!")
+	await get_tree().create_timer(2.0).timeout
+	var transition = get_tree().get_first_node_in_group("transition")
+	if transition:
+		transition.slide_to_scene("res://MixingScene.tscn")

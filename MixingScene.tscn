@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cnrwftwqe61ic"]
+
+[ext_resource type="Texture2D" uid="uid://twicu2h05kth" path="res://BG_1_COOKING.png" id="1_eilcy"]
+[ext_resource type="Texture2D" uid="uid://d10h2dyo57pad" path="res://BOWL1FULLMIX2_2.png" id="2_hmtp2"]
+[ext_resource type="Script" uid="uid://blyn340x6noel" path="res://mixing.gd" id="3_jl2mv"]
+[ext_resource type="Texture2D" uid="uid://dlgcalygri4dy" path="res://BOWL1FULLMIX_2.png" id="4_hmtp2"]
+[ext_resource type="Script" uid="uid://c634cikmpgore" path="res://stepspanel2.gd" id="5_hmtp2"]
+[ext_resource type="Script" uid="uid://cyu3f1fe4dt3n" path="res://Transition2.gd" id="6_hmtp2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2so68"]
+radius = 165.00304
+
+[node name="Node2D" type="Node2D" unique_id=1811500522]
+script = ExtResource("3_jl2mv")
+skin_half_mixed = ExtResource("2_hmtp2")
+skin_full_mixed = ExtResource("4_hmtp2")
+
+[node name="Bgcooking" type="Sprite2D" parent="." unique_id=1904421198]
+position = Vector2(566.99994, 305)
+scale = Vector2(0.6, 0.35)
+texture = ExtResource("1_eilcy")
+
+[node name="Mainbowl" type="Sprite2D" parent="." unique_id=1534304877]
+position = Vector2(575, 375)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_hmtp2")
+
+[node name="Mainbowlarea" type="Area2D" parent="." unique_id=1604954256]
+position = Vector2(573, 288)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mainbowlarea" unique_id=2072685129]
+shape = SubResource("CircleShape2D_2so68")
+
+[node name="Stepspanel" type="Control" parent="." unique_id=2013422836]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="Stepspanel" unique_id=83747256]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_hmtp2")
+
+[node name="StepsLabel" type="Label" parent="Stepspanel/PanelContainer" unique_id=810853939]
+layout_mode = 2
+
+[node name="SceneTransition" type="CanvasLayer" parent="." unique_id=1664288456]
+script = ExtResource("6_hmtp2")
+
+[node name="ColorRect" type="ColorRect" parent="SceneTransition" unique_id=1687893622]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="MixProgress" type="ProgressBar" parent="." unique_id=208179442]
+offset_right = 4.0
+offset_bottom = 27.0
