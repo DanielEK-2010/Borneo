@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://t8gvaad1hvf6" path="res://green unc.png" id="20_aai8v"]
 [ext_resource type="Script" uid="uid://b0xtug6o0ntui" path="res://character_body_2d.gd" id="21_0b4np"]
 [ext_resource type="Texture2D" uid="uid://qfriqeykt2gt" path="res://barongsai.png" id="22_tjasw"]
+[ext_resource type="AudioStream" uid="uid://cs20l0rebj06u" path="res://Gong Fireworks.mp3" id="23_aai8v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0b4np"]
 atlas = ExtResource("9_5yuwb")
@@ -1380,5 +1381,9 @@ animation = &"Idle_Up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC1a4" unique_id=830577517]
 shape = SubResource("CircleShape2D_sowai")
+
+[node name="Tong Tong Cha" type="AudioStreamPlayer2D" parent="." unique_id=1411556723]
+stream = ExtResource("23_aai8v")
+autoplay = true
 
 [connection signal="body_entered" from="EnterAnHouse" to="EnterAnHouse" method="_on_body_entered"]

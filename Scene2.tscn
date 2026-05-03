@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://kpw4r2fl3m0c" path="res://CutsceneManager_2.gd" id="10_bg7m4"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="11_uhbyb"]
 [ext_resource type="Texture2D" uid="uid://dissufeelppy2" path="res://Map 2.png" id="12_lko7t"]
+[ext_resource type="AudioStream" uid="uid://dvwv0msbf1g4n" path="res://__Liquid Flute__.mp3" id="14_4qwja"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_8s2s7")
@@ -705,6 +706,9 @@ grow_vertical = 2
 scale = Vector2(311.09064, 20839.27)
 size_flags_horizontal = 6
 size_flags_vertical = 6
+
+[node name="Flute" type="AudioStreamPlayer2D" parent="." unique_id=390596968]
+stream = ExtResource("14_4qwja")
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]
