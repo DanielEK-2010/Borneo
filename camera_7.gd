@@ -29,7 +29,3 @@ func _process(delta):
 			global_position = global_position.lerp(ampong.global_position, return_speed * delta)
 			if global_position.distance_to(ampong.global_position) < 5.0:
 				state = CamState.FOLLOW
-
-
-func _on_interact_area_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.

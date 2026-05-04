@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://morfrdcmeqhc" path="res://Cekak musang.jpg" id="29_ui2uv"]
 [ext_resource type="Texture2D" uid="uid://dhfs5jnvl8f3d" path="res://Bubur pedas.jpeg" id="30_wu5nk"]
 [ext_resource type="Texture2D" uid="uid://conu5tqencsbs" path="res://Asam pedas tempoyak.jpg" id="31_kaxki"]
+[ext_resource type="AudioStream" uid="uid://cxlh31mhtdy3o" path="res://Meadow Drift.mp3.mpeg.mp3" id="33_wu5nk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_solty"]
 size = Vector2(48, 28)
@@ -1655,5 +1656,8 @@ food_panel_ui_path = NodePath("../Item_food_ui")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Asam_pedas" unique_id=899635881]
 shape = SubResource("CircleShape2D_jejys")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=494140003]
+stream = ExtResource("33_wu5nk")
 
 [connection signal="body_entered" from="ExitToBeranda" to="ExitToBeranda" method="_on_body_entered"]

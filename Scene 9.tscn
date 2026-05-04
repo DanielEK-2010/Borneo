@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://cnharvrmap66d" path="res://Rumah melayu.jpg" id="18_x6iq4"]
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="19_x6iq4"]
 [ext_resource type="Texture2D" uid="uid://cmq2p2g2kltwc" path="res://Manok Pansoh.jpg" id="20_cgb71"]
+[ext_resource type="AudioStream" uid="uid://cxlh31mhtdy3o" path="res://Meadow Drift.mp3.mpeg.mp3" id="22_x6iq4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mu263"]
 size = Vector2(105, 3)
@@ -845,5 +846,8 @@ theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
 horizontal_alignment = 3
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=591553666]
+stream = ExtResource("22_x6iq4")
 
 [connection signal="body_entered" from="EnterHouse" to="EnterHouse" method="_on_body_entered"]

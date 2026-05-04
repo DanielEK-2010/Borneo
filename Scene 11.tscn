@@ -906,3 +906,5 @@ expand_mode = 3
 [node name="Angin" type="AudioStreamPlayer2D" parent="." unique_id=866247991]
 stream = ExtResource("18_d7iio")
 autoplay = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=451913945]

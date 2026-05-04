@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c4re4n6nsortx" path="res://minigame_dress_up.gd" id="1_612jc"]
 [ext_resource type="Texture2D" uid="uid://c8s46n23l26kg" path="res://AN DRESS UP! BGBGBG.png" id="2_1r14b"]
 [ext_resource type="PackedScene" uid="uid://b2nucmkm6e74u" path="res://DialogueUI.tscn" id="2_j2m80"]
+[ext_resource type="AudioStream" uid="uid://cgc1fcr6gtwty" path="res://Ribbon Room Shuffle.mp3.mpeg.mp3" id="5_8mr1y"]
 [ext_resource type="Texture2D" uid="uid://dpj74uji5e1j" path="res://AN DRESS UP! JAWA fit.png" id="5_nyuf6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8mr1y"]
@@ -118,3 +119,6 @@ text = "<"
 
 [node name="DialogueUI" parent="." unique_id=1713225047 instance=ExtResource("2_j2m80")]
 layer = 30
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2100129688]
+stream = ExtResource("5_8mr1y")

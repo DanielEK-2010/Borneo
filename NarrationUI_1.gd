@@ -4,6 +4,7 @@ signal narration_finished
 
 @onready var dialogue_text = $Panel/DialogueText
 @onready var timer = $Timer
+@onready var music := $"../AudioStreamPlayer2D"
 
 var lines = []
 var current_index = 0

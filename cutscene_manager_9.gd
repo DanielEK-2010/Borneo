@@ -1,5 +1,6 @@
 extends Node
 
+@onready var music := $"../AudioStreamPlayer2D"
 @export var ampong_path : NodePath
 @export var amin_path : NodePath
 @export var an_path : NodePath
@@ -33,9 +34,10 @@ var phase: Phase = Phase.CUTSCENE
 #READY
 # ===============================
 func _ready():
+	music.play()
 	hitam.visible = true
 	hitam.modulate.a = 1.0
-
+	
 	ampong.position = ampong_start
 	amin.position = amin_start
 	an.position = an_start

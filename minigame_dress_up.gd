@@ -2,6 +2,8 @@ extends Node2D
 
 signal dress_up_finished(chosen_outfit: int)
 
+@onready var music := $AudioStreamPlayer2D
+
 var outfits = [
 	{
 		"texture": preload("res://addons/BORNEO PNG/AN DRESS UP!  BALI fit.png"),
@@ -39,6 +41,7 @@ var current_index = 0
 @onready var dialogue_ui = $DialogueUI
 
 func _ready():
+	music.play()
 	right_btn.focus_mode = Control.FOCUS_NONE
 	left_btn.focus_mode = Control.FOCUS_NONE
 	finish_btn.focus_mode = Control.FOCUS_NONE
