@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://bteoq4rap2wfp" path="res://Fishing_Zone.gd" id="9_nunl3"]
 [ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="10_pxitf"]
 [ext_resource type="PackedScene" uid="uid://ccftr0p70l2hu" path="res://QuestUI.tscn" id="12_ak7m2"]
+[ext_resource type="AudioStream" uid="uid://bjgogcdaytmsg" path="res://Clockwork Sprint.mp3.mpeg.wav" id="13_e0s2c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uow2d"]
 atlas = ExtResource("3_e0s2c")
@@ -639,6 +640,10 @@ texture_filter = 1
 texture = ExtResource("10_pxitf")
 
 [node name="QuestUI" parent="." unique_id=1151423946 instance=ExtResource("12_ak7m2")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2017002355]
+stream = ExtResource("13_e0s2c")
+autoplay = true
 
 [connection signal="animation_finished" from="Ampong/AnimatedSprite2D" to="Ampong" method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="animation_finished" from="Ampong/AnimationPlayer" to="Ampong" method="_on_animation_player_animation_finished"]

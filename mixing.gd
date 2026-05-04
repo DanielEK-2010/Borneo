@@ -20,6 +20,7 @@ var base_rotation: float = 0.0
 func _ready():
 	base_rotation = bowl.rotation
 
+
 	var overlay = get_node("SceneTransition/ColorRect")
 	overlay.color = Color(0, 0, 0, 1)
 	var tween = create_tween()

@@ -35,6 +35,8 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	MusicManager.play_song(preload("res://Sugar Timer Dash.mp3.mpeg.mp3"))
+
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
 	an.position = an_spawn

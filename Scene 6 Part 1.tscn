@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="13_mtpt7"]
 [ext_resource type="Texture2D" uid="uid://cc3ojmjp8t3ui" path="res://Map 5.png" id="14_oegop"]
 [ext_resource type="Texture2D" uid="uid://6f1a3h6w1sen" path="res://yaxisscene5.png" id="15_1tf2u"]
+[ext_resource type="AudioStream" uid="uid://bwu5vnjmkejay" path="res://Sunset Tide Cove.mp3.mpeg.mp3" id="16_4nxhj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("3_4nxhj")
@@ -714,3 +715,7 @@ shape = SubResource("RectangleShape2D_nx0tv")
 top_level = true
 texture_filter = 1
 texture = ExtResource("15_1tf2u")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1729904029]
+stream = ExtResource("16_4nxhj")
+autoplay = true

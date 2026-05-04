@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 DialogueManager="*uid://c3rodes2l3gxb"
 Global="*uid://du3tepwd2j7h"
 Global2="*uid://cu7smv2i6xahw"
+MusicManager="*uid://4cysdn3ypj60"
 
 [display]
 

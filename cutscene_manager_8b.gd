@@ -76,6 +76,8 @@ func _ready():
 	hitam.modulate.a = 1.0
 	confirm_ui.visible = false
 
+	MusicManager.stop_music()
+
 	yes_button.pressed.connect(_on_confirm_yes)
 	no_button.pressed.connect(_on_confirm_no)
 	print("buttons connected!")

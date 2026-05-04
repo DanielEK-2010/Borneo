@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://cr5ofhuf0bmfo" path="res://Rumah radakng.jpg" id="18_xh5cp"]
 [ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="19_xh5cp"]
 [ext_resource type="Script" uid="uid://dmubww7e1wwpp" path="res://Food_Panel.gd" id="20_aiaav"]
+[ext_resource type="AudioStream" uid="uid://b21xwsd0xh1c7" path="res://Friendship Backroads.mp3" id="22_xh5cp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mwr5c"]
 atlas = ExtResource("2_3v1hg")
@@ -849,5 +850,9 @@ theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
 horizontal_alignment = 3
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1409112071]
+stream = ExtResource("22_xh5cp")
+autoplay = true
 
 [connection signal="body_entered" from="EnterRumahPanjang" to="EnterRumahPanjang" method="_on_body_entered"]

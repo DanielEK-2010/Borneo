@@ -37,6 +37,9 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	MusicManager.play_song(preload("res://Friendship Backroads.mp3"))
+
+
 	ampong.position = ampong_spawn
 	amin.position = amin_spawn
 	an.position = an_spawn
@@ -95,12 +98,12 @@ func start_opening():
 # ===============================
 func start_dialog_openingg():
 	dialogue_ui.start_dialogue([
-		{"name": "Ampong", "emotion": 1,   "text": "An! Ini dia rumah Radank! Keren kan?!"},
+		{"name": "Ampong", "emotion": 1,   "text": "An! Ini dia rumah Radakng! Keren kan?!"},
 		{"name": "An", "emotion": 2, "text": "Besar... sekali..."},
 		{"name": "Amin", "emotion": 3,   "text": "An... kamu kenapa?"},
 		{"name": "An", "emotion": 3,     "text": "Aku... aku takut... Bagaimana kalau... orang-orang di dalam... tidak suka aku ada di sini? Bagaimana kalau... mereka marah karena aku... datang..."},
-		{"name": "Ampong", "emotion": 2, "text": "Tidak mungkin! Di rumah panjang, semua orang adalah keluarga. Kamu... juga keluarga kami sekarang."},
-		{"name": "Amin", "emotion": 1,   "text": "Rumah panjang itu simbol kebersamaan, An. Tidak ada yang akan menolakmu. Kami berjanji."},
+		{"name": "Ampong", "emotion": 2, "text": "Tidak mungkin! Di Rumah Radakng, semua orang adalah keluarga. Kamu... juga keluarga kami sekarang."},
+		{"name": "Amin", "emotion": 1,   "text": "Rumah Radakng itu simbol kebersamaan, An. Tidak ada yang akan menolakmu. Kami berjanji."},
 		{"name": "An", "emotion": 3, "text": "Tapi... bagaimana kalau..."},
 		{"name": "Ampong", "emotion": 1,   "text": "Aku di sini. Amin juga. Kamu tidak sendirian, ingat?"},
 		{"name": "Ampong", "emotion": 1,     "text": "Ayo kita masuk!"},
@@ -115,7 +118,7 @@ func _on_openingg_finished():
 	ampong.can_move = true
 	amin.start_follow()
 	an.start_follow()
-	quest_ui.show_quest("Masuk ke dalam Rumah Radank, Press e to interact with !")
+	quest_ui.show_quest("Masuk ke dalam Rumah Radakng, Press e to interact with !")
 
 	item_food_ui.panel_closed.connect(_on_panel_closed)
 

@@ -28,6 +28,8 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	MusicManager.play_song(preload("res://__Liquid Flute__.mp3"))
+
 	# Spawn dari kiri
 	ampong.position = spawn_position + Vector2(0, 5)
 	amin.position = spawn_position + Vector2(0, -5)

@@ -46,6 +46,8 @@ func _ready():
 	# Normal flow dari awal
 	hitam.visible = true
 	hitam.modulate.a = 1.0
+	MusicManager.stop_music()
+	MusicManager.play_song(preload("res://Friendship Backroads.mp3"))
 	ampong.position = ampong_start
 	amin.position = amin_start
 	an.position = an_spawn

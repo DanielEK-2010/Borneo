@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bnpst4gojp4p8" path="res://Amin_7.gd" id="11_a2fmr"]
 [ext_resource type="Script" uid="uid://qkbfkgso74yg" path="res://An_7.gd" id="13_cwuwn"]
 [ext_resource type="Script" uid="uid://cbyvxvtg2q61s" path="res://exit_kitchen.gd" id="15_wifwc"]
+[ext_resource type="AudioStream" uid="uid://c311ecrk7g6i7" path="res://Sugar Timer Dash.mp3.mpeg.mp3" id="17_0oe5q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mai6r"]
 size = Vector2(17, 95)
@@ -727,5 +728,8 @@ cutscene_manager_8a_path = NodePath("../CutsceneManager_8a")
 position = Vector2(-1.3465958, -0.00796573)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_bl0yf")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1927318912]
+stream = ExtResource("17_0oe5q")
 
 [connection signal="body_entered" from="ExitKitchen" to="ExitKitchen" method="_on_body_entered"]

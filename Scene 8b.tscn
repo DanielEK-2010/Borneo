@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://b45wspjlbv4iv" path="res://Tumpi.webp" id="24_w5qpo"]
 [ext_resource type="Texture2D" uid="uid://ea05letk3pil" path="res://king bibinge.webp" id="25_atcbr"]
 [ext_resource type="Texture2D" uid="uid://8opbyydqlm5r" path="res://!!.png" id="27_atcbr"]
+[ext_resource type="AudioStream" uid="uid://b21xwsd0xh1c7" path="res://Friendship Backroads.mp3" id="28_3erue"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("4_ot5gu")
@@ -1362,5 +1363,9 @@ texture = ExtResource("27_atcbr")
 texture_filter = 1
 position = Vector2(156, 31)
 texture = ExtResource("27_atcbr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=580633511]
+stream = ExtResource("28_3erue")
+autoplay = true
 
 [connection signal="body_entered" from="ContinueScene" to="ContinueScene" method="_on_body_entered"]

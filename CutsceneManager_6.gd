@@ -28,6 +28,8 @@ func _ready():
 	hitam.visible = true
 	hitam.modulate.a = 1.0
 
+	MusicManager.stop_music()
+	
 	await get_tree().process_frame
 	cam.position = Vector2.ZERO
 
