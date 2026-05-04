@@ -167,8 +167,7 @@ func start_dialog_nangis_kah():
 		{"name": "Ibu Amin", "text": "..."},
 		{"name": "Ibu Amin", "text": "Ibu juga ada hadiah untuk kamu."},
 		{"name": "An", "emotion": 3, "text": "Ha... hadiah? Untuk... aku?"},
-		{"name": "Ibu Amin", "text": "Ini baju kurung. Ibu buat sendiri untuk kamu. Ibu harap... kamu mau pakai.",
-		"popup": preload("res://Ampong Picture 2.png")},
+		{"name": "Ibu Amin", "text": "Ini baju kurung. Ibu buat sendiri untuk kamu. Ibu harap... kamu mau pakai."},
 		{"name": "An", "emotion": 3, "text": "Ke... kenapa... Ibu baik sekali... pada aku? Padahal... kita baru kenal..."},
 		{"name": "Ibu Amin", "text": "Karena kamu spesial, An. Dan... teman Amin adalah keluarga kami. Coba kamu pakai dulu. Sini Ibu bawa ke ruang ganti"}
 	])
