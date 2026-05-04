@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://ccvp2lvpt4ymt" path="res://credits.gd" id="1_c1t8d"]
 [ext_resource type="Texture2D" uid="uid://hvfxvquk2tj3" path="res://Illustrations WON.png" id="1_nm7lk"]
 [ext_resource type="Script" uid="uid://cbevg3jk73kkg" path="res://credit_bg.gd" id="3_g4wvt"]
+[ext_resource type="Texture2D" uid="uid://dpts052poxyty" path="res://Your paragraph text (1).png" id="4_5em78"]
+[ext_resource type="Texture2D" uid="uid://bje4byex44fqb" path="res://Your paragraph text (2).png" id="5_h30m1"]
+[ext_resource type="Texture2D" uid="uid://cyf0tpb1iteoa" path="res://Your paragraph text (4).png" id="6_3mii5"]
+[ext_resource type="Texture2D" uid="uid://dwq6b0l2ewku1" path="res://Your paragraph text (3).png" id="7_r4875"]
 
 [node name="Control" type="Control" unique_id=49972027]
 layout_mode = 3
@@ -23,23 +27,27 @@ texture = ExtResource("1_nm7lk")
 expand_mode = 1
 script = ExtResource("3_g4wvt")
 
-[node name="BACK2MENU" type="Button" parent="." unique_id=1411598974]
+[node name="EXIT" type="TextureButton" parent="." unique_id=1186321367]
 layout_mode = 0
-offset_left = 431.0
-offset_top = 146.0
-offset_right = 664.0
-offset_bottom = 254.0
-text = "Menu"
+offset_left = 336.0
+offset_top = 321.0
+offset_right = 920.0
+offset_bottom = 1066.0
+texture_normal = ExtResource("4_5em78")
+texture_hover = ExtResource("5_h30m1")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="EXIT" type="Button" parent="." unique_id=1722930703]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.003
-offset_left = 433.0
-offset_top = 359.0
-offset_right = 661.544
-offset_bottom = 468.0
-text = "Quit"
+[node name="BACK2MENU" type="TextureButton" parent="." unique_id=632728923]
+layout_mode = 0
+offset_left = 370.0
+offset_top = 32.0
+offset_right = 873.0
+offset_bottom = 720.0
+texture_normal = ExtResource("6_3mii5")
+texture_hover = ExtResource("7_r4875")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1079994901]
 
@@ -48,5 +56,5 @@ offset_right = 1146.0
 offset_bottom = 648.0
 bbcode_enabled = true
 
-[connection signal="pressed" from="BACK2MENU" to="." method="_on_back_2menu_pressed"]
 [connection signal="pressed" from="EXIT" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="BACK2MENU" to="." method="_on_back_2menu_pressed"]
