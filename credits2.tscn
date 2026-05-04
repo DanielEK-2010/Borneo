@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://tygxd2mw6r00"]
+[gd_scene format=3 uid="uid://c0csdp17kajfe"]
 
 [ext_resource type="Script" uid="uid://ccvp2lvpt4ymt" path="res://credits.gd" id="1_c1t8d"]
 [ext_resource type="Texture2D" uid="uid://hvfxvquk2tj3" path="res://Illustrations WON.png" id="1_nm7lk"]
@@ -18,6 +18,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_c1t8d")
+hitam_path = NodePath("CanvasLayer/Hitam")
 
 [node name="illus_bg" type="TextureRect" parent="." unique_id=963665968]
 layout_mode = 0
@@ -30,6 +31,9 @@ expand_mode = 1
 script = ExtResource("3_g4wvt")
 
 [node name="EXIT" type="TextureButton" parent="." unique_id=1186321367]
+top_level = true
+z_index = 20
+y_sort_enabled = true
 layout_mode = 0
 offset_left = 9.0
 offset_top = 347.0
@@ -41,6 +45,9 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="BACK2MENU" type="TextureButton" parent="." unique_id=632728923]
+top_level = true
+z_index = 21
+y_sort_enabled = true
 layout_mode = 0
 offset_left = 587.0
 offset_top = 350.0
@@ -49,9 +56,10 @@ offset_bottom = 1082.0
 texture_normal = ExtResource("6_3mii5")
 texture_hover = ExtResource("7_r4875")
 ignore_texture_size = true
-stretch_mode = 0
+stretch_mode = 5
 
 [node name="end" type="TextureRect" parent="." unique_id=834673143]
+y_sort_enabled = true
 layout_mode = 0
 offset_left = 182.0
 offset_top = 2.0
@@ -70,6 +78,25 @@ bbcode_enabled = true
 [node name="Ending" type="AudioStreamPlayer2D" parent="." unique_id=1040392449]
 stream = ExtResource("9_audio")
 autoplay = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1926171438]
+layer = 10
+
+[node name="Hitam" type="ColorRect" parent="CanvasLayer" unique_id=1286802349]
+visible = false
+modulate = Color(0, 0, 0, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124677.01
+offset_top = -43872.0
+offset_right = -123525.01
+offset_bottom = -43224.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(311.09064, 20839.27)
+size_flags_horizontal = 6
+size_flags_vertical = 6
 
 [connection signal="pressed" from="EXIT" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="BACK2MENU" to="." method="_on_back_2menu_pressed"]
