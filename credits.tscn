@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ccvp2lvpt4ymt" path="res://credits.gd" id="1_c1t8d"]
 [ext_resource type="Texture2D" uid="uid://hvfxvquk2tj3" path="res://Illustrations WON.png" id="1_nm7lk"]
 [ext_resource type="Script" uid="uid://cbevg3jk73kkg" path="res://credit_bg.gd" id="3_g4wvt"]
+[ext_resource type="AudioStream" uid="uid://b1g5jhtnbhu12" path="res://Hidden Vale Home.mp3.mpeg.mp3" id="4_pjc1l"]
 
 [node name="Control" type="Control" unique_id=49972027]
 layout_mode = 3
@@ -47,3 +48,7 @@ offset_top = 39.0
 offset_right = 1195.0
 offset_bottom = 684.0
 bbcode_enabled = true
+
+[node name="Ending" type="AudioStreamPlayer2D" parent="." unique_id=1040392449]
+stream = ExtResource("4_pjc1l")
+autoplay = true

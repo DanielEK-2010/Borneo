@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://dso3s2ftshihx" path="res://An Baju Kurung.png" id="15_akcx1"]
 [ext_resource type="Texture2D" uid="uid://croj3fs2avnww" path="res://Ibu Amin.png" id="16_akcx1"]
 [ext_resource type="Texture2D" uid="uid://bmqsbfgp3w2pr" path="res://IllustrationsTWOS.png" id="17_bv6lp"]
+[ext_resource type="AudioStream" uid="uid://cxlh31mhtdy3o" path="res://Meadow Drift.mp3.mpeg.mp3" id="18_d7iio"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_v8511")
@@ -901,3 +902,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("17_bv6lp")
 expand_mode = 3
+
+[node name="Angin" type="AudioStreamPlayer2D" parent="." unique_id=866247991]
+stream = ExtResource("18_d7iio")
+autoplay = true

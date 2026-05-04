@@ -1,5 +1,11 @@
 extends Node
 
+@export var music_intro_path : NodePath
+@export var music_tense_path : NodePath
+
+@onready var music_intro = get_node(music_intro_path)
+@onready var music_tense = get_node(music_tense_path)
+
 @export var ampong_path : NodePath
 @export var amin_path : NodePath
 @export var an_path : NodePath
@@ -63,6 +69,8 @@ func _start_intro():
 func _on_intro_finished():
 	phase = Phase.PAN_TO_AN
 	_pan_to_an()
+	music_intro.stop()
+	music_tense.play()
 
 func _pan_to_an():
 	camera.pan_to(an.global_position)
@@ -132,6 +140,9 @@ func _an_runs():
 		 .set_trans(Tween.TRANS_LINEAR)
 	await tween.finished
 	an.queue_free()
+	
+	music_tense.stop()
+	music_intro.play()
 
 	await get_tree().create_timer(0.5).timeout
 	dialogue_ui.start_dialogue([

@@ -34,6 +34,7 @@
 [ext_resource type="Texture2D" uid="uid://dax8lobgh5dd5" path="res://Kue Keranjang.webp" id="28_8jooc"]
 [ext_resource type="Texture2D" uid="uid://cudldgpc0kqen" path="res://Choi Pan2.webp" id="29_3k5h0"]
 [ext_resource type="Texture2D" uid="uid://brwebtym27qyb" path="res://Rumah tulou.webp" id="34_visyk"]
+[ext_resource type="AudioStream" uid="uid://cbips0vptrdv1" path="res://Gongfire Lanterns.mp3" id="35_8jooc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w22u3"]
 size = Vector2(50, 22)
@@ -1554,6 +1555,10 @@ shape = SubResource("CircleShape2D_bcor7")
 texture_filter = 1
 position = Vector2(78, 72)
 texture = ExtResource("23_5orut")
+
+[node name="Tong Tong Cha" type="AudioStreamPlayer2D" parent="." unique_id=1241184943]
+stream = ExtResource("35_8jooc")
+autoplay = true
 
 [connection signal="body_entered" from="An/InteractArea" to="An" method="_on_interact_area_body_entered"]
 [connection signal="body_exited" from="An/InteractArea" to="An" method="_on_interact_area_body_exited"]

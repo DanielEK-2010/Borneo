@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bqp11suteaqta" path="res://NarrationUI.tscn" id="14_dwm8k"]
 [ext_resource type="Script" uid="uid://ddprxlognka12" path="res://exit_to_perkampungan.gd" id="15_dsj5u"]
 [ext_resource type="Script" uid="uid://domw8pg4vvoo0" path="res://NarrationUI_1.gd" id="15_wp1km"]
+[ext_resource type="AudioStream" uid="uid://cs20l0rebj06u" path="res://Gong Fireworks.mp3" id="16_rkx6p"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4jkp5"]
 radius = 9.055386
@@ -730,5 +731,9 @@ cutscene_manager_12_path = NodePath("../CutsceneManager_12")
 position = Vector2(0.12673843, 0.0026872344)
 scale = Vector2(3.0808973, 1.0182723)
 shape = SubResource("RectangleShape2D_rkx6p")
+
+[node name="Tong Tong Cha" type="AudioStreamPlayer2D" parent="." unique_id=1505720625]
+stream = ExtResource("16_rkx6p")
+autoplay = true
 
 [connection signal="body_entered" from="ExitToPerkampungan" to="ExitToPerkampungan" method="_on_body_entered"]
