@@ -485,4 +485,4 @@ func _final():
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
-	get_tree().change_scene_to_file("res://credits.tscn")
+	get_tree().change_scene_to_file("res://credits2.tscn")

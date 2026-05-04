@@ -1,14 +1,21 @@
 extends Control
 
+@export var hitam_path : NodePath
+
 @onready var credits_label: RichTextLabel = $"Node2D/Credits label"
 @onready var NITT:= $BACK2MENU
 @onready var buttons := $EXIT
 @onready var end_img: = $end
 var ended := false  # add this at the top with your other vars
 
+@onready var hitam = get_node(hitam_path)
+
 @export var scroll_speed: float = 75.0
 
 func _ready() -> void:
+	hitam.visible = true
+	hitam.modulate.a = 1.0
+	
 	buttons.visible = false
 	NITT.visible = false
 	end_img.visible = false
@@ -22,6 +29,13 @@ func _ready() -> void:
 	var font := FontFile.new()
 	font.font_data = load("res://GrapeSoda.ttf")
 	credits_label.add_theme_font_override("normal_font", font)
+
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 0.0, 2.0)\
+		 .set_trans(Tween.TRANS_SINE)
+	await tween.finished
+	hitam.visible = false
+	await get_tree().create_timer(0.3).timeout
 
 	credits_label.text = "
 		DEVELOPED BY:
@@ -77,7 +91,19 @@ func fade_in_endings() -> void:
 	tween.tween_property(end_img, "modulate:a", 1.0, 2.0)
 	
 func _on_back_2menu_pressed() -> void:
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
+		 .set_trans(Tween.TRANS_SINE)
+	await tween.finished
 	get_tree().change_scene_to_file("res://MainMenu.tscn")
 
 func _on_exit_pressed() -> void:
+	hitam.modulate.a = 0.0
+	hitam.visible = true
+	var tween = create_tween()
+	tween.tween_property(hitam, "modulate:a", 1.0, 2.0)\
+		 .set_trans(Tween.TRANS_SINE)
+	await tween.finished
 	get_tree().quit()
