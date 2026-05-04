@@ -441,7 +441,7 @@ func start_dialog_ending2():
 		{"name": "Ampong dan Amin", "text": "Apa, An?"},
 	])
 	dialogue_ui.dialogue_finished.connect(_on_ending2_finished, CONNECT_ONE_SHOT)
-
+	start_ending()
 # ===============================
 # ENDING
 # ===============================
@@ -485,3 +485,4 @@ func _final():
 	var tween = create_tween()
 	tween.tween_property(hitam, "modulate:a", 1.0, 1.5)
 	await tween.finished
+	get_tree().change_scene_to_file("res://credits.tscn")
