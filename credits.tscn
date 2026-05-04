@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://kjnl30yt77yq"]
+
+[ext_resource type="Script" uid="uid://ccvp2lvpt4ymt" path="res://credits.gd" id="1_c1t8d"]
+[ext_resource type="Texture2D" uid="uid://hvfxvquk2tj3" path="res://Illustrations WON.png" id="1_nm7lk"]
+[ext_resource type="Script" uid="uid://cbevg3jk73kkg" path="res://credit_bg.gd" id="3_g4wvt"]
+
+[node name="Control" type="Control" unique_id=49972027]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c1t8d")
+
+[node name="illus_bg" type="TextureRect" parent="." unique_id=963665968]
+layout_mode = 0
+offset_left = -130.0
+offset_top = -170.0
+offset_right = 1414.0
+offset_bottom = 959.0
+texture = ExtResource("1_nm7lk")
+expand_mode = 1
+script = ExtResource("3_g4wvt")
+
+[node name="BACK2MENU" type="Button" parent="." unique_id=1411598974]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 429.0
+offset_right = 384.0
+offset_bottom = 579.0
+
+[node name="EXIT" type="Button" parent="." unique_id=1722930703]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.003
+offset_left = 682.0
+offset_top = 445.0
+offset_right = 894.544
+offset_bottom = 522.0
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1079994901]
+
+[node name="Credits label" type="RichTextLabel" parent="Node2D" unique_id=580445121]
+offset_left = 39.0
+offset_top = 39.0
+offset_right = 1195.0
+offset_bottom = 684.0
+bbcode_enabled = true

@@ -242,6 +242,7 @@ func _on_makan_makan_finished():
 	here4.visible = true
 	here5.visible = true
 	here6.visible = true
+	here7.visible = true
 
 	item_food_ui.panel_closed.connect(_on_panel_closed)
 
@@ -350,6 +351,7 @@ func start_dialog_lampion():
 	here4.visible = false
 	here5.visible = false
 	here6.visible = false
+	here7.visible = false
 
 	dialogue_ui.start_dialogue([
 		{"name": "An", "emotion": 1, "text": "Kami juga ada upacara adat yang bernama Bakar Wangkang"},

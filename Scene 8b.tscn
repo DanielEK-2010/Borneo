@@ -1158,7 +1158,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -300.0
 offset_top = -100.0
-offset_right = 400.0
+offset_right = 474.0
 offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1192,6 +1192,7 @@ layout_mode = 2
 theme_override_font_sizes/normal_font_size = 14
 text = "verry yummy pls try "
 fit_content = true
+horizontal_alignment = 3
 
 [node name="NPC_KingBaba" type="CharacterBody2D" parent="." unique_id=1681628492]
 position = Vector2(-85, -38)
