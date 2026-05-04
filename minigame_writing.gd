@@ -4,7 +4,7 @@ signal done(text)
 
 @onready var ui_root = $Control
 @onready var text_edit = $Control/TextEdit
-@onready var button = $Control/Start  # tombol Done kamu namanya "Start"
+@onready var button = $Control/Start 
 
 func _ready():
 	text_edit.placeholder_text = "Tuliskan harapanmu untuk tahun baru ini..."
