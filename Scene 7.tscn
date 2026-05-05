@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://ibika0ig04kb" path="res://king_bibinge_2.gd" id="18_k3pon"]
 [ext_resource type="Texture2D" uid="uid://dkbqomqqwnp0m" path="res://king bibinge.png" id="19_fiagc"]
 [ext_resource type="Texture2D" uid="uid://0u5g85ckr0is" path="res://dayak king baba.png" id="20_4xk6l"]
+[ext_resource type="AudioStream" uid="uid://b21xwsd0xh1c7" path="res://Friendship Backroads.mp3" id="21_fiagc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_au56m"]
 atlas = ExtResource("3_3nwxi")
@@ -1131,5 +1132,9 @@ sprite_frames = SubResource("SpriteFrames_k3pon")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="NPC_KingBaba2" unique_id=1430571997]
 shape = SubResource("CircleShape2D_fiagc")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=397647244]
+stream = ExtResource("21_fiagc")
+autoplay = true
 
 [connection signal="body_entered" from="ExitToKitchen" to="ExitToKitchen" method="_on_body_entered"]
